@@ -712,6 +712,19 @@ body {
   box-shadow: 0 4px 14px rgba(20, 184, 166, 0.4);
 }
 
+.mod-pill-lecture {
+  text-decoration: none;
+  background: linear-gradient(90deg, #f59e0b, #d97706);
+  border-color: rgba(254, 243, 199, 0.6);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+}
+
+.mod-pill-lecture:hover {
+  background: linear-gradient(90deg, #fbbf24, #f59e0b);
+  color: #0f172a;
+}
+
 .mod-sep {
   color: rgba(148, 210, 255, 0.45);
   font-weight: 700;
