@@ -126,6 +126,15 @@
           </span>
           <span class="nbc-arrow">›</span>
         </button>
+
+        <button type="button" class="nav-btn-card nav-btn-cert" id="openCertBtn" title="Admin password required to issue certificates">
+          <span class="nbc-icon nbc-amber">🎓</span>
+          <span class="nbc-copy">
+            <strong>Certificate</strong>
+            <small>Admin Only • Lock Protected</small>
+          </span>
+          <span class="nbc-arrow">🔒</span>
+        </button>
       </div>
 
       <div class="sidebar-stats-strip">
@@ -443,9 +452,13 @@
         </div>
 
         <nav class="modal-tabs admin-side-nav" aria-label="Admin navigation">
-          <button class="tab-btn active" data-tab="tabReports">
+          <button class="tab-btn" data-tab="tabReports">
             <span class="nav-icon">📊</span>
             <span class="nav-text">Results &amp; User Reports</span>
+          </button>
+          <button class="tab-btn" data-tab="tabCertificate">
+            <span class="nav-icon">🎓</span>
+            <span class="nav-text">Certificate</span>
           </button>
           <button class="tab-btn" data-tab="tabQuestionMaker">
             <span class="nav-icon">✍️</span>
@@ -492,6 +505,100 @@
         </div>
 
         <div class="admin-main-body">
+
+      <!-- TAB: CERTIFICATE GENERATOR (ADMIN ONLY) -->
+      <div id="tabCertificate" class="tab-panel">
+        <div class="cert-controls card-inset">
+          <h4 class="sub-heading" style="margin-top:0;">Issue Official IELTS Reading Certificate</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="certAttemptSelect">Select Passed Attempt (Auto-fill)</label>
+              <select id="certAttemptSelect">
+                <option value="">-- Enter Manually or Pick a Passed Attempt --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="certStudentName">Student Full Name <span class="req">*</span></label>
+              <input type="text" id="certStudentName" placeholder="e.g. Ayesha Rahman" value="Student Name" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="certExamTitle">Exam / Course Title</label>
+              <input type="text" id="certExamTitle" value="IELTS Reading Exam Portal — Video Lecture 01" />
+            </div>
+            <div class="form-group">
+              <label for="certScoreText">Score / Achievement</label>
+              <input type="text" id="certScoreText" value="5 / 5 (100% — PASSED)" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="certOrgName">Academy / Portal Name</label>
+              <input type="text" id="certOrgName" value="IELTS READING AI EXAM PORTAL" />
+            </div>
+            <div class="form-group">
+              <label for="certSignatory">Authorized Signatory</label>
+              <input type="text" id="certSignatory" value="MD Hossain • Lead Instructor" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="certIssueDate">Issue Date</label>
+              <input type="text" id="certIssueDate" />
+            </div>
+            <div class="form-group">
+              <label for="certIdInput">Certificate ID</label>
+              <input type="text" id="certIdInput" />
+            </div>
+          </div>
+
+          <div class="inline-actions">
+            <button type="button" id="certPrintBtn" class="btn btn-primary btn-sm">🖨️ Print / Save as PDF</button>
+            <button type="button" id="certDownloadPngBtn" class="btn btn-success btn-sm">⬇️ Download Certificate (PNG)</button>
+            <button type="button" id="certNewIdBtn" class="btn btn-outline btn-sm">↻ New Cert ID</button>
+          </div>
+        </div>
+
+        <div class="cert-preview-stage" id="certPrintArea">
+          <div class="cert-frame">
+            <div class="cert-inner-border">
+              <div class="cert-header-row">
+                <div class="cert-seal">IELTS</div>
+                <div class="cert-org" id="certPreviewOrg">IELTS READING AI EXAM PORTAL</div>
+              </div>
+              <div class="cert-subtitle-caps">Certificate of Achievement</div>
+              <div class="cert-presents">This certifies that</div>
+              <div class="cert-student-name" id="certPreviewName">Student Name</div>
+              <div class="cert-body-copy">
+                has successfully completed and passed the assessment for
+                <strong id="certPreviewExam">IELTS Reading Exam Portal — Video Lecture 01</strong>
+                with a score of <strong id="certPreviewScore">5 / 5 (100% — PASSED)</strong>.
+              </div>
+              <div class="cert-footer-row">
+                <div class="cert-meta-col">
+                  <div class="cert-line"></div>
+                  <div class="cert-sign-label" id="certPreviewDate">31 Dec 2026</div>
+                  <div class="cert-caption">Date of Issue</div>
+                </div>
+                <div class="cert-badge-center">
+                  <span>OFFICIAL</span>
+                  <strong>PASSED</strong>
+                </div>
+                <div class="cert-meta-col">
+                  <div class="cert-line"></div>
+                  <div class="cert-sign-label" id="certPreviewSignatory">MD Hossain • Lead Instructor</div>
+                  <div class="cert-caption">Authorized Signature</div>
+                </div>
+              </div>
+              <div class="cert-id-footer">Certificate ID: <span id="certPreviewId">IELTS-CERT-000001</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <!-- TAB 0: ALL EXAM RESULTS & USER REPORTS -->
       <div id="tabReports" class="tab-panel active">

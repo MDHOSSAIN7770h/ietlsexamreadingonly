@@ -741,7 +741,10 @@
     $("adminLoginModal").classList.add("hidden");
   }
 
-  function openAdminModal() {
+  let pendingAdminTab = "tabReports";
+
+  function openAdminModal(targetTab = "tabReports") {
+    pendingAdminTab = targetTab || "tabReports";
     if (!isAdminAuthenticated()) {
       openAdminLoginModal();
       return;
@@ -749,11 +752,159 @@
     $("adminModal").classList.remove("hidden");
     $("geminiApiKeyInput").value = localStorage.getItem(STORAGE_KEYS.GEMINI_KEY) || "";
     renderAdminReports();
+    populateCertAttemptSelect();
+    updateCertPreview();
     populateQmLectureSelect();
     renderQmQuestionList();
     renderAdminManageList();
     renderAdminLockoutList();
     refreshCloudStatusUI();
+
+    // Activate requested tab (e.g. tabCertificate when clicked from Home sidebar)
+    document.querySelectorAll(".admin-side-nav .tab-btn").forEach((b) => {
+      b.classList.toggle("active", b.getAttribute("data-tab") === pendingAdminTab);
+    });
+    document.querySelectorAll(".admin-main-body .tab-panel").forEach((p) => {
+      p.classList.toggle("active", p.id === pendingAdminTab);
+    });
+  }
+
+  // ===========================================================================
+  // ADMIN: CERTIFICATE GENERATOR (PRINT PDF + PNG DOWNLOAD)
+  // ===========================================================================
+
+  function generateCertId() {
+    const code = Math.floor(100000 + Math.random() * 899999);
+    return `IELTS-CERT-${code}`;
+  }
+
+  function populateCertAttemptSelect() {
+    const sel = $("certAttemptSelect");
+    if (!sel) return;
+    const passedAttempts = (state.history || []).filter((h) => h.passed);
+    sel.innerHTML = `<option value="">-- Enter Manually or Pick a Passed Attempt (${passedAttempts.length}) --</option>` +
+      passedAttempts
+        .map((h, idx) => `<option value="${idx}">${escapeHtml(h.learnerName)} — ${escapeHtml(h.lectureTitle)} (${h.score}/${h.total}, ${h.percent}%)</option>`)
+        .join("");
+
+    if ($("certIssueDate") && !$("certIssueDate").value) {
+      $("certIssueDate").value = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+    }
+    if ($("certIdInput") && !$("certIdInput").value) {
+      $("certIdInput").value = generateCertId();
+    }
+  }
+
+  function updateCertPreview() {
+    if (!$("certPreviewName")) return;
+    $("certPreviewOrg").textContent = $("certOrgName").value.trim() || "IELTS READING AI EXAM PORTAL";
+    $("certPreviewName").textContent = $("certStudentName").value.trim() || "Student Name";
+    $("certPreviewExam").textContent = $("certExamTitle").value.trim() || "IELTS Reading Exam";
+    $("certPreviewScore").textContent = $("certScoreText").value.trim() || "5 / 5 (100% — PASSED)";
+    $("certPreviewDate").textContent = $("certIssueDate").value.trim() || new Date().toLocaleDateString();
+    $("certPreviewSignatory").textContent = $("certSignatory").value.trim() || "Authorized Signatory";
+    $("certPreviewId").textContent = $("certIdInput").value.trim() || "IELTS-CERT-000001";
+  }
+
+  function downloadCertificatePng() {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1400;
+    canvas.height = 960;
+    const ctx = canvas.getContext("2d");
+
+    // Outer navy frame
+    const bgGrad = ctx.createLinearGradient(0, 0, 1400, 960);
+    bgGrad.addColorStop(0, "#0b192c");
+    bgGrad.addColorStop(0.5, "#172554");
+    bgGrad.addColorStop(1, "#0f172a");
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, 1400, 960);
+
+    // Inner certificate paper
+    ctx.fillStyle = "#fcfbf7";
+    ctx.fillRect(46, 46, 1308, 868);
+    ctx.strokeStyle = "#b45309";
+    ctx.lineWidth = 8;
+    ctx.strokeRect(62, 62, 1276, 836);
+    ctx.lineWidth = 2;
+    ctx.strokeRect(78, 78, 1244, 804);
+
+    // Header
+    ctx.fillStyle = "#1e3a8a";
+    ctx.font = "bold 28px Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText($("certPreviewOrg").textContent, 700, 175);
+
+    ctx.fillStyle = "#b45309";
+    ctx.font = "bold 56px Georgia, serif";
+    ctx.fillText("CERTIFICATE OF ACHIEVEMENT", 700, 265);
+
+    ctx.fillStyle = "#64748b";
+    ctx.font = "italic 28px Georgia, serif";
+    ctx.fillText("This certifies that", 700, 345);
+
+    const studentName = $("certPreviewName").textContent;
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "bold 66px Georgia, serif";
+    ctx.fillText(studentName, 700, 445);
+
+    ctx.strokeStyle = "#d97706";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(320, 470);
+    ctx.lineTo(1080, 470);
+    ctx.stroke();
+
+    ctx.fillStyle = "#334155";
+    ctx.font = "26px Arial, sans-serif";
+    ctx.fillText("has successfully completed and passed the assessment for", 700, 535);
+    ctx.font = "bold 30px Arial, sans-serif";
+    ctx.fillText($("certPreviewExam").textContent, 700, 585);
+    ctx.fillStyle = "#047857";
+    ctx.font = "bold 30px Arial, sans-serif";
+    ctx.fillText(`Score Achieved: ${$("certPreviewScore").textContent}`, 700, 640);
+
+    // Gold seal
+    ctx.beginPath();
+    ctx.arc(700, 755, 62, 0, Math.PI * 2);
+    ctx.fillStyle = "#d97706";
+    ctx.fill();
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = "#fef3c7";
+    ctx.stroke();
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 18px Arial, sans-serif";
+    ctx.fillText("OFFICIAL", 700, 748);
+    ctx.font = "bold 24px Arial, sans-serif";
+    ctx.fillText("PASSED", 700, 778);
+
+    // Date & Signature lines
+    ctx.strokeStyle = "#334155";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(190, 765);
+    ctx.lineTo(520, 765);
+    ctx.moveTo(880, 765);
+    ctx.lineTo(1210, 765);
+    ctx.stroke();
+
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "bold 24px Arial, sans-serif";
+    ctx.fillText($("certPreviewDate").textContent, 355, 800);
+    ctx.fillText($("certPreviewSignatory").textContent, 1045, 800);
+    ctx.fillStyle = "#64748b";
+    ctx.font = "18px Arial, sans-serif";
+    ctx.fillText("DATE OF ISSUE", 355, 830);
+    ctx.fillText("AUTHORIZED SIGNATURE", 1045, 830);
+
+    ctx.font = "18px Arial, sans-serif";
+    ctx.fillText(`Certificate ID: ${$("certPreviewId").textContent}`, 700, 868);
+
+    const link = document.createElement("a");
+    link.download = `IELTS_Certificate_${studentName.replace(/[^A-Za-z0-9]+/g, "_")}.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+    showToast("Certificate PNG downloaded!", "success");
   }
 
   // ===========================================================================
@@ -1356,15 +1507,18 @@ Each object in the JSON array MUST have:
         errBox.classList.add("hidden");
         closeAdminLoginModal();
         showToast("Admin signed in successfully.", "success");
-        openAdminModal();
+        openAdminModal(pendingAdminTab);
       } else {
         errBox.textContent = "Invalid admin email or password.";
         errBox.classList.remove("hidden");
       }
     });
 
-    // Admin Modal
-    $("openAdminBtn").addEventListener("click", openAdminModal);
+    // Admin Modal & Password-Protected Certificate Button
+    $("openAdminBtn").addEventListener("click", () => openAdminModal("tabReports"));
+    if ($("openCertBtn")) {
+      $("openCertBtn").addEventListener("click", () => openAdminModal("tabCertificate"));
+    }
     $("closeAdminBtn").addEventListener("click", closeAdminModal);
     if ($("adminLogoutBtn")) {
       $("adminLogoutBtn").addEventListener("click", () => {
@@ -1389,6 +1543,10 @@ Each object in the JSON array MUST have:
         const tabId = btn.getAttribute("data-tab");
         $(tabId).classList.add("active");
         if (tabId === "tabReports") renderAdminReports();
+        if (tabId === "tabCertificate") {
+          populateCertAttemptSelect();
+          updateCertPreview();
+        }
         if (tabId === "tabQuestionMaker") {
           populateQmLectureSelect();
           renderQmQuestionList();
@@ -1509,6 +1667,36 @@ Each object in the JSON array MUST have:
       updateLockoutUI();
       showToast("All 3-hour lockouts cleared.", "success");
     });
+
+    // Certificate Generator Events
+    if ($("certAttemptSelect")) {
+      $("certAttemptSelect").addEventListener("change", (e) => {
+        const passedAttempts = (state.history || []).filter((h) => h.passed);
+        const item = passedAttempts[Number(e.target.value)];
+        if (!item) return;
+        $("certStudentName").value = item.learnerName || "";
+        $("certExamTitle").value = item.lectureTitle || "IELTS Reading Exam";
+        $("certScoreText").value = `${item.score} / ${item.total} (${item.percent}% — PASSED)`;
+        $("certIssueDate").value = new Date(item.timestamp).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+        $("certIdInput").value = generateCertId();
+        updateCertPreview();
+      });
+    }
+    ["certStudentName", "certExamTitle", "certScoreText", "certOrgName", "certSignatory", "certIssueDate", "certIdInput"].forEach((id) => {
+      if ($(id)) $(id).addEventListener("input", updateCertPreview);
+    });
+    if ($("certNewIdBtn")) {
+      $("certNewIdBtn").addEventListener("click", () => {
+        $("certIdInput").value = generateCertId();
+        updateCertPreview();
+      });
+    }
+    if ($("certPrintBtn")) {
+      $("certPrintBtn").addEventListener("click", () => window.print());
+    }
+    if ($("certDownloadPngBtn")) {
+      $("certDownloadPngBtn").addEventListener("click", downloadCertificatePng);
+    }
 
     // Admin Reports Filter, Search, Export & Print
     $("reportSearchInput").addEventListener("input", renderAdminReports);
