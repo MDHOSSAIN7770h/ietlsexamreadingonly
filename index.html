@@ -65,7 +65,7 @@
         <span class="dot-online"></span>
         <div style="flex:1;min-width:0;">
           <div class="sidebar-learner-name" id="learnerChipName">Learner</div>
-          <div class="sidebar-learner-role">Active Candidate</div>
+          <div class="sidebar-learner-role" id="sidebarValidityMini">Active Candidate</div>
         </div>
         <button id="switchUserBtn" class="btn-link" title="Switch learner">Switch</button>
       </div>
@@ -223,8 +223,9 @@
           </form>
 
           <p class="form-note">
-            Your progress, passed exams, and any 3-hour retake lockouts are securely tracked per learner profile (Email / WhatsApp).
+            Your progress, passed exams, and any 3-hour retake lockouts are securely tracked per learner profile (Email / WhatsApp). Default student validity is <strong>90 days</strong> (Admin has unlimited lifetime access).
           </p>
+          <div id="regValidityPreview" class="validity-inline-note hidden"></div>
         </div>
       </div>
 
@@ -247,6 +248,28 @@
           <p class="section-sub">Select one of the three IELTS Reading tracks to view available video lectures and exams.</p>
         </div>
         <button id="backToRegisterBtn" class="btn btn-outline btn-sm">← Edit Learner Info</button>
+      </div>
+
+      <!-- Automatic Account Registration & 90-Day Expiry Card -->
+      <div id="homeValidityCard" class="validity-card hidden">
+        <div class="validity-grid">
+          <div class="validity-item">
+            <span class="stat-label">Registered Date</span>
+            <strong id="valRegDate">-</strong>
+          </div>
+          <div class="validity-item">
+            <span class="stat-label">Expiry Date (90 Days)</span>
+            <strong id="valExpDate">-</strong>
+          </div>
+          <div class="validity-item">
+            <span class="stat-label">Account Status</span>
+            <span id="valStatusBadge" class="badge badge-success">Active</span>
+          </div>
+        </div>
+        <div id="valExpiredAlert" class="lockout-box hidden" style="margin:12px 0 0;">
+          <div class="lockout-title">Your 90-day usage period has expired!</div>
+          <div class="lockout-sub">আপনার ৯০ দিনের মেয়াদ শেষ হয়ে গেছে। নতুন করে চালু করতে অ্যাডমিনের সাথে যোগাযোগ করুন (Admin can reset your date anytime).</div>
+        </div>
       </div>
 
       <div id="categoryGrid" class="category-grid"></div>
@@ -704,7 +727,9 @@
                 <th>Passed</th>
                 <th>Failed</th>
                 <th>Avg %</th>
+                <th>Registered / Expiry</th>
                 <th>Status</th>
+                <th>Admin Duration</th>
               </tr>
             </thead>
             <tbody id="userSummaryTableBody"></tbody>

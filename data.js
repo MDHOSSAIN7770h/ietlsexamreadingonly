@@ -10,6 +10,7 @@ const STORAGE_KEYS = {
   HISTORY: "ielts_portal_history_v1",
   GEMINI_KEY: "ielts_portal_gemini_key_v1",
   CERTIFICATES: "ielts_portal_certificates_v1",
+  MEMBERSHIPS: "ielts_portal_memberships_v1",
 };
 
 // IELTS Band Score Estimator (0–9) from percentage
@@ -35,6 +36,7 @@ const EXAM_RULES = {
   examTimeSeconds: 5 * 60,
   passPercentage: 80, // 4 out of 5 correct
   lockoutHours: 3,    // 3 hours block after a failure
+  defaultValidityDays: 90, // 90 days learner usage validity
   targetBankSize: 50, // Generate 50 MCQs per lecture
   failMessage: "you have failed pls learn more and then sit for exam",
   lockoutMessage: "PLEASE READ AND COME AFTER 3 HOURS",

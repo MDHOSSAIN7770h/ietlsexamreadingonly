@@ -11,6 +11,7 @@
     lectures: [],
     progress: {}, // { [learnerKey]: { [lectureId]: { passed: bool, bestScore: number } } }
     lockouts: {}, // { [learnerKey]: { until: timestamp, lectureTitle: string } }
+    memberships: {}, // { [learnerKey]: { name, email, whatsapp, registeredAt, expiresAt, isAdmin } }
     history: [],  // Array of attempt records
     selectedCategory: null,
     selectedLecture: null,
@@ -95,8 +96,12 @@
     state.lectures = readStorage(STORAGE_KEYS.LECTURES, null) || structuredClone(DEFAULT_LECTURES);
     state.progress = readStorage(STORAGE_KEYS.PROGRESS, {});
     state.lockouts = readStorage(STORAGE_KEYS.LOCKOUTS, {});
+    state.memberships = readStorage(STORAGE_KEYS.MEMBERSHIPS, {});
     state.history = readStorage(STORAGE_KEYS.HISTORY, []);
     state.learner = readStorage(STORAGE_KEYS.LEARNER, null);
+    if (state.learner) {
+      ensureMembership(state.learner);
+    }
 
     // Ensure starter data saved on first visit
     if (!localStorage.getItem(STORAGE_KEYS.LECTURES)) {
@@ -122,14 +127,92 @@
     $("learnerEmail").value = learner.email || "";
   }
 
+  function isAdminUser(learner = state.learner) {
+    if (!learner) return false;
+    return (learner.email || "").trim().toLowerCase() === ADMIN_AUTH.email.toLowerCase();
+  }
+
+  function formatShortDate(ts) {
+    if (!ts) return "Unlimited";
+    return new Date(ts).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+  }
+
+  function ensureMembership(learner = state.learner) {
+    if (!learner) return null;
+    const key = getLearnerKey(learner);
+    const adminFlag = isAdminUser(learner);
+    const days = EXAM_RULES.defaultValidityDays || 90;
+    const existing = state.memberships[key];
+
+    if (existing) {
+      existing.name = learner.name || existing.name;
+      existing.email = learner.email || existing.email;
+      existing.whatsapp = learner.whatsapp || existing.whatsapp;
+      if (adminFlag) {
+        existing.isAdmin = true;
+        existing.expiresAt = null;
+      }
+      writeStorage(STORAGE_KEYS.MEMBERSHIPS, state.memberships);
+      return existing;
+    }
+
+    const now = Date.now();
+    const record = {
+      name: learner.name,
+      email: learner.email,
+      whatsapp: learner.whatsapp,
+      registeredAt: now,
+      expiresAt: adminFlag ? null : now + days * 24 * 60 * 60 * 1000,
+      isAdmin: adminFlag,
+    };
+    state.memberships[key] = record;
+    writeStorage(STORAGE_KEYS.MEMBERSHIPS, state.memberships);
+    return record;
+  }
+
+  function getMembershipStatus(learner = state.learner) {
+    if (!learner) return null;
+    const m = ensureMembership(learner);
+    if (!m) return null;
+    if (m.isAdmin || isAdminUser(learner) || !m.expiresAt) {
+      return { ...m, isAdmin: true, expired: false, daysLeft: Infinity };
+    }
+    const diffMs = m.expiresAt - Date.now();
+    const daysLeft = Math.max(0, Math.ceil(diffMs / (24 * 60 * 60 * 1000)));
+    return { ...m, isAdmin: false, expired: diffMs <= 0, daysLeft };
+  }
+
+  function resetMembershipDays(key, days = 90) {
+    const m = state.memberships[key];
+    if (!m) return;
+    if (m.isAdmin || (m.email || "").trim().toLowerCase() === ADMIN_AUTH.email.toLowerCase()) {
+      m.isAdmin = true;
+      m.expiresAt = null;
+    } else {
+      const now = Date.now();
+      m.registeredAt = now;
+      m.expiresAt = now + days * 24 * 60 * 60 * 1000;
+    }
+    writeStorage(STORAGE_KEYS.MEMBERSHIPS, state.memberships);
+    updateLearnerChip();
+    renderAdminReports();
+    if (window.CloudSync) {
+      window.CloudSync.syncAll("full_sync", state, { learnerKey: key });
+    }
+  }
+
   function updateLearnerChip() {
     const chip = $("learnerChip");
     const topUserPill = $("topbarUserPill");
     const topUserName = $("topbarUserName");
     const topLoginBtn = $("topbarLoginBtn");
     const topLogoutBtn = $("topbarLogoutBtn");
+    const sideMini = $("sidebarValidityMini");
+    const valCard = $("homeValidityCard");
+    const regPreview = $("regValidityPreview");
 
     if (state.learner) {
+      const ms = getMembershipStatus(state.learner);
       $("learnerChipName").textContent = state.learner.name;
       chip.classList.remove("hidden");
       if (topUserPill && topUserName) {
@@ -138,11 +221,51 @@
       }
       if (topLoginBtn) topLoginBtn.classList.add("hidden");
       if (topLogoutBtn) topLogoutBtn.classList.remove("hidden");
+
+      if (ms && sideMini) {
+        sideMini.textContent = ms.isAdmin
+          ? "Admin • Unlimited Access"
+          : ms.expired
+          ? `Expired (${formatShortDate(ms.expiresAt)})`
+          : `Valid: ${ms.daysLeft}d left`;
+      }
+
+      if (ms && valCard) {
+        valCard.classList.remove("hidden", "expired", "unlimited");
+        $("valRegDate").textContent = formatShortDate(ms.registeredAt);
+        $("valExpDate").textContent = ms.isAdmin ? "Unlimited (No Expiry)" : formatShortDate(ms.expiresAt);
+        const badge = $("valStatusBadge");
+        const expAlert = $("valExpiredAlert");
+        if (ms.isAdmin) {
+          valCard.classList.add("unlimited");
+          badge.className = "badge badge-warning";
+          badge.textContent = "ADMIN • UNLIMITED";
+          expAlert.classList.add("hidden");
+        } else if (ms.expired) {
+          valCard.classList.add("expired");
+          badge.className = "badge badge-danger";
+          badge.textContent = "EXPIRED";
+          expAlert.classList.remove("hidden");
+        } else {
+          badge.className = ms.daysLeft <= 15 ? "badge badge-warning" : "badge badge-success";
+          badge.textContent = `ACTIVE • ${ms.daysLeft} Days Left`;
+          expAlert.classList.add("hidden");
+        }
+      }
+
+      if (ms && regPreview) {
+        regPreview.classList.remove("hidden");
+        regPreview.textContent = ms.isAdmin
+          ? `Admin Account: Unlimited Lifetime Access (No Expiry).`
+          : `Registered: ${formatShortDate(ms.registeredAt)} • Expiry: ${formatShortDate(ms.expiresAt)} (${ms.expired ? "EXPIRED" : ms.daysLeft + " days left"})`;
+      }
     } else {
       chip.classList.add("hidden");
       if (topUserPill) topUserPill.classList.add("hidden");
       if (topLoginBtn) topLoginBtn.classList.remove("hidden");
       if (topLogoutBtn) topLogoutBtn.classList.add("hidden");
+      if (valCard) valCard.classList.add("hidden");
+      if (regPreview) regPreview.classList.add("hidden");
     }
   }
 
@@ -466,6 +589,12 @@
 
   // Start Randomized 5-MCQ Quiz
   function startQuiz(lecture) {
+    const ms = getMembershipStatus(state.learner);
+    if (ms && !ms.isAdmin && ms.expired) {
+      showToast("Your 90-day access period has expired. Please contact Admin to renew.", "error");
+      return;
+    }
+
     const lockout = getActiveLockout();
     if (lockout) {
       showToast(`${EXAM_RULES.lockoutMessage} (${formatDuration(lockout.until - Date.now())})`, "error");
@@ -983,6 +1112,10 @@
     if (state.learner) {
       ensureUser(getLearnerKey(), state.learner.name, state.learner.whatsapp, state.learner.email);
     }
+    Object.keys(state.memberships || {}).forEach((k) => {
+      const m = state.memberships[k];
+      ensureUser(k, m.name, m.whatsapp, m.email);
+    });
     all.forEach((h) => {
       const u = ensureUser(h.learnerKey, h.learnerName, h.whatsapp, h.email);
       if (!u) return;
@@ -1011,12 +1144,17 @@
     if (userBody) {
       const users = Array.from(userMap.values());
       if (users.length === 0) {
-        userBody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--text-muted);padding:18px;">No learners recorded yet.</td></tr>`;
+        userBody.innerHTML = `<tr><td colspan="10" style="text-align:center;color:var(--text-muted);padding:18px;">No learners recorded yet.</td></tr>`;
       } else {
         userBody.innerHTML = users
           .map((u) => {
             const avgPct = u.attempts ? Math.round(u.percentSum / u.attempts) : 0;
             const locked = Boolean(state.lockouts[u.key]?.until > Date.now());
+            const m = state.memberships[u.key] || null;
+            const isAdm = m?.isAdmin || (u.email || "").toLowerCase() === ADMIN_AUTH.email.toLowerCase();
+            const isExp = !isAdm && m?.expiresAt && m.expiresAt <= Date.now();
+            const regText = m?.registeredAt ? formatShortDate(m.registeredAt) : "-";
+            const expText = isAdm ? "Unlimited" : m?.expiresAt ? formatShortDate(m.expiresAt) : "-";
             return `
               <tr>
                 <td><strong>${escapeHtml(u.name)}</strong></td>
@@ -1026,11 +1164,47 @@
                 <td style="color:var(--success);font-weight:700;">${u.passed}</td>
                 <td style="color:var(--danger);font-weight:700;">${u.failed}</td>
                 <td>${avgPct}%</td>
-                <td>${locked ? `<span class="badge badge-danger">Blocked (3h)</span>` : `<span class="badge badge-success">Active</span>`}</td>
+                <td style="white-space:nowrap;font-size:12px;">Reg: ${escapeHtml(regText)}<br>Exp: <strong>${escapeHtml(expText)}</strong></td>
+                <td>${
+                  isAdm
+                    ? `<span class="badge badge-warning">Admin • Lifetime</span>`
+                    : isExp
+                    ? `<span class="badge badge-danger">Expired</span>`
+                    : locked
+                    ? `<span class="badge badge-danger">Blocked (3h)</span>`
+                    : `<span class="badge badge-success">Active</span>`
+                }</td>
+                <td style="white-space:nowrap;">
+                  ${
+                    isAdm
+                      ? `<span class="badge badge-muted">No Limit</span>`
+                      : `<button class="btn btn-primary btn-sm" style="padding:4px 8px;font-size:12px;" data-reset-90="${escapeHtml(u.key)}">+90d</button>
+                         <button class="btn btn-outline btn-sm" style="padding:4px 8px;font-size:12px;" data-reset-custom="${escapeHtml(u.key)}">Set</button>`
+                  }
+                </td>
               </tr>
             `;
           })
           .join("");
+
+        userBody.querySelectorAll("[data-reset-90]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const k = btn.getAttribute("data-reset-90");
+            resetMembershipDays(k, 90);
+            showToast("User validity reset to 90 days from today!", "success");
+          });
+        });
+
+        userBody.querySelectorAll("[data-reset-custom]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const k = btn.getAttribute("data-reset-custom");
+            const input = prompt("Enter number of valid usage days from today (e.g. 30, 60, 90, 180, 365):", "90");
+            if (!input) return;
+            const d = Math.max(1, Math.min(3650, parseInt(input, 10) || 90));
+            resetMembershipDays(k, d);
+            showToast(`User validity reset to ${d} days from today!`, "success");
+          });
+        });
       }
     }
 
@@ -1525,6 +1699,7 @@ Each object in the JSON array MUST have:
 
       state.learner = { name, whatsapp, email };
       writeStorage(STORAGE_KEYS.LEARNER, state.learner);
+      ensureMembership(state.learner);
       updateLearnerChip();
       renderCategories();
       showView("viewCategories");
