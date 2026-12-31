@@ -188,6 +188,11 @@
           <p class="card-subtitle">Enter your details below to begin your IELTS Reading exam.</p>
 
           <form id="registerForm" autocomplete="on">
+            <!-- Anti-bot honeypot field (hidden from real learners) -->
+            <div style="position:absolute;left:-9999px;top:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
+              <label for="botWebsiteTrap">Leave this field empty</label>
+              <input type="text" id="botWebsiteTrap" name="website_trap" tabindex="-1" autocomplete="off" />
+            </div>
             <div class="form-group">
               <label for="learnerName">Full Name <span class="req">*</span></label>
               <input type="text" id="learnerName" placeholder="e.g. Ayesha Rahman" required />
@@ -910,6 +915,16 @@
       </div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Privacy Curtain (deters screenshots / tab switching during exam) -->
+  <div id="privacyCurtain" class="privacy-curtain hidden" aria-hidden="true">
+    <div class="privacy-curtain-card">
+      <div style="font-size:42px;margin-bottom:10px;">🛡️</div>
+      <h2>Exam Screen Protected</h2>
+      <p>Screenshots, copying, and switching tabs are restricted during the exam.</p>
+      <p style="font-size:17px;color:#93c5fd;margin-top:8px;">Click anywhere or return to this tab to continue.</p>
     </div>
   </div>
 

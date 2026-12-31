@@ -1407,6 +1407,16 @@ Each object in the JSON array MUST have:
 
     $("registerForm").addEventListener("submit", (e) => {
       e.preventDefault();
+      // Anti-bot honeypot & instant-submit check
+      const trap = ($("botWebsiteTrap")?.value || "").trim();
+      if (trap) {
+        showToast("Bot submission blocked.", "error");
+        return;
+      }
+      if (Date.now() - pageLoadedAt < 1200) {
+        showToast("Please take a moment before submitting.", "error");
+        return;
+      }
       const name = $("learnerName").value.trim();
       const whatsapp = $("learnerWhatsapp").value.trim();
       const email = $("learnerEmail").value.trim();
@@ -1695,7 +1705,11 @@ Each object in the JSON array MUST have:
       });
     }
     if ($("certPrintBtn")) {
-      $("certPrintBtn").addEventListener("click", () => window.print());
+      $("certPrintBtn").addEventListener("click", () => {
+        document.body.classList.add("cert-printing");
+        window.print();
+        setTimeout(() => document.body.classList.remove("cert-printing"), 800);
+      });
     }
     if ($("certDownloadPngBtn")) {
       $("certDownloadPngBtn").addEventListener("click", downloadCertificatePng);
@@ -1933,6 +1947,104 @@ Each object in the JSON array MUST have:
   }
 
   document.addEventListener("DOMContentLoaded", init);
+
+  // ===========================================================================
+  // Anti-Copy, No Right-Click, No Inspect, Screenshot Deterrent & Anti-Bot
+  // ===========================================================================
+  const pageLoadedAt = Date.now();
+  let lastGuardToastAt = 0;
+
+  function notifyGuard(msg) {
+    const now = Date.now();
+    if (now - lastGuardToastAt < 1800) return;
+    lastGuardToastAt = now;
+    try {
+      showToast(msg, "error");
+    } catch {}
+  }
+
+  function isEditableTarget(el) {
+    if (!el) return false;
+    const tag = (el.tagName || "").toLowerCase();
+    return tag === "input" || tag === "textarea" || tag === "select" || el.isContentEditable;
+  }
+
+  function isAdminOpen() {
+    const m = document.getElementById("adminModal");
+    return Boolean(m && !m.classList.contains("hidden"));
+  }
+
+  function showPrivacyCurtain(ms = 2200) {
+    const curtain = document.getElementById("privacyCurtain");
+    if (!curtain || isAdminOpen()) return;
+    curtain.classList.remove("hidden");
+    clearTimeout(curtain._hideTimer);
+    if (ms > 0) {
+      curtain._hideTimer = setTimeout(() => curtain.classList.add("hidden"), ms);
+    }
+  }
+
+  function hidePrivacyCurtain() {
+    const curtain = document.getElementById("privacyCurtain");
+    if (!curtain) return;
+    clearTimeout(curtain._hideTimer);
+    curtain.classList.add("hidden");
+  }
+
+  // Block right-click context menu (except inside editable fields in Admin)
+  document.addEventListener("contextmenu", (e) => {
+    if (isAdminOpen() && isEditableTarget(e.target)) return;
+    e.preventDefault();
+    notifyGuard("Right-click is disabled on this exam portal.");
+  });
+
+  // Block copy, cut & drag outside editable inputs / Admin Panel
+  ["copy", "cut", "dragstart"].forEach((evtName) => {
+    document.addEventListener(evtName, (e) => {
+      if (isAdminOpen() || isEditableTarget(e.target)) return;
+      e.preventDefault();
+      notifyGuard("Copying content is disabled for exam security.");
+    });
+  });
+
+  // Block common DevTools / Inspect / View Source / Save / PrintScreen shortcuts
+  document.addEventListener("keydown", (e) => {
+    const key = (e.key || "").toLowerCase();
+    const ctrlOrMeta = e.ctrlKey || e.metaKey;
+
+    if (e.key === "PrintScreen" || e.keyCode === 44) {
+      showPrivacyCurtain(2600);
+      try { navigator.clipboard?.writeText?.("Screenshots are disabled during this exam."); } catch {}
+      notifyGuard("Screenshots are discouraged on this exam portal.");
+      e.preventDefault();
+      return;
+    }
+
+    if (
+      e.key === "F12" ||
+      (ctrlOrMeta && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+      (ctrlOrMeta && ["u", "s"].includes(key)) ||
+      (ctrlOrMeta && key === "p" && !isAdminOpen()) ||
+      (ctrlOrMeta && key === "c" && !isAdminOpen() && !isEditableTarget(e.target))
+    ) {
+      e.preventDefault();
+      notifyGuard("Inspect, copy, and save shortcuts are disabled.");
+    }
+  });
+
+  // Blur exam screen if learner leaves tab / window during an active quiz
+  document.addEventListener("visibilitychange", () => {
+    const quizView = document.getElementById("viewQuiz");
+    if (quizView && quizView.classList.contains("active")) {
+      if (document.hidden) showPrivacyCurtain(0);
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    if (e.target && e.target.closest && e.target.closest("#privacyCurtain")) {
+      hidePrivacyCurtain();
+    }
+  });
 
   // ===========================================================================
   // PWA Mobile & Desktop Install Support
