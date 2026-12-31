@@ -1,0 +1,1786 @@
+// =============================================================================
+// IELTS Reading AI-Based Exam Portal — Core Application Logic
+// =============================================================================
+
+(function () {
+  "use strict";
+
+  // Application State
+  const state = {
+    learner: null,
+    lectures: [],
+    progress: {}, // { [learnerKey]: { [lectureId]: { passed: bool, bestScore: number } } }
+    lockouts: {}, // { [learnerKey]: { until: timestamp, lectureTitle: string } }
+    history: [],  // Array of attempt records
+    selectedCategory: null,
+    selectedLecture: null,
+    activeQuiz: null, // { lecture, questions[], index, answers[], timeRemainingSec, startedAt }
+    countdownInterval: null,
+    quizTimerInterval: null,
+  };
+
+  // DOM Helper
+  const $ = (id) => document.getElementById(id);
+
+  // Storage Helpers
+  function readStorage(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function writeStorage(key, value) {
+    localStorage.setItem(key, JSON.stringify(value));
+  }
+
+  function getLearnerKey(learner = state.learner) {
+    if (!learner) return "";
+    const email = (learner.email || "").trim().toLowerCase();
+    const wa = (learner.whatsapp || "").replace(/\D+/g, "");
+    return `${email}__${wa}`;
+  }
+
+  function formatDuration(ms) {
+    if (ms <= 0) return "00:00:00";
+    const totalSeconds = Math.ceil(ms / 1000);
+    const hrs = Math.floor(totalSeconds / 3600);
+    const mins = Math.floor((totalSeconds % 3600) / 60);
+    const secs = totalSeconds % 60;
+    return [hrs, mins, secs].map((n) => String(n).padStart(2, "0")).join(":");
+  }
+
+  function showToast(message, type = "info") {
+    const toast = $("toast");
+    toast.textContent = message;
+    toast.className = `toast ${type === "error" ? "toast-error" : type === "success" ? "toast-success" : ""}`;
+    toast.classList.remove("hidden");
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => toast.classList.add("hidden"), 3500);
+  }
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function normalizeYouTubeEmbed(url) {
+    if (!url) return "";
+    const trimmed = url.trim();
+    if (trimmed.includes("/embed/")) return trimmed;
+    const ytMatch = trimmed.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+    if (ytMatch) {
+      return `https://www.youtube.com/embed/${ytMatch[1]}`;
+    }
+    return trimmed;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  // Initialization
+  function init() {
+    state.lectures = readStorage(STORAGE_KEYS.LECTURES, null) || structuredClone(DEFAULT_LECTURES);
+    state.progress = readStorage(STORAGE_KEYS.PROGRESS, {});
+    state.lockouts = readStorage(STORAGE_KEYS.LOCKOUTS, {});
+    state.history = readStorage(STORAGE_KEYS.HISTORY, []);
+    state.learner = readStorage(STORAGE_KEYS.LEARNER, null);
+
+    // Ensure starter data saved on first visit
+    if (!localStorage.getItem(STORAGE_KEYS.LECTURES)) {
+      writeStorage(STORAGE_KEYS.LECTURES, state.lectures);
+    }
+
+    bindEvents();
+    startLockoutTicker();
+
+    if (state.learner) {
+      fillLearnerForm(state.learner);
+      updateLearnerChip();
+      renderCategories();
+      showView("viewCategories");
+    } else {
+      showView("viewRegister");
+    }
+  }
+
+  function fillLearnerForm(learner) {
+    $("learnerName").value = learner.name || "";
+    $("learnerWhatsapp").value = learner.whatsapp || "";
+    $("learnerEmail").value = learner.email || "";
+  }
+
+  function updateLearnerChip() {
+    const chip = $("learnerChip");
+    const topUserPill = $("topbarUserPill");
+    const topUserName = $("topbarUserName");
+    const topLoginBtn = $("topbarLoginBtn");
+    const topLogoutBtn = $("topbarLogoutBtn");
+
+    if (state.learner) {
+      $("learnerChipName").textContent = state.learner.name;
+      chip.classList.remove("hidden");
+      if (topUserPill && topUserName) {
+        topUserName.textContent = state.learner.name;
+        topUserPill.classList.remove("hidden");
+      }
+      if (topLoginBtn) topLoginBtn.classList.add("hidden");
+      if (topLogoutBtn) topLogoutBtn.classList.remove("hidden");
+    } else {
+      chip.classList.add("hidden");
+      if (topUserPill) topUserPill.classList.add("hidden");
+      if (topLoginBtn) topLoginBtn.classList.remove("hidden");
+      if (topLogoutBtn) topLogoutBtn.classList.add("hidden");
+    }
+  }
+
+  function formatQuizTimer(sec) {
+    const clamped = Math.max(0, Math.floor(sec));
+    const mins = Math.floor(clamped / 60);
+    const rem = clamped % 60;
+    return `${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+  }
+
+  function stopQuizTimer() {
+    if (state.quizTimerInterval) {
+      clearInterval(state.quizTimerInterval);
+      state.quizTimerInterval = null;
+    }
+  }
+
+  function updateQuizTimerBadge(remainingSec) {
+    const badge = $("quizTimerBadge");
+    if (!badge) return;
+    badge.textContent = `⏱ ${formatQuizTimer(remainingSec)}`;
+    badge.classList.remove("warning", "critical");
+    if (remainingSec <= 30) {
+      badge.classList.add("critical");
+    } else if (remainingSec <= 60) {
+      badge.classList.add("warning");
+    }
+  }
+
+  function startQuizTimer() {
+    stopQuizTimer();
+    const quiz = state.activeQuiz;
+    if (!quiz) return;
+    updateQuizTimerBadge(quiz.timeRemainingSec);
+    state.quizTimerInterval = setInterval(() => {
+      if (!state.activeQuiz) {
+        stopQuizTimer();
+        return;
+      }
+      state.activeQuiz.timeRemainingSec -= 1;
+      updateQuizTimerBadge(state.activeQuiz.timeRemainingSec);
+      if (state.activeQuiz.timeRemainingSec <= 0) {
+        stopQuizTimer();
+        showToast("Time is up! Your 5-minute exam has been auto-submitted.", "error");
+        finishQuiz(true);
+      }
+    }, 1000);
+  }
+
+  function setActiveSidebarCard(cardId) {
+    document.querySelectorAll(".portal-sidebar .nav-btn-card").forEach((b) => b.classList.remove("active"));
+    const el = cardId ? $(cardId) : null;
+    if (el) el.classList.add("active");
+  }
+
+  function showView(viewId) {
+    if (viewId !== "viewQuiz") stopQuizTimer();
+    document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+    const target = $(viewId);
+    if (target) target.classList.add("active");
+    if (viewId === "viewRegister") setActiveSidebarCard("navHomeBtn");
+    else if (viewId === "viewLectures" || viewId === "viewLectureDetail" || viewId === "viewQuiz" || viewId === "viewSubmitted" || viewId === "viewResult") {
+      if (state.selectedCategory === "practice") setActiveSidebarCard("navPracticeBtn");
+      else if (state.selectedCategory === "additional") setActiveSidebarCard("navAdditionalBtn");
+      else if (state.selectedCategory === "model") setActiveSidebarCard("navModelBtn");
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    updateLockoutUI();
+  }
+
+  // Lockout Logic
+  function getActiveLockout(key = getLearnerKey()) {
+    if (!key) return null;
+    const entry = state.lockouts[key];
+    if (!entry) return null;
+    if (entry.until <= Date.now()) {
+      delete state.lockouts[key];
+      writeStorage(STORAGE_KEYS.LOCKOUTS, state.lockouts);
+      return null;
+    }
+    return entry;
+  }
+
+  function applyThreeHourLockout(lectureTitle) {
+    const key = getLearnerKey();
+    const until = Date.now() + EXAM_RULES.lockoutHours * 60 * 60 * 1000;
+    state.lockouts[key] = {
+      until,
+      lectureTitle,
+      learnerName: state.learner.name,
+      email: state.learner.email,
+      whatsapp: state.learner.whatsapp,
+    };
+    writeStorage(STORAGE_KEYS.LOCKOUTS, state.lockouts);
+    updateLockoutUI();
+    if (window.CloudSync) {
+      window.CloudSync.syncAll("lockout", state, { learnerKey: key, lockout: state.lockouts[key] });
+    }
+  }
+
+  function startLockoutTicker() {
+    if (state.countdownInterval) clearInterval(state.countdownInterval);
+    state.countdownInterval = setInterval(updateLockoutUI, 1000);
+  }
+
+  function updateLockoutUI() {
+    const lockout = getActiveLockout();
+    const timerPill = $("globalLockoutTimer");
+    if (lockout) {
+      const remaining = formatDuration(lockout.until - Date.now());
+      if (timerPill) {
+        timerPill.classList.remove("hidden");
+        timerPill.textContent = `Exam Retry: ${remaining}`;
+      }
+
+      const detailBox = $("detailLockoutBox");
+      const beginBtn = $("beginQuizBtn");
+      if (detailBox && beginBtn) {
+        detailBox.classList.remove("hidden");
+        $("detailLockoutTimer").textContent = remaining;
+        beginBtn.disabled = true;
+      }
+
+      const resultBox = $("resultLockoutBox");
+      if (resultBox && !resultBox.classList.contains("hidden")) {
+        $("resultLockoutTimer").textContent = remaining;
+      }
+    } else {
+      if (timerPill) timerPill.classList.add("hidden");
+      const detailBox = $("detailLockoutBox");
+      const beginBtn = $("beginQuizBtn");
+      if (detailBox && beginBtn) {
+        detailBox.classList.add("hidden");
+        beginBtn.disabled = false;
+      }
+    }
+  }
+
+  // Progression Helpers
+  function getCategoryLectures(categoryId) {
+    return state.lectures
+      .filter((l) => l.category === categoryId)
+      .sort((a, b) => a.number - b.number);
+  }
+
+  function isLecturePassed(lectureId) {
+    const lp = state.progress[getLearnerKey()] || {};
+    return Boolean(lp[lectureId]?.passed);
+  }
+
+  function getLectureBestScore(lectureId) {
+    const lp = state.progress[getLearnerKey()] || {};
+    return lp[lectureId]?.bestScore ?? null;
+  }
+
+  function isLectureUnlocked(lecture, categoryLectures) {
+    if (lecture.number === categoryLectures[0]?.number) return true;
+    const idx = categoryLectures.findIndex((l) => l.id === lecture.id);
+    if (idx <= 0) return true;
+    const prev = categoryLectures[idx - 1];
+    return isLecturePassed(prev.id);
+  }
+
+  // Render Category Selection View
+  function renderCategories() {
+    const grid = $("categoryGrid");
+    grid.innerHTML = "";
+
+    EXAM_CATEGORIES.forEach((cat, idx) => {
+      const catLectures = getCategoryLectures(cat.id);
+      const passedCount = catLectures.filter((l) => isLecturePassed(l.id)).length;
+      const totalQuestions = catLectures.reduce((sum, l) => sum + (l.questions?.length || 0), 0);
+
+      const card = document.createElement("div");
+      card.className = "category-card";
+      card.innerHTML = `
+        <div class="lecture-top">
+          <div class="category-number">${idx + 1}</div>
+          <span class="badge badge-primary">${escapeHtml(cat.badge)}</span>
+        </div>
+        <h3>${escapeHtml(cat.name)}</h3>
+        <p>${escapeHtml(cat.description)}</p>
+        <div class="lecture-meta">
+          <span>${catLectures.length} Lectures</span>
+          <span>${totalQuestions} MCQs Pool</span>
+          <span>${passedCount}/${catLectures.length} Passed</span>
+        </div>
+        <div class="category-footer">
+          <span>Open ${escapeHtml(cat.shortName)} Track</span>
+          <span>→</span>
+        </div>
+      `;
+      card.addEventListener("click", () => {
+        state.selectedCategory = cat.id;
+        renderLectures(cat.id);
+        showView("viewLectures");
+      });
+      grid.appendChild(card);
+    });
+
+    renderHistory();
+  }
+
+  function renderHistory() {
+    const key = getLearnerKey();
+    const myAttempts = state.history.filter((h) => h.learnerKey === key).slice(0, 8);
+    $("historyCount").textContent = `${myAttempts.length} attempt${myAttempts.length === 1 ? "" : "s"}`;
+
+    const list = $("historyList");
+    if (myAttempts.length === 0) {
+      list.innerHTML = `<div class="empty-state">No exam attempts recorded yet. Select a track above to begin!</div>`;
+      return;
+    }
+
+    list.innerHTML = myAttempts
+      .map((item) => {
+        const dateStr = new Date(item.timestamp).toLocaleString();
+        return `
+          <div class="history-item">
+            <div>
+              <strong>${escapeHtml(item.lectureTitle)}</strong>
+              <div class="card-subtitle">${escapeHtml(dateStr)}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <strong>${item.score}/${item.total} (${item.percent}%)</strong>
+              <span class="badge ${item.passed ? "badge-success" : "badge-danger"}">
+                ${item.passed ? "PASSED" : "FAILED"}
+              </span>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  // Render Lecture List View
+  function renderLectures(categoryId) {
+    const cat = EXAM_CATEGORIES.find((c) => c.id === categoryId);
+    const list = getCategoryLectures(categoryId);
+    $("lectureViewEyebrow").textContent = `IELTS READING • ${cat.name.toUpperCase()}`;
+    $("lectureViewTitle").textContent = cat.name;
+
+    const container = $("lectureList");
+    container.innerHTML = "";
+
+    const lockout = getActiveLockout();
+
+    list.forEach((lecture) => {
+      const unlocked = isLectureUnlocked(lecture, list);
+      const passed = isLecturePassed(lecture.id);
+      const best = getLectureBestScore(lecture.id);
+      const bankLen = lecture.questions?.length || 0;
+
+      let statusBadge = `<span class="badge badge-muted">Locked</span>`;
+      if (passed) {
+        statusBadge = `<span class="badge badge-success">Passed (${best}/5)</span>`;
+      } else if (unlocked && lockout) {
+        statusBadge = `<span class="badge badge-danger">Blocked (3h)</span>`;
+      } else if (unlocked) {
+        statusBadge = `<span class="badge badge-primary">Unlocked</span>`;
+      }
+
+      const card = document.createElement("div");
+      card.className = `lecture-card ${!unlocked ? "locked" : ""} ${passed ? "passed" : ""}`;
+      card.innerHTML = `
+        <div class="lecture-top">
+          <span class="badge badge-muted">Exam ${String(lecture.number).padStart(2, "0")}</span>
+          ${statusBadge}
+        </div>
+        <h3>${escapeHtml(lecture.title)}</h3>
+        <p class="card-subtitle">${escapeHtml(lecture.documentSummary || "Watch the video lecture and complete 5 random MCQs.")}</p>
+        <div class="lecture-meta">
+          <span>Pool: ${bankLen} MCQs</span>
+          <span>Quiz: 5 Random (5 Marks)</span>
+          <span>Time: ${EXAM_RULES.examTimeMinutes} Min</span>
+          <span>Pass: 80% (4/5)</span>
+        </div>
+        <div style="margin-top:auto;padding-top:8px;">
+          <button class="btn ${passed ? "btn-outline" : "btn-primary"} btn-block" ${!unlocked ? "disabled" : ""}>
+            ${!unlocked ? "🔒 Pass Previous Exam to Unlock" : passed ? "Watch & Retake Exam" : lockout ? "📺 Watch Video & Read Notes (Exam Locked)" : "Open Video Lecture & Start Exam →"}
+          </button>
+        </div>
+      `;
+
+      const btn = card.querySelector("button");
+      if (unlocked) {
+        btn.addEventListener("click", () => {
+          state.selectedLecture = lecture;
+          openLectureDetail(lecture);
+        });
+      }
+
+      container.appendChild(card);
+    });
+  }
+
+  // Open Video Lecture Detail Screen
+  function openLectureDetail(lecture) {
+    const cat = EXAM_CATEGORIES.find((c) => c.id === lecture.category);
+    $("detailEyebrow").textContent = `${cat?.name || "Exam"} • Exam ${String(lecture.number).padStart(2, "0")}`;
+    $("detailTitle").textContent = lecture.title;
+    $("detailSummary").textContent =
+      lecture.documentSummary ||
+      "Study this lecture video and source document carefully before sitting for the randomized 5-MCQ exam.";
+    $("detailBankSize").textContent = `${lecture.questions?.length || 0} MCQs`;
+
+    const embedUrl = normalizeYouTubeEmbed(lecture.videoUrl);
+    $("lectureIframe").src = embedUrl;
+    $("openVideoExternal").href = lecture.videoUrl || "#";
+
+    const sourceLink = $("openSourceExternal");
+    if (lecture.sourceUrl) {
+      sourceLink.href = lecture.sourceUrl;
+      sourceLink.classList.remove("hidden");
+    } else {
+      sourceLink.classList.add("hidden");
+    }
+
+    showView("viewLectureDetail");
+  }
+
+  // Start Randomized 5-MCQ Quiz
+  function startQuiz(lecture) {
+    const lockout = getActiveLockout();
+    if (lockout) {
+      showToast(`${EXAM_RULES.lockoutMessage} (${formatDuration(lockout.until - Date.now())})`, "error");
+      updateLockoutUI();
+      return;
+    }
+
+    const pool = lecture.questions || [];
+    if (pool.length < 5) {
+      showToast("This lecture needs at least 5 MCQs in its question bank.", "error");
+      return;
+    }
+
+    const picked = shuffleArray(pool).slice(0, EXAM_RULES.questionsPerAttempt);
+
+    // Also shuffle options for each question while updating answer index
+    const randomized = picked.map((q) => {
+      const indexed = q.options.map((opt, idx) => ({ opt, isCorrect: idx === q.answer }));
+      const shuffledOpts = shuffleArray(indexed);
+      return {
+        ...q,
+        options: shuffledOpts.map((x) => x.opt),
+        answer: shuffledOpts.findIndex((x) => x.isCorrect),
+      };
+    });
+
+    state.activeQuiz = {
+      lecture,
+      questions: randomized,
+      index: 0,
+      answers: new Array(randomized.length).fill(null),
+      timeRemainingSec: EXAM_RULES.examTimeSeconds,
+      startedAt: Date.now(),
+    };
+
+    // Stop video playback when entering exam
+    $("lectureIframe").src = "";
+
+    renderCurrentQuestion();
+    showView("viewQuiz");
+    startQuizTimer();
+  }
+
+  function renderCurrentQuestion() {
+    const quiz = state.activeQuiz;
+    const q = quiz.questions[quiz.index];
+    const total = quiz.questions.length;
+    const currentNum = quiz.index + 1;
+
+    $("quizLectureLabel").textContent = `IELTS READING • ${quiz.lecture.title}`;
+    $("quizStepHeading").textContent = `Question ${currentNum} of ${total}`;
+    $("quizSkillBadge").textContent = q.skill || "Reading";
+    $("quizProgressBar").style.width = `${(currentNum / total) * 100}%`;
+    $("quizQuestionText").textContent = q.question;
+
+    const optionsEl = $("quizOptions");
+    optionsEl.innerHTML = "";
+    const letters = ["A", "B", "C", "D"];
+
+    q.options.forEach((optText, optIdx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `option-btn ${quiz.answers[quiz.index] === optIdx ? "selected" : ""}`;
+      btn.innerHTML = `
+        <span class="option-letter">${letters[optIdx] || optIdx + 1}</span>
+        <span>${escapeHtml(optText)}</span>
+      `;
+      btn.addEventListener("click", () => {
+        quiz.answers[quiz.index] = optIdx;
+        optionsEl.querySelectorAll(".option-btn").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        $("quizNextBtn").disabled = false;
+        $("quizHint").textContent = "Answer selected. Click continue to proceed.";
+      });
+      optionsEl.appendChild(btn);
+    });
+
+    const nextBtn = $("quizNextBtn");
+    nextBtn.disabled = quiz.answers[quiz.index] === null;
+    nextBtn.textContent = currentNum === total ? "SUBMIT" : "Next Question →";
+    $("quizHint").textContent = currentNum === total
+      ? "Last question! Click SUBMIT to finish your exam."
+      : "Select one answer to continue.";
+  }
+
+  function finishQuiz(timedOut = false) {
+    stopQuizTimer();
+    const quiz = state.activeQuiz;
+    if (!quiz) return;
+    const total = quiz.questions.length;
+    const elapsedSec = Math.min(
+      EXAM_RULES.examTimeSeconds,
+      Math.max(1, Math.round((Date.now() - quiz.startedAt) / 1000))
+    );
+    let score = 0;
+
+    quiz.questions.forEach((q, idx) => {
+      if (quiz.answers[idx] === q.answer) score += EXAM_RULES.marksPerQuestion;
+    });
+
+    const percent = Math.round((score / total) * 100);
+    const passed = percent >= EXAM_RULES.passPercentage;
+
+    // Record progress
+    const key = getLearnerKey();
+    if (!state.progress[key]) state.progress[key] = {};
+    const prev = state.progress[key][quiz.lecture.id] || { passed: false, bestScore: 0 };
+    state.progress[key][quiz.lecture.id] = {
+      passed: prev.passed || passed,
+      bestScore: Math.max(prev.bestScore, score),
+    };
+    writeStorage(STORAGE_KEYS.PROGRESS, state.progress);
+
+    // Record history
+    const attemptRecord = {
+      learnerKey: key,
+      learnerName: state.learner.name,
+      email: state.learner.email,
+      whatsapp: state.learner.whatsapp,
+      lectureId: quiz.lecture.id,
+      lectureTitle: quiz.lecture.title,
+      score,
+      total,
+      percent,
+      passed,
+      timedOut,
+      elapsedSec,
+      timestamp: Date.now(),
+    };
+    state.history.unshift(attemptRecord);
+    writeStorage(STORAGE_KEYS.HISTORY, state.history.slice(0, 200));
+
+    if (window.CloudSync) {
+      window.CloudSync.syncAll("attempt", state, { learnerKey: key, attempt: attemptRecord });
+    }
+
+    // Apply 3-hour lockout if failed
+    if (!passed) {
+      applyThreeHourLockout(quiz.lecture.title);
+    }
+
+    // Prepare full result view in advance, then show SUBMITTED → VIEW RESULT step first
+    renderResultScreen(quiz, score, total, percent, passed, timedOut, elapsedSec);
+    $("submittedHeading").textContent = timedOut
+      ? "Time's Up — Exam Submitted!"
+      : "Exam Submitted Successfully!";
+    $("submittedMessage").textContent = timedOut
+      ? "Your 5-minute exam time ended and your answers were automatically submitted. Click VIEW RESULT below to see your full score and correct answers."
+      : "Your answers have been saved. Click VIEW RESULT below to see your full score, pass/fail status, and correct answers.";
+    showView("viewSubmitted");
+  }
+
+  function renderResultScreen(quiz, score, total, percent, passed, timedOut = false, elapsedSec = 0) {
+    const card = $("resultCard");
+    card.className = `card result-card ${passed ? "passed" : "failed"}`;
+    $("resultIcon").textContent = passed ? "✓" : "✕";
+    $("resultHeading").textContent = passed
+      ? "Congratulations! You Passed This Exam!"
+      : timedOut
+      ? "Time's Up! Exam Auto-Submitted"
+      : "Exam Not Passed";
+    const timeNote = ` (Time taken: ${formatQuizTimer(elapsedSec)} / ${EXAM_RULES.examTimeMinutes}:00)`;
+    $("resultMessage").textContent = passed
+      ? `Great work, ${state.learner.name}! You scored ${percent}% (required: 80%).${timeNote} The next exam is now unlocked.`
+      : `${EXAM_RULES.failMessage}${timedOut ? " — 5-minute time limit ended." : ""}${timeNote}`;
+
+    $("resultScoreText").textContent = `${score} / ${total}`;
+    $("resultPercentText").textContent = `${percent}%`;
+    $("resultStatusText").textContent = passed ? "PASSED" : "FAILED";
+    $("resultStatusText").style.color = passed ? "var(--success)" : "var(--danger)";
+
+    const lockoutBox = $("resultLockoutBox");
+    const nextExamBtn = $("nextExamBtn");
+
+    if (!passed) {
+      lockoutBox.classList.remove("hidden");
+      nextExamBtn.classList.add("hidden");
+      updateLockoutUI();
+    } else {
+      lockoutBox.classList.add("hidden");
+      const catLectures = getCategoryLectures(quiz.lecture.category);
+      const currIdx = catLectures.findIndex((l) => l.id === quiz.lecture.id);
+      const nextLecture = currIdx >= 0 ? catLectures[currIdx + 1] : null;
+      if (nextLecture) {
+        nextExamBtn.textContent = `Go to Exam ${String(nextLecture.number).padStart(2, "0")}: ${nextLecture.title} →`;
+        nextExamBtn.classList.remove("hidden");
+        nextExamBtn.onclick = () => {
+          state.selectedLecture = nextLecture;
+          openLectureDetail(nextLecture);
+        };
+      } else {
+        nextExamBtn.classList.add("hidden");
+      }
+    }
+
+    // Answer review
+    const reviewList = $("reviewList");
+    reviewList.innerHTML = quiz.questions
+      .map((q, idx) => {
+        const chosenIdx = quiz.answers[idx];
+        const isCorrect = chosenIdx === q.answer;
+        return `
+          <div class="review-item ${isCorrect ? "correct" : "wrong"}">
+            <div class="review-q">Q${idx + 1}. ${escapeHtml(q.question)}</div>
+            <div class="review-meta">
+              <strong>Your answer:</strong> ${escapeHtml(q.options[chosenIdx] ?? "None")}
+              ${!isCorrect ? `<br><strong>Correct answer:</strong> ${escapeHtml(q.options[q.answer])}` : ""}
+              ${q.explanation ? `<br><span style="color:#64748b;">${escapeHtml(q.explanation)}</span>` : ""}
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  // ===========================================================================
+  // ADMIN PANEL & AI 50-MCQ GENERATOR (Built-in + Optional Gemini API)
+  // ===========================================================================
+
+  function refreshCloudStatusUI() {
+    if (!window.CloudSync) return;
+    const s = window.CloudSync.getStatusSummary();
+    const driveEl = $("cloudDriveStatus");
+    const fbEl = $("cloudFirebaseStatus");
+    if (driveEl) {
+      driveEl.textContent = s.driveConfigured
+        ? `Connected${s.lastDriveSync ? " • Synced" : ""}`
+        : "Not Configured";
+      driveEl.style.color = s.driveConfigured ? "var(--success)" : "var(--text-muted)";
+    }
+    if (fbEl) {
+      fbEl.textContent = s.firebaseConfigured
+        ? `${s.firebaseProjectId}`
+        : "Not Configured";
+      fbEl.style.color = s.firebaseConfigured ? "var(--success)" : "var(--text-muted)";
+    }
+    if ($("driveScriptUrlInput")) $("driveScriptUrlInput").value = s.driveUrl || "";
+    const existingCfg = window.CloudSync.getFirebaseConfig();
+    if ($("firebaseConfigInput") && existingCfg) {
+      $("firebaseConfigInput").value = JSON.stringify(existingCfg, null, 2);
+    }
+  }
+
+  // Admin UI gate (client-side SHA-256 check; use Firebase Auth for true server-side enforcement)
+  const ADMIN_AUTH = {
+    email: "mrahaman27@gmail.com",
+    passwordHash: "f1866337682d4bea4e61bcf33f2a2f3d4acd27c32145778ec1c12ade39188611",
+    sessionKey: "ielts_portal_admin_session_v1",
+  };
+
+  function isAdminAuthenticated() {
+    return sessionStorage.getItem(ADMIN_AUTH.sessionKey) === "true";
+  }
+
+  async function sha256Hex(text) {
+    if (window.crypto && window.crypto.subtle) {
+      const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+    return "";
+  }
+
+  function openAdminLoginModal() {
+    $("adminLoginError").classList.add("hidden");
+    $("adminLoginForm").reset();
+    $("adminLoginModal").classList.remove("hidden");
+    setTimeout(() => $("adminLoginEmail")?.focus(), 50);
+  }
+
+  function closeAdminLoginModal() {
+    $("adminLoginModal").classList.add("hidden");
+  }
+
+  function openAdminModal() {
+    if (!isAdminAuthenticated()) {
+      openAdminLoginModal();
+      return;
+    }
+    $("adminModal").classList.remove("hidden");
+    $("geminiApiKeyInput").value = localStorage.getItem(STORAGE_KEYS.GEMINI_KEY) || "";
+    renderAdminReports();
+    populateQmLectureSelect();
+    renderQmQuestionList();
+    renderAdminManageList();
+    renderAdminLockoutList();
+    refreshCloudStatusUI();
+  }
+
+  // ===========================================================================
+  // ADMIN: ALL EXAM RESULTS, USER SUMMARY REPORTS & CSV EXPORT
+  // ===========================================================================
+
+  function getFilteredHistory() {
+    const query = ($("reportSearchInput")?.value || "").trim().toLowerCase();
+    const statusFilter = $("reportStatusFilter")?.value || "all";
+    const catFilter = $("reportCategoryFilter")?.value || "all";
+
+    return state.history.filter((h) => {
+      if (statusFilter === "passed" && !h.passed) return false;
+      if (statusFilter === "failed" && h.passed) return false;
+      if (statusFilter === "timeout" && !h.timedOut) return false;
+
+      if (catFilter !== "all") {
+        const lecture = state.lectures.find((l) => l.id === h.lectureId);
+        if (lecture && lecture.category !== catFilter) return false;
+      }
+
+      if (query) {
+        const hay = `${h.learnerName || ""} ${h.email || ""} ${h.whatsapp || ""} ${h.lectureTitle || ""}`.toLowerCase();
+        if (!hay.includes(query)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderAdminReports() {
+    const all = state.history || [];
+    const filtered = getFilteredHistory();
+
+    // Build unique user map across history + current learner + lockouts
+    const userMap = new Map();
+    const ensureUser = (key, name, whatsapp, email) => {
+      if (!key) return null;
+      if (!userMap.has(key)) {
+        userMap.set(key, {
+          key,
+          name: name || "Unknown",
+          whatsapp: whatsapp || "-",
+          email: email || "-",
+          attempts: 0,
+          passed: 0,
+          failed: 0,
+          percentSum: 0,
+        });
+      }
+      return userMap.get(key);
+    };
+
+    if (state.learner) {
+      ensureUser(getLearnerKey(), state.learner.name, state.learner.whatsapp, state.learner.email);
+    }
+    all.forEach((h) => {
+      const u = ensureUser(h.learnerKey, h.learnerName, h.whatsapp, h.email);
+      if (!u) return;
+      u.attempts += 1;
+      if (h.passed) u.passed += 1;
+      else u.failed += 1;
+      u.percentSum += Number(h.percent || 0);
+    });
+
+    const activeLockoutKeys = Object.keys(state.lockouts).filter((k) => state.lockouts[k]?.until > Date.now());
+    const totalAttempts = all.length;
+    const totalPassed = all.filter((h) => h.passed).length;
+    const passRate = totalAttempts ? Math.round((totalPassed / totalAttempts) * 100) : 0;
+    const avgScore = totalAttempts
+      ? (all.reduce((s, h) => s + Number(h.score || 0), 0) / totalAttempts).toFixed(1)
+      : "0.0";
+
+    if ($("kpiTotalUsers")) $("kpiTotalUsers").textContent = String(userMap.size);
+    if ($("kpiTotalAttempts")) $("kpiTotalAttempts").textContent = String(totalAttempts);
+    if ($("kpiPassRate")) $("kpiPassRate").textContent = `${passRate}%`;
+    if ($("kpiAvgScore")) $("kpiAvgScore").textContent = `${avgScore} / 5`;
+    if ($("kpiBlockedUsers")) $("kpiBlockedUsers").textContent = String(activeLockoutKeys.length);
+
+    // User Summary Table
+    const userBody = $("userSummaryTableBody");
+    if (userBody) {
+      const users = Array.from(userMap.values());
+      if (users.length === 0) {
+        userBody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--text-muted);padding:18px;">No learners recorded yet.</td></tr>`;
+      } else {
+        userBody.innerHTML = users
+          .map((u) => {
+            const avgPct = u.attempts ? Math.round(u.percentSum / u.attempts) : 0;
+            const locked = Boolean(state.lockouts[u.key]?.until > Date.now());
+            return `
+              <tr>
+                <td><strong>${escapeHtml(u.name)}</strong></td>
+                <td>${escapeHtml(u.whatsapp)}</td>
+                <td>${escapeHtml(u.email)}</td>
+                <td>${u.attempts}</td>
+                <td style="color:var(--success);font-weight:700;">${u.passed}</td>
+                <td style="color:var(--danger);font-weight:700;">${u.failed}</td>
+                <td>${avgPct}%</td>
+                <td>${locked ? `<span class="badge badge-danger">Blocked (3h)</span>` : `<span class="badge badge-success">Active</span>`}</td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+    }
+
+    // All Exam Results Log Table
+    const resBody = $("allResultsTableBody");
+    if (resBody) {
+      if (filtered.length === 0) {
+        resBody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:18px;">No exam attempts match your current filters.</td></tr>`;
+      } else {
+        resBody.innerHTML = filtered
+          .map((h) => {
+            const dt = new Date(h.timestamp).toLocaleString();
+            const used = h.elapsedSec ? `${formatQuizTimer(h.elapsedSec)} / ${EXAM_RULES.examTimeMinutes}:00` : "-";
+            return `
+              <tr>
+                <td style="white-space:nowrap;">${escapeHtml(dt)}</td>
+                <td><strong>${escapeHtml(h.learnerName || "")}</strong></td>
+                <td>${escapeHtml(h.whatsapp || "")}<br><span style="color:var(--text-muted);font-size:12px;">${escapeHtml(h.email || "")}</span></td>
+                <td>${escapeHtml(h.lectureTitle || "")}</td>
+                <td><strong>${h.score}/${h.total}</strong> (${h.percent}%)</td>
+                <td style="white-space:nowrap;">${escapeHtml(used)}${h.timedOut ? ` <span class="badge badge-warning">Timeout</span>` : ""}</td>
+                <td><span class="badge ${h.passed ? "badge-success" : "badge-danger"}">${h.passed ? "PASSED" : "FAILED"}</span></td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+    }
+  }
+
+  function exportResultsCsv() {
+    const rows = getFilteredHistory();
+    if (!rows.length) {
+      showToast("No exam results to export.", "error");
+      return;
+    }
+    const headers = ["Timestamp", "Learner Name", "WhatsApp", "Email", "Lecture Title", "Score", "Total", "Percent", "Result", "Time Used (s)", "Timed Out"];
+    const csvEscape = (val) => `"${String(val ?? "").replace(/"/g, '""')}"`;
+    const lines = [
+      headers.join(","),
+      ...rows.map((h) =>
+        [
+          new Date(h.timestamp).toISOString(),
+          h.learnerName,
+          h.whatsapp,
+          h.email,
+          h.lectureTitle,
+          h.score,
+          h.total,
+          h.percent,
+          h.passed ? "PASSED" : "FAILED",
+          h.elapsedSec ?? "",
+          h.timedOut ? "YES" : "NO",
+        ]
+          .map(csvEscape)
+          .join(",")
+      ),
+    ];
+    const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `ielts_exam_results_${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast("CSV report exported!", "success");
+  }
+
+  // ===========================================================================
+  // ADMIN: MANUAL & BULK QUESTION MAKER
+  // ===========================================================================
+
+  function populateQmLectureSelect() {
+    const sel = $("qmLectureSelect");
+    if (!sel) return;
+    const prevVal = sel.value;
+    sel.innerHTML = state.lectures
+      .map((l) => {
+        const cat = EXAM_CATEGORIES.find((c) => c.id === l.category);
+        return `<option value="${escapeHtml(l.id)}">[${escapeHtml(cat?.shortName || l.category)} #${String(l.number).padStart(2, "0")}] ${escapeHtml(l.title)}</option>`;
+      })
+      .join("");
+    if (prevVal && state.lectures.some((l) => l.id === prevVal)) {
+      sel.value = prevVal;
+    }
+  }
+
+  function renderQmQuestionList() {
+    const sel = $("qmLectureSelect");
+    const listEl = $("qmQuestionList");
+    const pillEl = $("qmBankCountPill");
+    if (!sel || !listEl) return;
+
+    const lecture = state.lectures.find((l) => l.id === sel.value) || state.lectures[0];
+    if (!lecture) {
+      listEl.innerHTML = `<div class="empty-state">No lectures available.</div>`;
+      if (pillEl) pillEl.textContent = "0 MCQs";
+      return;
+    }
+
+    const totalCount = lecture.questions?.length || 0;
+    if (pillEl) pillEl.textContent = `${totalCount} MCQs in selected lecture`;
+
+    const query = ($("qmSearchInput")?.value || "").trim().toLowerCase();
+    const letters = ["A", "B", "C", "D"];
+    const items = (lecture.questions || [])
+      .map((q, idx) => ({ q, idx }))
+      .filter(({ q }) => !query || `${q.question} ${q.skill || ""} ${(q.options || []).join(" ")}`.toLowerCase().includes(query));
+
+    if (items.length === 0) {
+      listEl.innerHTML = `<div class="empty-state">No questions match your filter.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = items
+      .map(
+        ({ q, idx }) => `
+          <div class="manage-item" style="align-items:flex-start;">
+            <div style="flex:1;min-width:220px;">
+              <strong>Q${idx + 1}.</strong> ${escapeHtml(q.question)}
+              <div class="card-subtitle" style="margin-top:4px;">
+                Answer: <strong>${letters[q.answer] || "A"}</strong> (${escapeHtml(q.options?.[q.answer] || "")}) •
+                <span class="badge badge-muted">${escapeHtml(q.skill || "Reading")}</span>
+              </div>
+            </div>
+            <button class="btn btn-danger btn-sm" data-qm-del="${idx}">Delete</button>
+          </div>
+        `
+      )
+      .join("");
+
+    listEl.querySelectorAll("[data-qm-del]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-qm-del"));
+        lecture.questions.splice(idx, 1);
+        writeStorage(STORAGE_KEYS.LECTURES, state.lectures);
+        if (window.CloudSync) window.CloudSync.syncAll("lectures", state, { learnerKey: getLearnerKey() });
+        renderQmQuestionList();
+        renderAdminManageList();
+        if (state.learner) renderCategories();
+        showToast("Question removed from bank.");
+      });
+    });
+  }
+
+  function closeAdminModal() {
+    $("adminModal").classList.add("hidden");
+  }
+
+  function renderAdminManageList() {
+    const el = $("adminLectureTable");
+    el.innerHTML = state.lectures
+      .map((l) => {
+        const cat = EXAM_CATEGORIES.find((c) => c.id === l.category);
+        const isDefault = DEFAULT_LECTURES.some((d) => d.id === l.id);
+        return `
+          <div class="manage-item">
+            <div>
+              <strong>[${escapeHtml(cat?.shortName || l.category)} • #${String(l.number).padStart(2, "0")}]</strong>
+              ${escapeHtml(l.title)}
+              <div class="card-subtitle">${l.questions?.length || 0} MCQs in pool • ${escapeHtml(l.videoUrl)}</div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              ${!isDefault ? `<button class="btn btn-danger btn-sm" data-delete-lecture="${escapeHtml(l.id)}">Delete</button>` : `<span class="badge badge-muted">Default</span>`}
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    el.querySelectorAll("[data-delete-lecture]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-delete-lecture");
+        state.lectures = state.lectures.filter((l) => l.id !== id);
+        writeStorage(STORAGE_KEYS.LECTURES, state.lectures);
+        renderAdminManageList();
+        renderCategories();
+        showToast("Lecture deleted.");
+      });
+    });
+  }
+
+  function renderAdminLockoutList() {
+    const el = $("adminLockoutList");
+    const keys = Object.keys(state.lockouts).filter((k) => state.lockouts[k]?.until > Date.now());
+    if (keys.length === 0) {
+      el.innerHTML = `<div class="empty-state">No users are currently blocked.</div>`;
+      return;
+    }
+
+    el.innerHTML = keys
+      .map((k) => {
+        const entry = state.lockouts[k];
+        return `
+          <div class="manage-item">
+            <div>
+              <strong>${escapeHtml(entry.learnerName || k)}</strong> (${escapeHtml(entry.email || "")})
+              <div class="card-subtitle">Blocked until ${new Date(entry.until).toLocaleTimeString()} • ${formatDuration(entry.until - Date.now())} remaining</div>
+            </div>
+            <button class="btn btn-outline btn-sm" data-unblock="${escapeHtml(k)}">Unblock</button>
+          </div>
+        `;
+      })
+      .join("");
+
+    el.querySelectorAll("[data-unblock]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-unblock");
+        delete state.lockouts[key];
+        writeStorage(STORAGE_KEYS.LOCKOUTS, state.lockouts);
+        renderAdminLockoutList();
+        updateLockoutUI();
+        showToast("User unblocked.", "success");
+      });
+    });
+  }
+
+  // Smart Built-in MCQ Generator from Document Text & URL (no API key needed)
+  function generateLocalMcqs(title, sourceUrl, docText, count = 50) {
+    const cleanText = (docText || "").replace(/\s+/g, " ").trim();
+    const sentences = cleanText
+      ? cleanText.split(/(?<=[.!?])\s+/).filter((s) => s.length > 30 && s.length < 240)
+      : [];
+
+    // Extract candidate academic words (6+ chars, alphabetic)
+    const stopWords = new Set(["there", "their", "which", "about", "would", "could", "should", "these", "those", "because", "through", "between", "within", "during", "before", "after", "while", "where", "other", "using", "being", "having"]);
+    const wordFreq = {};
+    const words = cleanText.match(/\b[A-Za-z]{6,}\b/g) || [];
+    words.forEach((w) => {
+      const lw = w.toLowerCase();
+      if (!stopWords.has(lw)) {
+        wordFreq[lw] = (wordFreq[lw] || 0) + 1;
+      }
+    });
+    const vocab = Object.keys(wordFreq).sort((a, b) => wordFreq[b] - wordFreq[a]);
+
+    const seedItems = [];
+
+    // Generate fill-in-the-blank (cloze) MCQs from real document sentences
+    sentences.forEach((sent, idx) => {
+      if (seedItems.length >= Math.min(count, 25)) return;
+      const candidateWords = sent.match(/\b[A-Za-z]{6,}\b/g)?.filter((w) => !stopWords.has(w.toLowerCase())) || [];
+      if (candidateWords.length === 0) return;
+
+      const targetWord = candidateWords[idx % candidateWords.length];
+      const blanked = sent.replace(new RegExp(`\\b${targetWord}\\b`), "__________");
+
+      const distractors = vocab
+        .filter((w) => w.toLowerCase() !== targetWord.toLowerCase())
+        .slice(idx % Math.max(1, vocab.length - 6));
+
+      while (distractors.length < 3) {
+        const fallback = ["alternative", "process", "evidence", "impact", "strategy", "research"];
+        const next = fallback[distractors.length % fallback.length];
+        if (!distractors.includes(next) && next !== targetWord.toLowerCase()) distractors.push(next);
+      }
+
+      const rawOptions = [targetWord, distractors[0], distractors[1], distractors[2]];
+      const shift = idx % 4;
+      const options = rawOptions.map((_, i) => rawOptions[(i + 4 - shift) % 4]);
+
+      seedItems.push({
+        q: `Complete the sentence based on "${title}": "${blanked}"`,
+        options,
+        answer: shift,
+        skill: "Sentence Completion",
+        explanation: `From provided document: "${sent}"`,
+      });
+    });
+
+    // Generate URL / topic awareness question
+    if (sourceUrl) {
+      seedItems.unshift({
+        q: `Which reading source URL is linked to "${title}"?`,
+        options: [sourceUrl, "https://example.org/unrelated-page", "https://example.net/archive-1990", "https://example.edu/math-notes"],
+        answer: 0,
+        skill: "Source Reference",
+        explanation: `Study material URL configured by Admin: ${sourceUrl}`,
+      });
+    }
+
+    const baseBank = buildFiftyMcqBank(
+      seedItems,
+      title,
+      `Generated from ${cleanText ? "uploaded/pasted document" : "lecture topic"}${sourceUrl ? " and URL" : ""}.`
+    );
+
+    // Ensure requested count
+    while (baseBank.length < count) {
+      const clone = baseBank[baseBank.length % Math.max(1, baseBank.length)];
+      baseBank.push({
+        ...clone,
+        id: `${title.toLowerCase().replace(/[^a-z0-9]+/g, "_")}_ext_${baseBank.length + 1}`,
+        question: `${clone.question} (Set ${Math.floor(baseBank.length / 50) + 1})`,
+      });
+    }
+
+    return baseBank.slice(0, count);
+  }
+
+  // Optional Gemini API Generator
+  async function generateGeminiMcqs(apiKey, title, sourceUrl, docText, count = 50) {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const prompt = `Generate exactly ${count} IELTS Reading multiple-choice questions (MCQs) in valid JSON array format ONLY (no markdown, no explanation outside JSON).
+Lecture Title: ${title}
+Source URL: ${sourceUrl || "N/A"}
+Reference Content / Document:
+${(docText || "Standard IELTS Academic Reading strategies: skimming, scanning, True/False/Not Given, matching headings, inference, paraphrasing.").slice(0, 12000)}
+
+Each object in the JSON array MUST have:
+- "q": string (the question)
+- "options": array of exactly 4 strings
+- "answer": integer 0, 1, 2, or 3 (index of the correct option)
+- "skill": string (e.g. "Detail", "Inference", "T/F/NG", "Vocabulary", "Main Idea")
+- "explanation": string (brief 1-sentence reason)`;
+
+    const resp = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { temperature: 0.7 },
+      }),
+    });
+
+    if (!resp.ok) {
+      throw new Error(`Gemini API returned status ${resp.status}`);
+    }
+
+    const data = await resp.json();
+    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    const jsonMatch = rawText.match(/\[[\s\S]*\]/);
+    if (!jsonMatch) throw new Error("Gemini did not return a JSON array.");
+
+    const parsed = JSON.parse(jsonMatch[0]);
+    if (!Array.isArray(parsed) || parsed.length < 5) {
+      throw new Error("Gemini returned too few valid questions.");
+    }
+
+    return parsed.slice(0, count).map((item, idx) => ({
+      id: `ai_${Date.now()}_${idx + 1}`,
+      question: String(item.q || `Question ${idx + 1}`),
+      options: Array.isArray(item.options) && item.options.length === 4 ? item.options.map(String) : ["Option A", "Option B", "Option C", "Option D"],
+      answer: Number.isInteger(item.answer) && item.answer >= 0 && item.answer <= 3 ? item.answer : 0,
+      skill: String(item.skill || "AI Reading MCQ"),
+      explanation: String(item.explanation || ""),
+    }));
+  }
+
+  // Event Binding
+  function bindEvents() {
+    // Left Sidebar Innovative Button Card Navigation
+    const openTrackFromSidebar = (catId, btnId) => {
+      if (!state.learner) {
+        showToast("Please enter your Name, WhatsApp & Email first and click START EXAM.", "error");
+        showView("viewRegister");
+        return;
+      }
+      state.selectedCategory = catId;
+      renderLectures(catId);
+      showView("viewLectures");
+      setActiveSidebarCard(btnId);
+    };
+
+    if ($("navHomeBtn")) {
+      $("navHomeBtn").addEventListener("click", () => {
+        if (state.learner) {
+          renderCategories();
+          showView("viewCategories");
+          setActiveSidebarCard("navHomeBtn");
+        } else {
+          showView("viewRegister");
+        }
+      });
+    }
+    if ($("navPracticeBtn")) {
+      $("navPracticeBtn").addEventListener("click", () => openTrackFromSidebar("practice", "navPracticeBtn"));
+    }
+    if ($("navAdditionalBtn")) {
+      $("navAdditionalBtn").addEventListener("click", () => openTrackFromSidebar("additional", "navAdditionalBtn"));
+    }
+    if ($("navModelBtn")) {
+      $("navModelBtn").addEventListener("click", () => openTrackFromSidebar("model", "navModelBtn"));
+    }
+
+    $("brandHome").addEventListener("click", () => {
+      if (state.learner) {
+        renderCategories();
+        showView("viewCategories");
+      } else {
+        showView("viewRegister");
+      }
+    });
+
+    $("registerForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = $("learnerName").value.trim();
+      const whatsapp = $("learnerWhatsapp").value.trim();
+      const email = $("learnerEmail").value.trim();
+      if (!name || !whatsapp || !email) {
+        showToast("Please fill in Name, WhatsApp Number, and Email.", "error");
+        return;
+      }
+
+      state.learner = { name, whatsapp, email };
+      writeStorage(STORAGE_KEYS.LEARNER, state.learner);
+      updateLearnerChip();
+      renderCategories();
+      showView("viewCategories");
+      showToast(`Welcome, ${name}! Select your exam mode.`, "success");
+      if (window.CloudSync) {
+        window.CloudSync.syncAll("register", state, { learnerKey: getLearnerKey() });
+      }
+    });
+
+    $("switchUserBtn").addEventListener("click", () => {
+      showView("viewRegister");
+    });
+
+    if ($("topbarLoginBtn")) {
+      $("topbarLoginBtn").addEventListener("click", () => {
+        showView("viewRegister");
+        setTimeout(() => $("learnerName")?.focus(), 80);
+      });
+    }
+
+    if ($("topbarLogoutBtn")) {
+      $("topbarLogoutBtn").addEventListener("click", () => {
+        stopQuizTimer();
+        state.learner = null;
+        state.activeQuiz = null;
+        localStorage.removeItem(STORAGE_KEYS.LEARNER);
+        $("registerForm")?.reset();
+        updateLearnerChip();
+        showView("viewRegister");
+        showToast("Logged out successfully.", "success");
+      });
+    }
+
+    $("backToRegisterBtn").addEventListener("click", () => showView("viewRegister"));
+    $("backToCategoriesBtn").addEventListener("click", () => {
+      renderCategories();
+      showView("viewCategories");
+    });
+    $("backToLecturesBtn").addEventListener("click", () => {
+      $("lectureIframe").src = "";
+      renderLectures(state.selectedCategory);
+      showView("viewLectures");
+    });
+
+    $("beginQuizBtn").addEventListener("click", () => {
+      if (state.selectedLecture) startQuiz(state.selectedLecture);
+    });
+
+    $("quizNextBtn").addEventListener("click", () => {
+      const quiz = state.activeQuiz;
+      if (!quiz) return;
+      if (quiz.answers[quiz.index] === null) return;
+      if (quiz.index < quiz.questions.length - 1) {
+        quiz.index++;
+        renderCurrentQuestion();
+      } else {
+        finishQuiz();
+      }
+    });
+
+    $("viewResultBtn").addEventListener("click", () => {
+      showView("viewResult");
+    });
+
+    $("resultBackToLecturesBtn").addEventListener("click", () => {
+      renderLectures(state.selectedCategory);
+      showView("viewLectures");
+    });
+
+    $("resultBackToModesBtn").addEventListener("click", () => {
+      renderCategories();
+      showView("viewCategories");
+    });
+
+    // Admin Login Gate Events
+    $("closeAdminLoginBtn").addEventListener("click", closeAdminLoginModal);
+    $("adminLoginModal").addEventListener("click", (e) => {
+      if (e.target === $("adminLoginModal")) closeAdminLoginModal();
+    });
+    $("adminLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = ($("adminLoginEmail").value || "").trim().toLowerCase();
+      const password = $("adminLoginPassword").value || "";
+      const errBox = $("adminLoginError");
+
+      const hash = await sha256Hex(password);
+      if (email === ADMIN_AUTH.email.toLowerCase() && hash === ADMIN_AUTH.passwordHash) {
+        sessionStorage.setItem(ADMIN_AUTH.sessionKey, "true");
+        errBox.classList.add("hidden");
+        closeAdminLoginModal();
+        showToast("Admin signed in successfully.", "success");
+        openAdminModal();
+      } else {
+        errBox.textContent = "Invalid admin email or password.";
+        errBox.classList.remove("hidden");
+      }
+    });
+
+    // Admin Modal
+    $("openAdminBtn").addEventListener("click", openAdminModal);
+    $("closeAdminBtn").addEventListener("click", closeAdminModal);
+    if ($("adminLogoutBtn")) {
+      $("adminLogoutBtn").addEventListener("click", () => {
+        sessionStorage.removeItem(ADMIN_AUTH.sessionKey);
+        closeAdminModal();
+        showToast("Admin logged out.");
+      });
+    }
+    if ($("closeAdminSidebarBtn")) {
+      $("closeAdminSidebarBtn").addEventListener("click", closeAdminModal);
+    }
+    $("adminModal").addEventListener("click", (e) => {
+      if (e.target === $("adminModal")) closeAdminModal();
+    });
+
+    // Admin Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        const tabId = btn.getAttribute("data-tab");
+        $(tabId).classList.add("active");
+        if (tabId === "tabReports") renderAdminReports();
+        if (tabId === "tabQuestionMaker") {
+          populateQmLectureSelect();
+          renderQmQuestionList();
+        }
+        if (tabId === "tabCloud") refreshCloudStatusUI();
+        if (tabId === "tabSettings") renderAdminLockoutList();
+      });
+    });
+
+    // Read uploaded document file into textarea
+    $("adminDocFile").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        $("adminDocText").value = String(reader.result || "");
+        showToast(`Loaded "${file.name}" into passage box.`, "success");
+      };
+      reader.readAsText(file);
+    });
+
+    // Admin Generate & Save Lecture
+    $("adminGenerateForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusBox = $("adminGenStatus");
+      const genBtn = $("adminGenerateBtn");
+      statusBox.className = "gen-status";
+      statusBox.classList.remove("hidden");
+      statusBox.textContent = "Generating MCQ bank from document & URL…";
+      genBtn.disabled = true;
+
+      try {
+        const category = $("adminCategory").value;
+        const number = Number($("adminLectureNumber").value) || 1;
+        const title = $("adminTitle").value.trim();
+        const videoUrl = $("adminVideoUrl").value.trim();
+        const sourceUrl = $("adminSourceUrl").value.trim();
+        const docText = $("adminDocText").value.trim();
+        const count = Math.max(5, Math.min(100, Number($("adminQuestionCount").value) || 50));
+        const engine = $("adminGenEngine").value;
+        const geminiKey = localStorage.getItem(STORAGE_KEYS.GEMINI_KEY) || "";
+
+        let questions;
+        let usedEngine = "Built-in Smart Generator";
+
+        if ((engine === "gemini" || engine === "auto") && geminiKey) {
+          try {
+            statusBox.textContent = `Calling Gemini AI to generate ${count} MCQs…`;
+            questions = await generateGeminiMcqs(geminiKey, title, sourceUrl, docText, count);
+            usedEngine = "Gemini AI API";
+          } catch (err) {
+            if (engine === "gemini") throw err;
+            questions = generateLocalMcqs(title, sourceUrl, docText, count);
+            usedEngine = `Built-in Generator (Gemini fallback: ${err.message})`;
+          }
+        } else {
+          questions = generateLocalMcqs(title, sourceUrl, docText, count);
+        }
+
+        const newLecture = {
+          id: `${category}_${Date.now()}`,
+          category,
+          number,
+          title,
+          videoUrl,
+          sourceUrl,
+          documentSummary: docText
+            ? docText.slice(0, 220) + (docText.length > 220 ? "…" : "")
+            : `Generated from URL: ${sourceUrl || videoUrl}`,
+          questions,
+        };
+
+        state.lectures.push(newLecture);
+        writeStorage(STORAGE_KEYS.LECTURES, state.lectures);
+        if (window.CloudSync) {
+          window.CloudSync.syncAll("lectures", state, { learnerKey: getLearnerKey() });
+        }
+
+        statusBox.classList.add("success");
+        statusBox.textContent = `Saved "${title}" with ${questions.length} MCQs using ${usedEngine}!`;
+        showToast(`Lecture saved with ${questions.length} MCQs!`, "success");
+
+        renderAdminManageList();
+        populateQmLectureSelect();
+        renderQmQuestionList();
+        if (state.learner) {
+          renderCategories();
+          if (state.selectedCategory === category) renderLectures(category);
+        }
+        $("adminGenerateForm").reset();
+        $("adminQuestionCount").value = 50;
+      } catch (err) {
+        statusBox.classList.add("error");
+        statusBox.textContent = `Error: ${err.message}`;
+        showToast(err.message, "error");
+      } finally {
+        genBtn.disabled = false;
+      }
+    });
+
+    // Save/Clear Gemini Key
+    $("saveGeminiKeyBtn").addEventListener("click", () => {
+      const val = $("geminiApiKeyInput").value.trim();
+      localStorage.setItem(STORAGE_KEYS.GEMINI_KEY, val);
+      showToast("Gemini API key saved locally.", "success");
+    });
+
+    $("clearGeminiKeyBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEYS.GEMINI_KEY);
+      $("geminiApiKeyInput").value = "";
+      showToast("Gemini API key cleared.");
+    });
+
+    $("clearAllLockoutsBtn").addEventListener("click", () => {
+      state.lockouts = {};
+      writeStorage(STORAGE_KEYS.LOCKOUTS, state.lockouts);
+      renderAdminLockoutList();
+      updateLockoutUI();
+      showToast("All 3-hour lockouts cleared.", "success");
+    });
+
+    // Admin Reports Filter, Search, Export & Print
+    $("reportSearchInput").addEventListener("input", renderAdminReports);
+    $("reportStatusFilter").addEventListener("change", renderAdminReports);
+    $("reportCategoryFilter").addEventListener("change", renderAdminReports);
+    $("exportCsvBtn").addEventListener("click", exportResultsCsv);
+    $("printReportBtn").addEventListener("click", () => window.print());
+
+    // Admin Question Maker Events
+    $("qmLectureSelect").addEventListener("change", renderQmQuestionList);
+    $("qmSearchInput").addEventListener("input", renderQmQuestionList);
+
+    $("manualQuestionForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const lecture = state.lectures.find((l) => l.id === $("qmLectureSelect").value);
+      if (!lecture) return;
+
+      const questionText = $("qmQuestionText").value.trim();
+      const opts = [
+        $("qmOptA").value.trim(),
+        $("qmOptB").value.trim(),
+        $("qmOptC").value.trim(),
+        $("qmOptD").value.trim(),
+      ];
+      if (!questionText || opts.some((o) => !o)) {
+        showToast("Please enter the question and all 4 options.", "error");
+        return;
+      }
+
+      const newQ = {
+        id: `manual_${Date.now()}`,
+        question: questionText,
+        options: opts,
+        answer: Number($("qmCorrectAnswer").value) || 0,
+        skill: $("qmSkillTag").value.trim() || "Reading Comprehension",
+        explanation: $("qmExplanation").value.trim() || "Custom question added by Admin.",
+      };
+
+      if (!Array.isArray(lecture.questions)) lecture.questions = [];
+      lecture.questions.unshift(newQ);
+      writeStorage(STORAGE_KEYS.LECTURES, state.lectures);
+      if (window.CloudSync) window.CloudSync.syncAll("lectures", state, { learnerKey: getLearnerKey() });
+
+      $("manualQuestionForm").reset();
+      $("qmSkillTag").value = "Reading Comprehension";
+      renderQmQuestionList();
+      renderAdminManageList();
+      if (state.learner) renderCategories();
+
+      const msgBox = $("qmStatusMsg");
+      msgBox.className = "gen-status success";
+      msgBox.textContent = `Added custom MCQ to "${lecture.title}"! Bank now has ${lecture.questions.length} MCQs.`;
+      msgBox.classList.remove("hidden");
+      showToast("Custom MCQ added!", "success");
+    });
+
+    $("qmBulkImportBtn").addEventListener("click", () => {
+      const lecture = state.lectures.find((l) => l.id === $("qmLectureSelect").value);
+      const raw = $("qmBulkInput").value.trim();
+      const msgBox = $("qmStatusMsg");
+      if (!lecture || !raw) {
+        msgBox.className = "gen-status error";
+        msgBox.textContent = "Please paste at least one formatted line to import.";
+        msgBox.classList.remove("hidden");
+        return;
+      }
+
+      const letterMap = { A: 0, B: 1, C: 2, D: 3 };
+      const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      let imported = 0;
+
+      if (!Array.isArray(lecture.questions)) lecture.questions = [];
+      lines.forEach((line, idx) => {
+        const parts = line.split("|").map((p) => p.trim());
+        if (parts.length < 6) return;
+        const [q, a, b, c, d, corr, skill] = parts;
+        const ansIdx = letterMap[(corr || "A").toUpperCase()] ?? 0;
+        if (!q || !a || !b || !c || !d) return;
+        lecture.questions.unshift({
+          id: `bulk_${Date.now()}_${idx}`,
+          question: q,
+          options: [a, b, c, d],
+          answer: ansIdx,
+          skill: skill || "Reading Comprehension",
+          explanation: "Imported via Admin Bulk Question Maker.",
+        });
+        imported++;
+      });
+
+      if (imported === 0) {
+        msgBox.className = "gen-status error";
+        msgBox.textContent = "No valid rows found. Use format: Question | A | B | C | D | Correct(A/B/C/D) | Skill";
+        msgBox.classList.remove("hidden");
+        return;
+      }
+
+      writeStorage(STORAGE_KEYS.LECTURES, state.lectures);
+      if (window.CloudSync) window.CloudSync.syncAll("lectures", state, { learnerKey: getLearnerKey() });
+      $("qmBulkInput").value = "";
+      renderQmQuestionList();
+      renderAdminManageList();
+      if (state.learner) renderCategories();
+
+      msgBox.className = "gen-status success";
+      msgBox.textContent = `Imported ${imported} MCQs into "${lecture.title}"! Bank now has ${lecture.questions.length} MCQs.`;
+      msgBox.classList.remove("hidden");
+      showToast(`Imported ${imported} questions!`, "success");
+    });
+
+    // Cloud Sync Events (Google Drive + Firebase)
+    const setCloudMsg = (msg, kind = "") => {
+      const box = $("cloudSyncMessage");
+      if (!box) return;
+      box.className = `gen-status ${kind}`;
+      box.textContent = msg;
+      box.classList.remove("hidden");
+    };
+
+    $("saveDriveUrlBtn").addEventListener("click", () => {
+      window.CloudSync.setDriveScriptUrl($("driveScriptUrlInput").value);
+      refreshCloudStatusUI();
+      setCloudMsg("Google Drive Apps Script URL saved!", "success");
+    });
+
+    $("syncDriveNowBtn").addEventListener("click", async () => {
+      setCloudMsg("Syncing all data to Google Drive…");
+      const res = await window.CloudSync.syncToGoogleDrive("full_sync", state);
+      refreshCloudStatusUI();
+      if (res.skipped) setCloudMsg(res.reason, "error");
+      else if (res.ok) setCloudMsg("All data backed up to Google Drive (IELTS_Exam_Portal_Data)!", "success");
+      else setCloudMsg(`Drive sync error: ${res.error}`, "error");
+    });
+
+    $("saveFirebaseConfigBtn").addEventListener("click", () => {
+      const raw = $("firebaseConfigInput").value.trim();
+      if (!raw) {
+        window.CloudSync.setFirebaseConfig(null);
+        refreshCloudStatusUI();
+        setCloudMsg("Firebase config cleared.");
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed.apiKey || !parsed.projectId) throw new Error("JSON must include apiKey and projectId.");
+        window.CloudSync.setFirebaseConfig(parsed);
+        refreshCloudStatusUI();
+        setCloudMsg(`Firebase configured for project "${parsed.projectId}"!`, "success");
+      } catch (err) {
+        setCloudMsg(`Invalid Firebase JSON: ${err.message}`, "error");
+      }
+    });
+
+    $("syncFirebaseNowBtn").addEventListener("click", async () => {
+      setCloudMsg("Pushing all lectures, attempts & lockouts to Firebase…");
+      const res = await window.CloudSync.syncToFirebase("full_sync", state, { learnerKey: getLearnerKey() });
+      refreshCloudStatusUI();
+      if (res.skipped) setCloudMsg(res.reason, "error");
+      else if (res.ok) setCloudMsg("All data synced to Firebase Firestore!", "success");
+      else setCloudMsg(`Firebase sync error: ${res.error}`, "error");
+    });
+
+    $("pullFirebaseBtn").addEventListener("click", async () => {
+      setCloudMsg("Pulling latest data from Firebase Firestore…");
+      try {
+        const data = await window.CloudSync.pullFromFirebase();
+        if (data.lectures?.length) {
+          state.lectures = data.lectures;
+          writeStorage(STORAGE_KEYS.LECTURES, state.lectures);
+        }
+        if (data.lockouts) {
+          state.lockouts = { ...state.lockouts, ...data.lockouts };
+          writeStorage(STORAGE_KEYS.LOCKOUTS, state.lockouts);
+        }
+        if (data.history?.length) {
+          state.history = data.history;
+          writeStorage(STORAGE_KEYS.HISTORY, state.history);
+        }
+        refreshCloudStatusUI();
+        renderAdminManageList();
+        renderAdminLockoutList();
+        if (state.learner) renderCategories();
+        setCloudMsg(`Pulled ${data.lectures.length} lectures & ${data.history.length} attempts from Firebase!`, "success");
+      } catch (err) {
+        setCloudMsg(`Firebase pull error: ${err.message}`, "error");
+      }
+    });
+
+    $("downloadBackupBtn").addEventListener("click", () => {
+      window.CloudSync.downloadJsonBackup(state);
+      showToast("JSON backup downloaded.", "success");
+    });
+
+    $("restoreBackupInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          if (Array.isArray(parsed.lectures)) {
+            state.lectures = parsed.lectures;
+            writeStorage(STORAGE_KEYS.LECTURES, state.lectures);
+          }
+          if (parsed.progress) {
+            state.progress = parsed.progress;
+            writeStorage(STORAGE_KEYS.PROGRESS, state.progress);
+          }
+          if (parsed.lockouts) {
+            state.lockouts = parsed.lockouts;
+            writeStorage(STORAGE_KEYS.LOCKOUTS, state.lockouts);
+          }
+          if (Array.isArray(parsed.history)) {
+            state.history = parsed.history;
+            writeStorage(STORAGE_KEYS.HISTORY, state.history);
+          }
+          renderAdminManageList();
+          renderAdminLockoutList();
+          if (state.learner) renderCategories();
+          setCloudMsg(`Restored backup from "${file.name}"!`, "success");
+        } catch (err) {
+          setCloudMsg(`Invalid backup JSON: ${err.message}`, "error");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    $("resetAllDataBtn").addEventListener("click", () => {
+      Object.values(STORAGE_KEYS).forEach((k) => localStorage.removeItem(k));
+      location.reload();
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+
+  // ===========================================================================
+  // PWA Mobile & Desktop Install Support
+  // ===========================================================================
+  let deferredInstallPrompt = null;
+
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    const btn = document.getElementById("installAppBtn");
+    if (btn) btn.classList.remove("hidden");
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    const btn = document.getElementById("installAppBtn");
+    if (btn) btn.textContent = "Installed";
+  });
+
+  document.addEventListener("click", async (e) => {
+    const btn = e.target?.closest?.("#installAppBtn");
+    if (!btn) return;
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+    } else {
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      alert(
+        isIOS
+          ? "To install on iPhone/iPad:\n1. Tap the Share button in Safari.\n2. Tap 'Add to Home Screen'.\n3. Tap 'Add'."
+          : "To install on PC, Laptop, or Android:\n• Open the browser menu (⋮) and select 'Install app' or 'Add to Home screen'.\n• On Windows PC, you can also double-click Install_IELTS_Exam_Portal.bat."
+      );
+    }
+  });
+})();

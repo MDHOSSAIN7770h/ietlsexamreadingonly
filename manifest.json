@@ -1,0 +1,19 @@
+{
+  "name": "IELTS Reading AI-Based Exam Portal",
+  "short_name": "IELTS Portal",
+  "description": "AI-Based IELTS Reading Exam Portal with 50-MCQ banks, 5-minute timer, 80% pass progression, 3-hour fail lockout, and Admin Reports.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

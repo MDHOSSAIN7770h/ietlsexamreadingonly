@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Reading — AI-Based Exam Portal</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="IELTS Portal" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Always-Visible Widened Cognitive Welcome Banner -->
+  <div id="globalWelcomeBanner" class="cognitive-welcome-banner">
+    <div class="cognitive-banner-inner">
+      <div class="cognitive-banner-text">
+        WELCOME TO ONLINE IELTS EXAM PORTAL &nbsp;|&nbsp; READ LEARN AND EARN &nbsp;|||&nbsp; IELTS READING EXAM PORTAL &amp; VIDEOS
+      </div>
+      <div class="cognitive-single-row" aria-label="IELTS Modules and Account Controls">
+        <span class="mod-pill">WRITING</span>
+        <span class="mod-sep">|</span>
+        <span class="mod-pill mod-pill-active">READING</span>
+        <span class="mod-sep">|</span>
+        <span class="mod-pill">SPEAKING</span>
+        <span class="mod-sep">|</span>
+        <span class="mod-pill">LISTENING</span>
+        <span class="mod-sep">|</span>
+        <span class="mod-pill">PHONETICS</span>
+        <span class="mod-sep">|</span>
+        <span class="mod-pill">VOCABULARY</span>
+
+        <span class="cognitive-timer-pill hidden" id="globalLockoutTimer">03:00:00</span>
+
+        <span class="topbar-user-pill hidden" id="topbarUserPill">
+          <span class="dot-online"></span>
+          <span id="topbarUserName">Guest</span>
+        </span>
+        <button type="button" id="topbarLoginBtn" class="topbar-auth-btn topbar-login-btn">LOG IN</button>
+        <button type="button" id="topbarLogoutBtn" class="topbar-auth-btn topbar-logout-btn hidden">LOG OUT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRO-LEVEL APP SHELL: INNOVATIVE LEFT BUTTON CARD SIDEBAR + MAIN WORKSPACE -->
+  <div class="app-shell">
+    <aside class="portal-sidebar" aria-label="Primary navigation">
+      <div class="portal-brand" id="brandHome" role="button" tabindex="0">
+        <div class="brand-badge">IELTS</div>
+        <div class="brand-text">
+          <div class="brand-title">IELTS Reading AI</div>
+          <div class="brand-sub">Pro Exam Portal</div>
+        </div>
+      </div>
+
+      <div id="learnerChip" class="sidebar-learner-card hidden">
+        <span class="dot-online"></span>
+        <div style="flex:1;min-width:0;">
+          <div class="sidebar-learner-name" id="learnerChipName">Learner</div>
+          <div class="sidebar-learner-role">Active Candidate</div>
+        </div>
+        <button id="switchUserBtn" class="btn-link" title="Switch learner">Switch</button>
+      </div>
+
+      <div class="sidebar-group-label">Portal Controls</div>
+      <nav class="sidebar-button-cards">
+        <button type="button" class="nav-btn-card active" id="navHomeBtn">
+          <span class="nbc-icon nbc-blue">🏠</span>
+          <span class="nbc-copy">
+            <strong>Home &amp; Rules</strong>
+            <small>Start / Register</small>
+          </span>
+          <span class="nbc-arrow">›</span>
+        </button>
+
+        <button type="button" class="nav-btn-card" id="navPracticeBtn">
+          <span class="nbc-icon nbc-indigo">📘</span>
+          <span class="nbc-copy">
+            <strong>Practice Exam</strong>
+            <small>Video Lectures + 50 MCQ</small>
+          </span>
+          <span class="nbc-arrow">›</span>
+        </button>
+
+        <button type="button" class="nav-btn-card" id="navAdditionalBtn">
+          <span class="nbc-icon nbc-cyan">📚</span>
+          <span class="nbc-copy">
+            <strong>Additional Practice</strong>
+            <small>Extra Reading Drills</small>
+          </span>
+          <span class="nbc-arrow">›</span>
+        </button>
+
+        <button type="button" class="nav-btn-card" id="navModelBtn">
+          <span class="nbc-icon nbc-amber">🏆</span>
+          <span class="nbc-copy">
+            <strong>Model Test</strong>
+            <small>5 Min Timed Exam</small>
+          </span>
+          <span class="nbc-arrow">›</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-group-label" style="margin-top:14px;">App &amp; Management</div>
+      <div class="sidebar-button-cards">
+        <button type="button" class="nav-btn-card nav-btn-install" id="installAppBtn" title="Install app on PC or Mobile home screen">
+          <span class="nbc-icon nbc-green">📲</span>
+          <span class="nbc-copy">
+            <strong>Install App</strong>
+            <small>PC / Android / iPhone</small>
+          </span>
+          <span class="nbc-arrow">›</span>
+        </button>
+
+        <button type="button" class="nav-btn-card nav-btn-admin" id="openAdminBtn">
+          <span class="nbc-icon nbc-rose">🛡️</span>
+          <span class="nbc-copy">
+            <strong>Admin Panel</strong>
+            <small>Reports &amp; AI Generator</small>
+          </span>
+          <span class="nbc-arrow">›</span>
+        </button>
+      </div>
+
+      <div class="sidebar-stats-strip">
+        <span>5 Random MCQs</span>
+        <span>•</span>
+        <span>5 Min</span>
+        <span>•</span>
+        <span>80% Pass</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="portal-workspace">
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- 1. LEARNER REGISTRATION SCREEN -->
+    <section id="viewRegister" class="view active">
+      <div class="hero-grid">
+        <div class="hero-info">
+          <div class="eyebrow">AI-Based Learning &amp; Assessment System</div>
+          <h1>IELTS Reading Exam Portal</h1>
+          <p class="hero-lead">
+            Watch your assigned video lecture, study the source URL or document, and complete a randomized 5-question MCQ exam drawn from a 50-question AI-generated pool.
+          </p>
+
+          <div class="bangla-notice-card">
+            <strong>গুরুত্বপূর্ণ পরামর্শ:</strong>
+            সকল শিক্ষার্থীকে প্রথমে ভিডিও লেকচারটি মনোযোগ সহকারে দেখার পর পরীক্ষায় অংশগ্রহণের পরামর্শ দেওয়া হচ্ছে। পরীক্ষায় অকৃতকার্য (Fail) হলে পুনরায় পরীক্ষায় বসার আগে ভিডিও লেকচারটি বারবার ভালোভাবে দেখুন এবং প্রস্তুতি নিন।
+          </div>
+
+          <div class="rules-card">
+            <h3>Exam Rules</h3>
+            <ul class="rules-list">
+              <li><strong>Exam Name:</strong> IELTS READING</li>
+              <li><strong>Questions per Attempt:</strong> 5 Random MCQs (one by one)</li>
+              <li><strong>Exam Time Limit:</strong> 5 Minutes (auto-submits when time ends)</li>
+              <li><strong>Question Bank Size:</strong> 50 MCQs per Video Lecture</li>
+              <li><strong>Scoring:</strong> 1 MCQ = 1 Mark (Total 5 Marks)</li>
+              <li><strong>Pass Mark:</strong> 80% (Minimum 4 out of 5 correct)</li>
+              <li><strong>Progression:</strong> Pass to unlock the next exam (Exam 02, 03…)</li>
+              <li><strong>Fail Policy:</strong> Account blocked for <strong>3 hours</strong> — <em>"PLEASE READ AND COME AFTER 3 HOURS"</em></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card register-card">
+          <h2>Learner Registration</h2>
+          <p class="card-subtitle">Enter your details below to begin your IELTS Reading exam.</p>
+
+          <form id="registerForm" autocomplete="on">
+            <div class="form-group">
+              <label for="learnerName">Full Name <span class="req">*</span></label>
+              <input type="text" id="learnerName" placeholder="e.g. Ayesha Rahman" required />
+            </div>
+
+            <div class="form-group">
+              <label for="learnerWhatsapp">WhatsApp Number <span class="req">*</span></label>
+              <input type="tel" id="learnerWhatsapp" placeholder="e.g. +8801712345678" required />
+            </div>
+
+            <div class="form-group">
+              <label for="learnerEmail">Email Address <span class="req">*</span></label>
+              <input type="email" id="learnerEmail" placeholder="e.g. ayesha@example.com" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="startExamLandingBtn">
+              START EXAM →
+            </button>
+          </form>
+
+          <p class="form-note">
+            Your progress, passed exams, and any 3-hour retake lockouts are securely tracked per learner profile (Email / WhatsApp).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. EXAM CATEGORY SELECTION SCREEN -->
+    <section id="viewCategories" class="view">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Step 1 of 3 • Select Track</div>
+          <h2>Choose Your Exam Mode</h2>
+          <p class="section-sub">Select one of the three IELTS Reading tracks to view available video lectures and exams.</p>
+        </div>
+        <button id="backToRegisterBtn" class="btn btn-outline btn-sm">← Edit Learner Info</button>
+      </div>
+
+      <div id="categoryGrid" class="category-grid"></div>
+
+      <!-- Recent Attempt History -->
+      <div class="card history-card">
+        <div class="history-header">
+          <h3>Your Recent Exam Attempts</h3>
+          <span id="historyCount" class="badge badge-muted">0 attempts</span>
+        </div>
+        <div id="historyList" class="history-list">
+          <div class="empty-state">No exam attempts recorded yet. Select a track above to begin!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LECTURE LIST / PROGRESSION DASHBOARD -->
+    <section id="viewLectures" class="view">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow" id="lectureViewEyebrow">Track</div>
+          <h2 id="lectureViewTitle">Practice Exam</h2>
+          <p class="section-sub">Pass each exam with <strong>80% (4/5)</strong> or higher to automatically unlock the next lecture.</p>
+        </div>
+        <button id="backToCategoriesBtn" class="btn btn-outline btn-sm">← All Exam Modes</button>
+      </div>
+
+      <div id="lectureList" class="lecture-grid"></div>
+    </section>
+
+    <!-- 4. VIDEO LECTURE PREVIEW & PRE-EXAM BRIEFING -->
+    <section id="viewLectureDetail" class="view">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow" id="detailEyebrow">Video Lecture</div>
+          <h2 id="detailTitle">Lecture Title</h2>
+        </div>
+        <button id="backToLecturesBtn" class="btn btn-outline btn-sm">← Back to Lectures</button>
+      </div>
+
+      <div class="detail-grid">
+        <div class="card video-card">
+          <div class="video-wrapper" id="videoContainer">
+            <iframe id="lectureIframe" title="Video Lecture" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+          </div>
+          <div class="video-meta">
+            <a id="openVideoExternal" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+              Open Video URL ↗
+            </a>
+            <a id="openSourceExternal" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+              Open Reading Source URL ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="card briefing-card">
+          <h3>Exam Briefing</h3>
+          <p id="detailSummary" class="briefing-summary"></p>
+
+          <div class="stat-pills">
+            <div class="stat-pill">
+              <span class="stat-label">Bank Pool</span>
+              <span class="stat-value" id="detailBankSize">50 MCQs</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">Your Quiz</span>
+              <span class="stat-value">5 Random</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">Total Marks</span>
+              <span class="stat-value">5 Marks</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">Time Limit</span>
+              <span class="stat-value">5 Minutes</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">Pass Mark</span>
+              <span class="stat-value">80% (4/5)</span>
+            </div>
+          </div>
+
+          <div id="detailLockoutBox" class="lockout-box hidden">
+            <div class="lockout-title">PLEASE READ AND COME AFTER 3 HOURS</div>
+            <div class="lockout-title" style="margin-top:4px;">অনুগ্রহ করে ভালোভাবে পড়ুন এবং ৩ ঘণ্টা পর আবার আসুন</div>
+            <p class="lockout-sub">you have failed pls learn more and then sit for exam</p>
+            <p class="lockout-sub">আপনি পরীক্ষায় অকৃতকার্য হয়েছেন। অনুগ্রহ করে ভিডিও লেকচারটি আবার ভালোভাবে দেখুন ও শিখুন, তারপর পরীক্ষায় বসুন।</p>
+            <p class="lockout-sub" style="font-weight:700;color:#065f46;background:#ecfdf5;border:1px solid #a7f3d0;padding:8px 10px;border-radius:8px;margin-top:10px;">
+              Exam only is blocked for 3 hours — you can still watch the video lecture &amp; read notes!<br>
+              শুধুমাত্র পরীক্ষা ৩ ঘণ্টার জন্য বন্ধ — আপনি ভিডিও দেখতে ও নোট পড়তে পারবেন!
+            </p>
+            <div class="countdown-large" id="detailLockoutTimer">03:00:00</div>
+          </div>
+
+          <button id="beginQuizBtn" class="btn btn-primary btn-lg btn-block">
+            Start 5-MCQ Random Exam →
+          </button>
+          <p class="form-note">Questions appear one by one in random order. Each question carries 1 mark.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ACTIVE QUIZ SCREEN (ONE BY ONE RANDOM MCQ) -->
+    <section id="viewQuiz" class="view">
+      <div class="quiz-topbar">
+        <div>
+          <div class="eyebrow" id="quizLectureLabel">IELTS READING</div>
+          <h2 id="quizStepHeading">Question 1 of 5</h2>
+        </div>
+        <div class="quiz-badges">
+          <span class="quiz-timer-badge" id="quizTimerBadge" aria-live="polite">⏱ 05:00</span>
+          <span class="badge badge-primary">1 Mark</span>
+          <span class="badge badge-muted" id="quizSkillBadge">Reading</span>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div id="quizProgressBar" class="progress-fill" style="width: 20%;"></div>
+      </div>
+
+      <div class="card quiz-card">
+        <div class="question-text" id="quizQuestionText">Question loading…</div>
+        <div class="options-list" id="quizOptions"></div>
+
+        <div class="quiz-footer">
+          <span class="quiz-hint" id="quizHint">Select one answer to continue.</span>
+          <button id="quizNextBtn" class="btn btn-primary" disabled>Next Question →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5B. EXAM SUBMITTED SCREEN (BEFORE VIEW RESULT) -->
+    <section id="viewSubmitted" class="view">
+      <div class="card result-card submitted-card">
+        <div class="result-icon submitted-icon">✓</div>
+        <h2 id="submittedHeading">Exam Submitted Successfully!</h2>
+        <p class="result-message" id="submittedMessage">
+          Your answers for all 5 randomized MCQs have been recorded. Click the button below to view your full result and correct answers.
+        </p>
+        <div class="result-actions" style="margin-top:22px;">
+          <button id="viewResultBtn" class="btn btn-primary btn-lg">
+            VIEW RESULT →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. RESULT SCREEN -->
+    <section id="viewResult" class="view">
+      <div class="card result-card" id="resultCard">
+        <div class="result-icon" id="resultIcon">✓</div>
+        <h2 id="resultHeading">Congratulations! You Passed!</h2>
+        <p class="result-message" id="resultMessage"></p>
+        <div id="resultLockoutBox" class="lockout-box hidden">
+          <div class="lockout-title">PLEASE READ AND COME AFTER 3 HOURS</div>
+          <div class="lockout-title" style="margin-top:4px;">অনুগ্রহ করে ভালোভাবে পড়ুন এবং ৩ ঘণ্টা পর আবার আসুন</div>
+          <p class="lockout-sub">আপনি পরীক্ষায় অকৃতকার্য হয়েছেন। অনুগ্রহ করে ভিডিও লেকচারটি আবার ভালোভাবে দেখুন ও শিখুন, তারপর পরীক্ষায় বসুন।</p>
+          <div class="countdown-large" id="resultLockoutTimer">03:00:00</div>
+        </div>
+
+        <div class="result-metrics">
+          <div class="metric-box">
+            <div class="metric-num" id="resultScoreText">5 / 5</div>
+            <div class="metric-lbl">Marks Obtained</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num" id="resultPercentText">100%</div>
+            <div class="metric-lbl">Percentage (80% Required)</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num" id="resultStatusText">PASSED</div>
+            <div class="metric-lbl">Result Status</div>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button id="nextExamBtn" class="btn btn-success btn-lg hidden">Go to Next Exam →</button>
+          <button id="resultBackToLecturesBtn" class="btn btn-outline">Back to Lectures</button>
+          <button id="resultBackToModesBtn" class="btn btn-outline">Choose Exam Mode</button>
+        </div>
+      </div>
+
+      <div class="card review-card">
+        <h3>Full Answer Review (Your Answer vs. Correct Answer)</h3>
+        <div id="reviewList" class="review-list"></div>
+      </div>
+    </section>
+  </main>
+  </div>
+
+  <!-- ADMIN LOGIN GATE MODAL -->
+  <div id="adminLoginModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+    <div class="modal-panel" style="max-width:440px;">
+      <div class="modal-header">
+        <div>
+          <h2 id="adminLoginTitle">Admin Login</h2>
+          <p class="card-subtitle">Enter your Admin Email and Password to access the Control Center.</p>
+        </div>
+        <button id="closeAdminLoginBtn" class="btn-icon" aria-label="Close">✕</button>
+      </div>
+      <form id="adminLoginForm" autocomplete="off">
+        <div class="form-group">
+          <label for="adminLoginEmail">Admin Email <span class="req">*</span></label>
+          <input type="email" id="adminLoginEmail" placeholder="admin@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="adminLoginPassword">Password <span class="req">*</span></label>
+          <input type="password" id="adminLoginPassword" placeholder="Enter admin password" required />
+        </div>
+        <div id="adminLoginError" class="gen-status error hidden" style="margin-bottom:12px;"></div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg">Sign In to Admin Panel →</button>
+      </form>
+      <p class="form-note">For stronger production security on public hosting, also enable Firebase Auth.</p>
+    </div>
+  </div>
+
+  <!-- FULL-PAGE ADMIN & AI QUESTION GENERATOR -->
+  <div id="adminModal" class="modal-overlay admin-fullscreen hidden" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="admin-shell">
+      <!-- Left Sidebar Navigation -->
+      <aside class="admin-sidebar">
+        <div class="admin-sidebar-brand">
+          <div class="brand-badge">IELTS</div>
+          <div>
+            <div class="admin-sidebar-title">Pro Admin</div>
+            <div class="admin-sidebar-sub">Exam Control Center</div>
+          </div>
+        </div>
+
+        <nav class="modal-tabs admin-side-nav" aria-label="Admin navigation">
+          <button class="tab-btn active" data-tab="tabReports">
+            <span class="nav-icon">📊</span>
+            <span class="nav-text">Results &amp; User Reports</span>
+          </button>
+          <button class="tab-btn" data-tab="tabQuestionMaker">
+            <span class="nav-icon">✍️</span>
+            <span class="nav-text">Question Maker</span>
+          </button>
+          <button class="tab-btn" data-tab="tabGenerate">
+            <span class="nav-icon">⚡</span>
+            <span class="nav-text">AI 50-MCQ Generator</span>
+          </button>
+          <button class="tab-btn" data-tab="tabManage">
+            <span class="nav-icon">📚</span>
+            <span class="nav-text">Manage Lectures</span>
+          </button>
+          <button class="tab-btn" data-tab="tabCloud">
+            <span class="nav-icon">☁️</span>
+            <span class="nav-text">Cloud Sync</span>
+          </button>
+          <button class="tab-btn" data-tab="tabSettings">
+            <span class="nav-icon">🔐</span>
+            <span class="nav-text">AI Key &amp; Lockouts</span>
+          </button>
+        </nav>
+
+        <div class="admin-sidebar-footer" style="display:grid;gap:8px;">
+          <button id="adminLogoutBtn" class="btn-sidebar-back" type="button" style="border-color:rgba(248,113,113,0.4);color:#fca5a5;">
+            <span class="nav-icon">🔒</span>
+            <span>Log Out Admin</span>
+          </button>
+          <button id="closeAdminSidebarBtn" class="btn-sidebar-back" type="button">
+            <span class="nav-icon">←</span>
+            <span>Back to Exam Portal</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Full-Height Content Area -->
+      <div class="admin-main">
+        <div class="admin-main-header">
+          <div>
+            <h2 id="adminModalTitle">Pro Admin Panel — Reports, Question Maker &amp; AI Generator</h2>
+            <p class="card-subtitle">Monitor all exam results &amp; user reports, create/edit individual MCQs, generate 50-MCQ banks from URL/Document, and sync to Google Drive &amp; Firebase.</p>
+          </div>
+          <button id="closeAdminBtn" class="btn btn-outline btn-sm" aria-label="Close">✕ Exit Admin</button>
+        </div>
+
+        <div class="admin-main-body">
+
+      <!-- TAB 0: ALL EXAM RESULTS & USER REPORTS -->
+      <div id="tabReports" class="tab-panel active">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Registered Users</span>
+            <span class="kpi-value" id="kpiTotalUsers">0</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Total Attempts</span>
+            <span class="kpi-value" id="kpiTotalAttempts">0</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Pass Rate (≥80%)</span>
+            <span class="kpi-value kpi-success" id="kpiPassRate">0%</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Avg. Score</span>
+            <span class="kpi-value" id="kpiAvgScore">0 / 5</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Blocked (3h)</span>
+            <span class="kpi-value kpi-danger" id="kpiBlockedUsers">0</span>
+          </div>
+        </div>
+
+        <div class="report-toolbar">
+          <input type="search" id="reportSearchInput" name="portal_report_search_query" autocomplete="off" spellcheck="false" placeholder="Search by Name, Email, WhatsApp, or Lecture…" />
+          <select id="reportStatusFilter">
+            <option value="all">All Statuses</option>
+            <option value="passed">PASSED Only</option>
+            <option value="failed">FAILED Only</option>
+            <option value="timeout">Auto-Submitted (Timeout)</option>
+          </select>
+          <select id="reportCategoryFilter">
+            <option value="all">All Exam Modes</option>
+            <option value="practice">Practice Exam</option>
+            <option value="additional">Additional Practice</option>
+            <option value="model">Model Test</option>
+          </select>
+          <button id="exportCsvBtn" class="btn btn-primary btn-sm">Export CSV</button>
+          <button id="printReportBtn" class="btn btn-outline btn-sm">Print</button>
+        </div>
+
+        <h4 class="sub-heading">User Summary Report</h4>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Learner Name</th>
+                <th>WhatsApp</th>
+                <th>Email</th>
+                <th>Attempts</th>
+                <th>Passed</th>
+                <th>Failed</th>
+                <th>Avg %</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="userSummaryTableBody"></tbody>
+          </table>
+        </div>
+
+        <h4 class="sub-heading" style="margin-top:20px;">All Exam Results Log</h4>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date / Time</th>
+                <th>Learner</th>
+                <th>WhatsApp / Email</th>
+                <th>Exam / Lecture</th>
+                <th>Score</th>
+                <th>Time Used</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody id="allResultsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 1: MANUAL & BULK QUESTION MAKER -->
+      <div id="tabQuestionMaker" class="tab-panel">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="qmLectureSelect">Select Target Lecture / Exam</label>
+            <select id="qmLectureSelect"></select>
+          </div>
+          <div class="form-group">
+            <label>Current Bank Size</label>
+            <div class="bank-size-pill" id="qmBankCountPill">0 MCQs in selected lecture</div>
+          </div>
+        </div>
+
+        <form id="manualQuestionForm" class="card-inset">
+          <h4 class="sub-heading" style="margin-top:0;">Add Custom MCQ Question</h4>
+          <div class="form-group">
+            <label for="qmQuestionText">Question Text <span class="req">*</span></label>
+            <textarea id="qmQuestionText" rows="2" placeholder="Enter your IELTS Reading MCQ question…" required></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="qmOptA">Option A <span class="req">*</span></label>
+              <input type="text" id="qmOptA" placeholder="Option A" required />
+            </div>
+            <div class="form-group">
+              <label for="qmOptB">Option B <span class="req">*</span></label>
+              <input type="text" id="qmOptB" placeholder="Option B" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="qmOptC">Option C <span class="req">*</span></label>
+              <input type="text" id="qmOptC" placeholder="Option C" required />
+            </div>
+            <div class="form-group">
+              <label for="qmOptD">Option D <span class="req">*</span></label>
+              <input type="text" id="qmOptD" placeholder="Option D" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="qmCorrectAnswer">Correct Answer</label>
+              <select id="qmCorrectAnswer">
+                <option value="0">Option A</option>
+                <option value="1">Option B</option>
+                <option value="2">Option C</option>
+                <option value="3">Option D</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="qmSkillTag">Skill Tag</label>
+              <input type="text" id="qmSkillTag" placeholder="e.g. T/F/NG, Inference, Detail" value="Reading Comprehension" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="qmExplanation">Explanation (shown during Answer Review)</label>
+            <input type="text" id="qmExplanation" placeholder="Short explanation of why this option is correct…" />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-sm">+ Add Question to Selected Lecture</button>
+        </form>
+
+        <div class="card-inset" style="margin-top:16px;">
+          <h4 class="sub-heading" style="margin-top:0;">Bulk Import Questions (One per line)</h4>
+          <p class="card-subtitle" style="margin-bottom:8px;">Format: <code>Question | Option A | Option B | Option C | Option D | Correct(A/B/C/D) | Skill</code></p>
+          <textarea id="qmBulkInput" rows="4" placeholder="What is the time limit for IELTS Reading? | 30 min | 45 min | 60 min | 90 min | C | Exam Format"></textarea>
+          <div class="inline-actions">
+            <button id="qmBulkImportBtn" type="button" class="btn btn-success btn-sm">Import Bulk Questions</button>
+          </div>
+          <div id="qmStatusMsg" class="gen-status hidden"></div>
+        </div>
+
+        <div style="margin-top:18px;">
+          <div class="history-header">
+            <h4 class="sub-heading" style="margin:0;">Questions in Selected Lecture Bank</h4>
+            <input type="text" id="qmSearchInput" placeholder="Filter questions…" style="max-width:260px;padding:7px 10px;" />
+          </div>
+          <div id="qmQuestionList" class="manage-list" style="max-height:300px;overflow-y:auto;"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: GENERATE -->
+      <div id="tabGenerate" class="tab-panel">
+        <form id="adminGenerateForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="adminCategory">Exam Category</label>
+              <select id="adminCategory">
+                <option value="practice">Practice Exam</option>
+                <option value="additional">Additional Practice</option>
+                <option value="model">Model Test</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="adminLectureNumber">Lecture / Exam Number</label>
+              <input type="number" id="adminLectureNumber" min="1" value="3" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="adminTitle">Lecture Title <span class="req">*</span></label>
+            <input type="text" id="adminTitle" placeholder="e.g. Video Lecture 03: Academic Passage Deep Dive" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="adminVideoUrl">Video Lecture URL (YouTube / MP4 / Link) <span class="req">*</span></label>
+              <input type="url" id="adminVideoUrl" placeholder="https://www.youtube.com/watch?v=..." required />
+            </div>
+            <div class="form-group">
+              <label for="adminSourceUrl">Reference Article / Source URL</label>
+              <input type="url" id="adminSourceUrl" placeholder="https://example.com/ielts-reading-passage" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="adminDocFile">Upload Document (.txt, .md, .csv) — Optional</label>
+            <input type="file" id="adminDocFile" accept=".txt,.md,.csv,.json" />
+          </div>
+
+          <div class="form-group">
+            <label for="adminDocText">Paste Passage / Document / Transcript Content</label>
+            <textarea id="adminDocText" rows="5" placeholder="Paste the reading passage, article text, or video transcript here. The AI MCQ Generator will use this content + URL to produce 50 MCQs…"></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="adminQuestionCount">Number of MCQs to Generate</label>
+              <input type="number" id="adminQuestionCount" min="5" max="100" value="50" />
+            </div>
+            <div class="form-group">
+              <label for="adminGenEngine">Generation Mode</label>
+              <select id="adminGenEngine">
+                <option value="auto">Smart Auto (Gemini AI if key set, else Built-in Engine)</option>
+                <option value="local">Built-in Offline MCQ Engine (Instant)</option>
+                <option value="gemini">Gemini AI API (Requires Key in Settings)</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" id="adminGenerateBtn" class="btn btn-primary btn-lg btn-block">
+            ⚡ Generate 50 MCQs &amp; Save Lecture
+          </button>
+          <div id="adminGenStatus" class="gen-status hidden"></div>
+        </form>
+      </div>
+
+      <!-- TAB 2: MANAGE -->
+      <div id="tabManage" class="tab-panel">
+        <div id="adminLectureTable" class="manage-list"></div>
+      </div>
+
+      <!-- TAB 3: CLOUD SYNC (GOOGLE DRIVE + FIREBASE) -->
+      <div id="tabCloud" class="tab-panel">
+        <div class="stat-pills" style="margin-bottom:16px;">
+          <div class="stat-pill">
+            <span class="stat-label">Google Drive Sync</span>
+            <span class="stat-value" id="cloudDriveStatus">Not Configured</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Firebase Firestore</span>
+            <span class="stat-value" id="cloudFirebaseStatus">Not Configured</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="driveScriptUrlInput">Google Drive Apps Script Web App URL (from <code>GoogleDriveBridge.gs</code>)</label>
+          <input type="url" id="driveScriptUrlInput" placeholder="https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec" />
+          <div class="inline-actions">
+            <button id="saveDriveUrlBtn" class="btn btn-primary btn-sm">Save Drive URL</button>
+            <button id="syncDriveNowBtn" class="btn btn-outline btn-sm">Sync All to Google Drive</button>
+          </div>
+          <p class="form-note">Automatically saves <code>ielts_portal_latest_backup.json</code> and an attempts log Google Sheet inside your Drive folder <strong>IELTS_Exam_Portal_Data</strong>.</p>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="form-group">
+          <label for="firebaseConfigInput">Firebase Web App Config (JSON)</label>
+          <textarea id="firebaseConfigInput" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}'></textarea>
+          <div class="inline-actions">
+            <button id="saveFirebaseConfigBtn" class="btn btn-primary btn-sm">Save Firebase Config</button>
+            <button id="syncFirebaseNowBtn" class="btn btn-outline btn-sm">Push All to Firebase</button>
+            <button id="pullFirebaseBtn" class="btn btn-outline btn-sm">Pull from Firebase</button>
+          </div>
+          <p class="form-note">Saves learners, lectures (50-MCQ banks), attempts, and 3-hour lockouts to Firestore collections.</p>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="inline-actions">
+          <button id="downloadBackupBtn" class="btn btn-outline btn-sm">Download Full JSON Backup</button>
+          <label class="btn btn-outline btn-sm" style="margin:0;cursor:pointer;">
+            Restore JSON Backup
+            <input type="file" id="restoreBackupInput" accept=".json" style="display:none;" />
+          </label>
+        </div>
+        <div id="cloudSyncMessage" class="gen-status hidden"></div>
+      </div>
+
+      <!-- TAB 4: SETTINGS & LOCKOUTS -->
+      <div id="tabSettings" class="tab-panel">
+        <div class="form-group">
+          <label for="geminiApiKeyInput">Gemini API Key (Optional — stored locally in your browser)</label>
+          <input type="password" id="geminiApiKeyInput" placeholder="AIza..." />
+          <div class="inline-actions">
+            <button id="saveGeminiKeyBtn" class="btn btn-primary btn-sm">Save API Key</button>
+            <button id="clearGeminiKeyBtn" class="btn btn-outline btn-sm">Clear Key</button>
+          </div>
+          <p class="form-note">Without an API key, the built-in smart MCQ generator still creates 50 questions directly from your document text and URL.</p>
+        </div>
+
+        <hr class="divider" />
+
+        <h4>Active 3-Hour Lockouts</h4>
+        <div id="adminLockoutList" class="manage-list"></div>
+        <div class="inline-actions">
+          <button id="clearAllLockoutsBtn" class="btn btn-danger btn-sm">Unblock All Users Now</button>
+          <button id="resetAllDataBtn" class="btn btn-outline btn-sm">Reset Portal to Default Starter Data</button>
+        </div>
+      </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="cloud-sync.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
