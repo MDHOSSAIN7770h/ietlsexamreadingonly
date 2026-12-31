@@ -3,26 +3,48 @@
    ============================================================================ */
 
 :root {
-  --bg: #f4f6fb;
-  --surface: #ffffff;
-  --surface-alt: #f8fafc;
-  --border: #e2e8f0;
-  --text: #0f172a;
-  --text-muted: #64748b;
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --primary-soft: #eff6ff;
-  --success: #059669;
-  --success-soft: #ecfdf5;
+  --bg: #eef2f8;
+  --surface: rgba(255, 255, 255, 0.96);
+  --surface-alt: #f5f8fc;
+  --border: #d9e2ef;
+  --text: #0b192c;
+  --text-muted: #475569;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --primary-soft: #e8f1ff;
+  --accent-teal: #0d9488;
+  --accent-sky: #0284c7;
+  --success: #047857;
+  --success-soft: #e6f9f1;
   --danger: #dc2626;
   --danger-soft: #fef2f2;
-  --warning: #d97706;
-  --warning-soft: #fffbeb;
-  --navy: #0f172a;
-  --radius: 14px;
-  --radius-sm: 9px;
-  --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
-  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.06);
+  --warning: #b45309;
+  --warning-soft: #fff8e6;
+  --navy: #071120;
+  --radius: 18px;
+  --radius-sm: 11px;
+  --shadow: 0 18px 42px -18px rgba(7, 17, 32, 0.16), 0 4px 14px rgba(15, 23, 42, 0.05);
+  --shadow-hover: 0 24px 52px -16px rgba(29, 78, 216, 0.22), 0 6px 18px rgba(15, 23, 42, 0.07);
+  --shadow-sm: 0 6px 18px -6px rgba(15, 23, 42, 0.08);
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #e2e8f0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #1d4ed8, #0f766e);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #1e40af, #0d9488);
 }
 
 * {
@@ -33,7 +55,13 @@
 
 body {
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: radial-gradient(circle at top right, #e0ecff 0%, var(--bg) 42%, var(--bg) 100%);
+  background:
+    radial-gradient(circle at 88% 8%, rgba(56, 189, 248, 0.14) 0%, transparent 34%),
+    radial-gradient(circle at 14% 85%, rgba(20, 184, 166, 0.11) 0%, transparent 36%),
+    radial-gradient(#cbd5e1 0.85px, transparent 0.85px),
+    var(--bg);
+  background-size: 100% 100%, 100% 100%, 26px 26px, 100% 100%;
+  background-attachment: fixed;
   color: var(--text);
   min-height: 100vh;
   font-size: 22px;
@@ -854,13 +882,93 @@ h3 {
   margin-top: 4px;
 }
 
-/* Cards */
+/* World-Class Elevated Cards */
 .card {
   background: var(--surface);
-  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: var(--radius);
-  padding: 26px;
+  padding: 28px;
   box-shadow: var(--shadow);
+  transition: box-shadow 0.22s ease, transform 0.22s ease;
+}
+
+.register-card {
+  border-top: 5px solid transparent;
+  background-image:
+    linear-gradient(var(--surface), var(--surface)),
+    linear-gradient(90deg, #1d4ed8, #0ea5e9, #14b8a6);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+.rules-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 24px 26px;
+  box-shadow: var(--shadow-sm);
+}
+
+.category-card:hover {
+  transform: translateY(-6px);
+  border-color: #60a5fa;
+  box-shadow: var(--shadow-hover);
+}
+
+.lecture-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.lecture-card:not(.locked):hover {
+  transform: translateY(-4px);
+  border-color: #60a5fa;
+  box-shadow: var(--shadow-hover);
+}
+
+/* Pulse Online Dot */
+.dot-online {
+  width: 9px;
+  height: 9px;
+  background: #22c55e;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+  animation: onlinePulse 2s ease-out infinite;
+}
+
+@keyframes onlinePulse {
+  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65); }
+  70% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+/* Trust Footer Strip */
+.portal-trust-footer {
+  margin-top: 34px;
+  padding: 16px 22px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  font-weight: 700;
+  color: #334155;
+  box-shadow: var(--shadow-sm);
+}
+
+.trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.trust-sep {
+  color: #cbd5e1;
 }
 
 /* Hero Registration Grid */
