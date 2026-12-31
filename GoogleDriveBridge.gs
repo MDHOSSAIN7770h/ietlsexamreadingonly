@@ -1,14 +1,17 @@
 /**
  * GoogleDriveBridge.gs — IELTS Reading AI-Based Exam Portal
+ * (USE THIS FILE — DO NOT MIX WITH THE OLD LEGACY Code.gs!)
  *
  * HOW TO DEPLOY (takes ~2 minutes):
- * 1. Go to https://script.google.com and create a New Project.
- * 2. Paste this entire file into Code.gs and save.
- * 3. Click Deploy → New deployment → Type: Web app.
+ * 1. Go to https://script.google.com and create a **NEW** standalone Project.
+ * 2. Delete everything in Code.gs and paste ONLY this entire file. Click Save (Ctrl+S).
+ * 3. (Optional Test) Select "testSetup" from the top toolbar dropdown and click Run.
+ *    This immediately authorizes permissions and creates your Drive folder & Sheet!
+ * 4. Click Deploy → New deployment → Select type: Web app.
  *    - Execute as: Me
  *    - Who has access: Anyone
- * 4. Copy the generated Web App URL (https://script.google.com/macros/s/.../exec)
- * 5. Paste that URL into Admin Panel → Cloud Sync (Google Drive & Firebase).
+ * 5. Copy the generated Web App URL: https://script.google.com/macros/s/.../exec
+ * 6. Paste that URL into Admin Panel → Cloud Sync → Google Drive Apps Script Web App URL.
  *
  * Every learner registration, exam attempt, 3-hour lockout, and 50-MCQ lecture
  * bank is automatically saved inside your Google Drive folder:
@@ -21,18 +24,26 @@ var MASTER_SHEET_NAME = "IELTS_Exam_Attempts_Log";
 
 function getOrCreateFolder_() {
   var folders = DriveApp.getFoldersByName(FOLDER_NAME);
-  if (folders.hasNext()) {
-    return folders.next();
+  while (folders.hasNext()) {
+    var f = folders.next();
+    if (!f.isTrashed()) {
+      return f;
+    }
   }
   return DriveApp.createFolder(FOLDER_NAME);
 }
 
 function getOrCreateSheet_(folder) {
   var files = folder.getFilesByName(MASTER_SHEET_NAME);
-  var ss;
-  if (files.hasNext()) {
-    ss = SpreadsheetApp.openById(files.next().getId());
-  } else {
+  var ss = null;
+  while (files.hasNext()) {
+    var f = files.next();
+    if (!f.isTrashed()) {
+      ss = SpreadsheetApp.openById(f.getId());
+      break;
+    }
+  }
+  if (!ss) {
     ss = SpreadsheetApp.create(MASTER_SHEET_NAME);
     DriveApp.getFileById(ss.getId()).moveTo(folder);
     var sheet = ss.getActiveSheet();
@@ -49,7 +60,7 @@ function getOrCreateSheet_(folder) {
       "Percent (%)",
       "Status",
       "Time Taken (s)",
-      "Timed Out",
+      "Timed Out"
     ]);
   }
   return ss.getSheetByName("Attempts") || ss.getActiveSheet();
@@ -58,26 +69,50 @@ function getOrCreateSheet_(folder) {
 function saveLatestJson_(folder, snapshot) {
   var jsonStr = JSON.stringify(snapshot, null, 2);
   var existing = folder.getFilesByName(MASTER_BACKUP_FILE);
-  if (existing.hasNext()) {
+  while (existing.hasNext()) {
     var file = existing.next();
-    file.setContent(jsonStr);
-    return file.getId();
+    if (!file.isTrashed()) {
+      file.setContent(jsonStr);
+      return file.getId();
+    }
   }
-  var created = folder.createFile(MASTER_BACKUP_FILE, jsonStr, MimeType.PLAIN_TEXT);
+  var created = folder.createFile(MASTER_BACKUP_FILE, jsonStr, "application/json");
   return created.getId();
+}
+
+/**
+ * Run this function manually inside Apps Script Editor to verify setup & permissions.
+ */
+function testSetup() {
+  var folder = getOrCreateFolder_();
+  var sheet = getOrCreateSheet_(folder);
+  Logger.log("SUCCESS! Folder: " + folder.getName() + " (" + folder.getUrl() + ")");
+  Logger.log("SUCCESS! Sheet: " + sheet.getParent().getName() + " (" + sheet.getParent().getUrl() + ")");
+  return {
+    ok: true,
+    folderUrl: folder.getUrl(),
+    sheetUrl: sheet.getParent().getUrl()
+  };
 }
 
 function doGet() {
   try {
     var folder = getOrCreateFolder_();
     var files = folder.getFilesByName(MASTER_BACKUP_FILE);
-    var hasBackup = files.hasNext();
+    var hasBackup = false;
+    while (files.hasNext()) {
+      if (!files.next().isTrashed()) {
+        hasBackup = true;
+        break;
+      }
+    }
     return ContentService.createTextOutput(
       JSON.stringify({
         ok: true,
         service: "IELTS Exam Portal Google Drive Bridge",
         folder: FOLDER_NAME,
-        hasBackup: hasBackup,
+        folderUrl: folder.getUrl(),
+        hasBackup: hasBackup
       })
     ).setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
@@ -89,7 +124,7 @@ function doGet() {
 
 function doPost(e) {
   try {
-    var raw = e.postData && e.postData.contents ? e.postData.contents : "{}";
+    var raw = (e && e.postData && e.postData.contents) ? e.postData.contents : "{}";
     var payload = JSON.parse(raw);
     var folder = getOrCreateFolder_();
 
@@ -111,7 +146,7 @@ function doPost(e) {
         nowIso,
         "ATTEMPT",
         a.learnerName || "",
-        a.whatsapp || "",
+        "'" + String(a.whatsapp || ""),
         a.email || "",
         a.lectureTitle || "",
         a.score,
@@ -119,7 +154,7 @@ function doPost(e) {
         a.percent,
         a.passed ? "PASSED" : "FAILED",
         a.elapsedSec || "",
-        a.timedOut ? "YES" : "NO",
+        a.timedOut ? "YES" : "NO"
       ]);
     } else if (evt === "lockout" && extra.lockout) {
       var l = extra.lockout;
@@ -127,7 +162,7 @@ function doPost(e) {
         nowIso,
         "LOCKOUT_3H",
         l.learnerName || "",
-        l.whatsapp || "",
+        "'" + String(l.whatsapp || ""),
         l.email || "",
         l.lectureTitle || "",
         "",
@@ -135,7 +170,7 @@ function doPost(e) {
         "",
         "BLOCKED 3 HOURS",
         "",
-        "",
+        ""
       ]);
     } else if (evt === "register" && payload.snapshot && payload.snapshot.learner) {
       var u = payload.snapshot.learner;
@@ -143,7 +178,7 @@ function doPost(e) {
         nowIso,
         "REGISTER",
         u.name || "",
-        u.whatsapp || "",
+        "'" + String(u.whatsapp || ""),
         u.email || "",
         "",
         "",
@@ -151,7 +186,7 @@ function doPost(e) {
         "",
         "REGISTERED",
         "",
-        "",
+        ""
       ]);
     }
 
@@ -160,7 +195,7 @@ function doPost(e) {
         ok: true,
         folder: FOLDER_NAME,
         backupFileId: fileId,
-        eventType: evt,
+        eventType: evt
       })
     ).setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
