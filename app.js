@@ -746,6 +746,7 @@
   function openAdminModal(targetTab = "tabReports") {
     pendingAdminTab = targetTab || "tabReports";
     if (!isAdminAuthenticated()) {
+      $("adminModal").classList.add("hidden");
       openAdminLoginModal();
       return;
     }
@@ -1442,6 +1443,8 @@ Each object in the JSON array MUST have:
         state.learner = null;
         state.activeQuiz = null;
         localStorage.removeItem(STORAGE_KEYS.LEARNER);
+        sessionStorage.removeItem(ADMIN_AUTH.sessionKey);
+        closeAdminModal();
         $("registerForm")?.reset();
         updateLearnerChip();
         showView("viewRegister");
