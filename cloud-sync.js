@@ -15,7 +15,7 @@
   // Optional: Paste your default URLs/config here before publishing to GitHub Pages
   // so every visitor automatically connects without typing anything in Admin.
   const DEFAULT_CLOUD_CONFIG = {
-    googleDriveScriptUrl: "", // e.g. "https://script.google.com/macros/s/YOUR_ID/exec"
+    googleDriveScriptUrl: "https://script.google.com/macros/s/AKfycbyJI6VHpNW7_aaQULXofiOB2exsIE8HRSXJ0C4USd0NKsRiesSmSAHBcwNFrwhagU8DUw/exec",
     firebaseConfig: null,     // e.g. { apiKey: "...", authDomain: "...", projectId: "...", ... }
   };
 
