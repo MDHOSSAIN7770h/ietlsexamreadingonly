@@ -1,0 +1,4011 @@
+{
+  "exportedAt": "2026-12-31T11:35:13.304Z",
+  "app": "IELTS Reading AI Exam Portal",
+  "rules": {
+    "examName": "IELTS READING",
+    "questionsPerAttempt": 5,
+    "marksPerQuestion": 1,
+    "totalMarks": 5,
+    "examTimeMinutes": 5,
+    "examTimeSeconds": 300,
+    "passPercentage": 80,
+    "lockoutHours": 3,
+    "targetBankSize": 50,
+    "failMessage": "you have failed pls learn more and then sit for exam",
+    "lockoutMessage": "PLEASE READ AND COME AFTER 3 HOURS"
+  },
+  "categories": [
+    {
+      "id": "practice",
+      "name": "Practice Exam",
+      "shortName": "Practice",
+      "description": "Core IELTS Reading video lectures with skimming, scanning, and MCQ drills. Pass each exam (80%+) to unlock the next lecture.",
+      "badge": "Step-by-Step Learning",
+      "icon": "book-open"
+    },
+    {
+      "id": "additional",
+      "name": "Additional Practice",
+      "shortName": "Additional",
+      "description": "Extra skill-building passages covering True/False/Not Given, vocabulary in context, inference, and matching headings.",
+      "badge": "Skill Reinforcement",
+      "icon": "layers"
+    },
+    {
+      "id": "model",
+      "name": "Model Test",
+      "shortName": "Model Test",
+      "description": "Full exam-style IELTS Reading simulations drawn randomly from 50-question pools under strict progression rules.",
+      "badge": "Exam Simulation",
+      "icon": "award"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "practice_01",
+      "category": "practice",
+      "number": 1,
+      "title": "Video Lecture 01: IELTS Reading নির্দেশনাবলী ও ১০টি পরামর্শ",
+      "videoUrl": "https://www.youtube.com/embed/ie10xdIMJes",
+      "sourceUrl": "https://sites.google.com/view/ieltserading-/home",
+      "documentSummary": "সময়সীমা (৬০ মিনিট, অতিরিক্ত সময় নেই), কঠোর শব্দসীমা, নেগেটিভ মার্কিং নেই, বানান ও একবচন-বহুবচন সতর্কতা এবং সেরা স্কোরের ১০টি পরামর্শ (Skimming, Scanning, Context Clues, Keywords, Synonyms/Paraphrasing, ২০ মিনিট/প্যাসেজ, T/F/NG vs Y/N/NG, প্রশ্ন আগে পড়া, The Guardian/BBC News, প্রথম-শেষ বাক্য ও মক টেস্ট)।",
+      "questions": [
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_1",
+          "question": "What is the total time limit for the IELTS Reading test?",
+          "options": [
+            "45 minutes",
+            "60 minutes",
+            "75 minutes",
+            "90 minutes"
+          ],
+          "answer": 1,
+          "explanation": "রিডিং টেস্টের জন্য মোট সময় ৬০ মিনিট।",
+          "skill": "Time Limit"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_2",
+          "question": "Unlike IELTS Listening, how much extra time is given to transfer Reading answers onto the answer sheet?",
+          "options": [
+            "10 extra minutes",
+            "5 extra minutes",
+            "No extra time",
+            "15 extra minutes"
+          ],
+          "answer": 2,
+          "explanation": "লিসেনিং টেস্টের মতো এখানে উত্তরপত্রে উত্তর তোলার জন্য অতিরিক্ত কোনো সময় দেওয়া হয় না।",
+          "skill": "Instructions"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_3",
+          "question": "If the instruction says 'NO MORE THAN TWO WORDS', what happens if you write three words?",
+          "options": [
+            "You lose half a mark",
+            "The answer is marked directly wrong / rejected",
+            "Examiners pick the best two words",
+            "Nothing happens"
+          ],
+          "answer": 1,
+          "explanation": "নির্দেশিত শব্দসীমার চেয়ে বেশি শব্দ লিখলে উত্তর সরাসরি বাতিল বলে গণ্য হবে।",
+          "skill": "Word Limit"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_4",
+          "question": "What does the instruction 'ONE WORD ONLY' strictly require?",
+          "options": [
+            "One word or one short phrase",
+            "Strictly a single word",
+            "At least one sentence",
+            "One word plus a number"
+          ],
+          "answer": 1,
+          "explanation": "'ONE WORD ONLY' নির্দেশনায় কেবল একটি শব্দই লিখতে হবে।",
+          "skill": "Word Limit"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_5",
+          "question": "Where should you write your answers while reading the IELTS passages?",
+          "options": [
+            "On rough paper to copy later",
+            "Directly on the main answer sheet as you read",
+            "Only in your question booklet",
+            "Wait until the final 2 minutes"
+          ],
+          "answer": 1,
+          "explanation": "পড়ার সাথে সাথেই মূল উত্তরপত্রে উত্তর লিখে ফেলুন।",
+          "skill": "Answer Sheet"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_6",
+          "question": "Is there any negative marking for wrong answers in the IELTS Reading test?",
+          "options": [
+            "Yes, -0.25 per wrong answer",
+            "Yes, -1 per wrong answer",
+            "No, there is no negative marking",
+            "Only for True/False questions"
+          ],
+          "answer": 2,
+          "explanation": "আইইএলটিএস-এ ভুল উত্তরের জন্য কোনো নেগেটিভ মার্কিং নেই।",
+          "skill": "Marking Rules"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_7",
+          "question": "What should you do if you do not know the answer to an IELTS Reading question?",
+          "options": [
+            "Leave it blank",
+            "Guess and write an answer rather than leaving it empty",
+            "Skip the whole passage",
+            "Write 'I don't know'"
+          ],
+          "answer": 1,
+          "explanation": "কোনো উত্তর জানা না থাকলেও অনুমান করে উত্তর দিয়ে আসুন, কোনো প্রশ্ন ফাঁকা রাখবেন না।",
+          "skill": "Marking Rules"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_8",
+          "question": "What happens if you make a spelling mistake on the IELTS Reading answer sheet?",
+          "options": [
+            "It is always forgiven",
+            "Marks will be deducted / marked incorrect",
+            "Examiners auto-correct it",
+            "Only proper nouns count"
+          ],
+          "answer": 1,
+          "explanation": "উত্তরপত্রে কোনো বানান ভুল বা ব্যাকরণগত ভুল হলে নম্বর কাটা যাবে।",
+          "skill": "Spelling & Grammar"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_9",
+          "question": "Which grammatical detail must you check carefully when writing completion answers?",
+          "options": [
+            "Singular vs. Plural form",
+            "Font size",
+            "Handwriting slant",
+            "Margin width"
+          ],
+          "answer": 0,
+          "explanation": "একবচন-বহুবচন (Singular-Plural) লেখার ক্ষেত্রে সতর্ক থাকুন।",
+          "skill": "Grammar"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_10",
+          "question": "Why is it risky to copy answers from the question paper to the answer sheet at the end?",
+          "options": [
+            "Because there is no extra transfer time and you may run out of time",
+            "Because pens stop working",
+            "Because examiners forbid erasers",
+            "Because answers disappear"
+          ],
+          "answer": 0,
+          "explanation": "অতিরিক্ত সময় না থাকায় সাথে সাথেই মূল উত্তরপত্রে লিখতে হবে।",
+          "skill": "Time Management"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_11",
+          "question": "What is the main purpose of 'Skimming' (স্কিমিং)?",
+          "options": [
+            "Reading every single word carefully",
+            "Quickly glancing over the passage to understand the main idea or theme",
+            "Memorizing every number in the text",
+            "Counting paragraph lengths"
+          ],
+          "answer": 1,
+          "explanation": "দ্রুত চোখ বুলিয়ে মূল বিষয়বস্তু বা প্যারাগ্রাফের থিম বোঝার কৌশলকে স্কিমিং বলে।",
+          "skill": "Tip 1: Skimming"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_12",
+          "question": "What is 'Scanning' (স্ক্যানিং) best used for in IELTS Reading?",
+          "options": [
+            "Finding specific names, years, dates, or exact facts quickly",
+            "Guessing the author's childhood",
+            "Understanding poetry rhythm",
+            "Rewriting the title"
+          ],
+          "answer": 0,
+          "explanation": "নির্দিষ্ট নাম, সাল বা তথ্য দ্রুত খুঁজে বের করার জন্য স্ক্যানিং ব্যবহার করা হয়।",
+          "skill": "Tip 1: Scanning"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_13",
+          "question": "Which reading technique should you use to find the year '1995' inside a long passage?",
+          "options": [
+            "Scanning",
+            "Translating",
+            "Dictating",
+            "Proofreading"
+          ],
+          "answer": 0,
+          "explanation": "সাল বা সংখ্যা খুঁজতে স্ক্যানিং সবচেয়ে কার্যকর।",
+          "skill": "Tip 1: Scanning"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_14",
+          "question": "Should you read every single line in detail before knowing what the passage is about?",
+          "options": [
+            "Yes, read slowly 3 times",
+            "No, skim quickly first to grasp the overall theme",
+            "Yes, start from the last paragraph",
+            "Read only footnotes"
+          ],
+          "answer": 1,
+          "explanation": "পুরো প্যাসেজের প্রতিটি লাইন খুঁটিয়ে না পড়ে দ্রুত স্কিমিং করে থিম বোঝা উচিত।",
+          "skill": "Tip 1: Skimming"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_15",
+          "question": "Combining Skimming and Scanning primarily helps you:",
+          "options": [
+            "Save time and locate answers faster",
+            "Make the passage longer",
+            "Avoid reading the questions",
+            "Skip spelling checks"
+          ],
+          "answer": 0,
+          "explanation": "স্কিমিং ও স্ক্যানিং আয়ত্ত করলে কম সময়ে সঠিক উত্তর পাওয়া যায়।",
+          "skill": "Tip 1: Skimming & Scanning"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_16",
+          "question": "What should you do when you encounter an unknown or difficult word in the passage?",
+          "options": [
+            "Panic and stop reading",
+            "Guess its meaning from the context (sentences before and after)",
+            "Leave the question blank immediately",
+            "Read the dictionary rule"
+          ],
+          "answer": 1,
+          "explanation": "বাক্যের আগের ও পরের অংশ পড়ে প্রেক্ষাপট থেকে শব্দের অর্থ অনুমান (Guessing meaning from context) করুন।",
+          "skill": "Tip 2: Context Clues"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_17",
+          "question": "Is it normal to find unfamiliar words in an IELTS Reading passage?",
+          "options": [
+            "No, every word is Grade 1 level",
+            "Yes, it is completely normal",
+            "Only in the instructions",
+            "Never in Academic Reading"
+          ],
+          "answer": 1,
+          "explanation": "প্যাসেজে অনেক অজানা এবং কঠিন শব্দ থাকাটা স্বাভাবিক।",
+          "skill": "Tip 2: Context Clues"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_18",
+          "question": "What does 'Guessing meaning from context' rely on?",
+          "options": [
+            "Reading the sentences before and after the unknown word",
+            "Counting vowels in the word",
+            "Checking alphabetical order",
+            "Skipping the whole paragraph"
+          ],
+          "answer": 0,
+          "explanation": "বাক্যের আগের ও পরের অংশ পড়ে প্রেক্ষাপট থেকে অর্থ অনুমান করতে হয়।",
+          "skill": "Tip 2: Context Clues"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_19",
+          "question": "Trying to know the exact meaning of every single word in the passage will mostly cause you to:",
+          "options": [
+            "Finish 30 minutes early",
+            "Waste valuable time during the 60-minute test",
+            "Get automatic bonus marks",
+            "Skip the answer sheet"
+          ],
+          "answer": 1,
+          "explanation": "প্রতিটি শব্দের অর্থ খুঁজতে গেলে সময় নষ্ট হয়।",
+          "skill": "Tip 2: Context Clues"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_20",
+          "question": "What should you underline first when reading an IELTS Reading question?",
+          "options": [
+            "The most important words (Keywords)",
+            "Every 'the' and 'a'",
+            "The page number",
+            "Your signature"
+          ],
+          "answer": 0,
+          "explanation": "প্রথমে প্রশ্ন পড়ে এর সবচেয়ে গুরুত্বপূর্ণ শব্দগুলো (কীওয়ার্ড) আন্ডারলাইন করুন।",
+          "skill": "Tip 3: Keywords"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_21",
+          "question": "How do underlined keywords help you during the exam?",
+          "options": [
+            "They guide you quickly to the relevant part of the passage",
+            "They give extra marks",
+            "They replace spelling rules",
+            "They reduce the number of passages"
+          ],
+          "answer": 0,
+          "explanation": "কীওয়ার্ড প্যাসেজে আপনাকে দ্রুত উত্তরের কাছে নিয়ে যায়।",
+          "skill": "Tip 3: Keywords"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_22",
+          "question": "Which of the following is the BEST example of a strong keyword for scanning?",
+          "options": [
+            "'the'",
+            "'and'",
+            "'Australia, 2018'",
+            "'very'"
+          ],
+          "answer": 2,
+          "explanation": "নাম, স্থান ও সাল দ্রুত স্ক্যান করে খুঁজে পাওয়া যায়।",
+          "skill": "Tip 3: Keywords"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_23",
+          "question": "After underlining keywords in the question, what is your next step?",
+          "options": [
+            "Look for those keywords (or their synonyms) in the passage",
+            "Close the booklet",
+            "Count total words",
+            "Copy the question onto the answer sheet"
+          ],
+          "answer": 0,
+          "explanation": "এরপর প্যাসেজে গিয়ে সেই শব্দগুলো বা সমার্থক শব্দ খুঁজুন।",
+          "skill": "Tip 3: Keywords"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_24",
+          "question": "Do IELTS Reading questions usually repeat the exact same words from the passage?",
+          "options": [
+            "Yes, always word-for-word",
+            "Rarely — they mostly use synonyms and paraphrasing",
+            "Never uses English words",
+            "Only in the conclusion"
+          ],
+          "answer": 1,
+          "explanation": "প্রশ্নে ব্যবহৃত শব্দগুলো হুবহু প্যাসেজে খুব কমই থাকে; সমার্থক শব্দ ও প্যারাফ্রেজিং ব্যবহৃত হয়।",
+          "skill": "Tip 4: Paraphrasing"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_25",
+          "question": "What is 'Paraphrasing' (প্যারাফ্রেজিং)?",
+          "options": [
+            "Writing the same meaning using different words or sentence structure",
+            "Deleting a paragraph",
+            "Misspelling keywords",
+            "Repeating the title twice"
+          ],
+          "answer": 0,
+          "explanation": "একই অর্থ ভিন্ন শব্দ বা বাক্য ঘুরিয়ে লেখাকে প্যারাফ্রেজিং বলে।",
+          "skill": "Tip 4: Paraphrasing"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_26",
+          "question": "According to the lecture notes, what is the 'main key' (মূল চাবিকাঠি) to scoring well in IELTS Reading?",
+          "options": [
+            "Learning lots of synonyms and paraphrasing",
+            "Writing in red ink",
+            "Memorizing old answer keys",
+            "Skipping passage 2"
+          ],
+          "answer": 0,
+          "explanation": "প্রচুর সমার্থক শব্দ শেখা রিডিংয়ে ভালো করার মূল চাবিকাঠি।",
+          "skill": "Tip 4: Synonyms"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_27",
+          "question": "Which word is the closest synonym for 'rapidly' in a reading passage?",
+          "options": [
+            "Slowly",
+            "Quickly",
+            "Rarely",
+            "Carefully"
+          ],
+          "answer": 1,
+          "explanation": "'Rapidly' শব্দের সমার্থক শব্দ হলো 'Quickly'।",
+          "skill": "Tip 4: Synonyms"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_28",
+          "question": "Which phrase paraphrases 'difficult to solve'?",
+          "options": [
+            "Easy to ignore",
+            "Challenging to resolve",
+            "Simple to copy",
+            "Quick to forget"
+          ],
+          "answer": 1,
+          "explanation": "'Challenging to resolve' হলো 'difficult to solve'-এর সঠিক প্যারাফ্রেজ।",
+          "skill": "Tip 4: Paraphrasing"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_29",
+          "question": "How many passages are in the IELTS Reading test?",
+          "options": [
+            "2 passages",
+            "3 passages",
+            "4 passages",
+            "5 passages"
+          ],
+          "answer": 1,
+          "explanation": "রিডিং টেস্টে মোট ৩টি প্যাসেজ থাকে।",
+          "skill": "Tip 5: Time Management"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_30",
+          "question": "What is the recommended maximum time to spend on each IELTS Reading passage?",
+          "options": [
+            "10 minutes",
+            "15 minutes",
+            "20 minutes",
+            "30 minutes"
+          ],
+          "answer": 2,
+          "explanation": "নিয়ম করে প্রতি প্যাসেজের জন্য সর্বোচ্চ ২০ মিনিট সময় বরাদ্দ করুন।",
+          "skill": "Tip 5: Time Management"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_31",
+          "question": "What should you do if you get stuck on a difficult question?",
+          "options": [
+            "Spend 15 minutes staring at it",
+            "Move on to the next question so you don't waste time",
+            "Cancel the exam",
+            "Rewrite the paragraph"
+          ],
+          "answer": 1,
+          "explanation": "কোনো একটি কঠিন প্রশ্নে আটকে গেলে সময় নষ্ট না করে পরের প্রশ্নে চলে যান।",
+          "skill": "Tip 5: Time Management"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_32",
+          "question": "3 passages × 20 minutes per passage equals:",
+          "options": [
+            "40 minutes",
+            "50 minutes",
+            "60 minutes",
+            "80 minutes"
+          ],
+          "answer": 2,
+          "explanation": "৩টি প্যাসেজের জন্য মোট সময় ৬০ মিনিট।",
+          "skill": "Tip 5: Time Management"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_33",
+          "question": "What happens if a question asks for 'True/False/Not Given' and you write 'Yes' instead of 'True'?",
+          "options": [
+            "It is accepted as correct",
+            "It is marked WRONG",
+            "You get half a mark",
+            "Examiners change it to True"
+          ],
+          "answer": 1,
+          "explanation": "যেখানে True লেখার কথা সেখানে Yes লিখলে উত্তর ভুল বলে গণ্য হবে।",
+          "skill": "Tip 6: Instructions"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_34",
+          "question": "Which pair of question types must you NEVER mix up in your answers?",
+          "options": [
+            "True/False/Not Given vs. Yes/No/Not Given",
+            "Skimming vs. Reading",
+            "Pen vs. Pencil",
+            "Title vs. Subtitle"
+          ],
+          "answer": 0,
+          "explanation": "'True/False/Not Given' নাকি 'Yes/No/Not Given' চাওয়া হয়েছে, তা ভালোভাবে খেয়াল করুন।",
+          "skill": "Tip 6: Instructions"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_35",
+          "question": "If the instruction specifies 'YES / NO / NOT GIVEN', which answer format is valid?",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "YES",
+            "RIGHT"
+          ],
+          "answer": 2,
+          "explanation": "YES/NO/NOT GIVEN প্রশ্নে শুধুমাত্র YES, NO, অথবা NOT GIVEN লিখতে হবে।",
+          "skill": "Tip 6: Instructions"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_36",
+          "question": "According to Tip 7, what should you read FIRST before starting to read the passage?",
+          "options": [
+            "Quickly read the questions first",
+            "Read the back cover",
+            "Read the passage backwards",
+            "Read only the last line"
+          ],
+          "answer": 0,
+          "explanation": "প্যাসেজ পড়া শুরু করার আগে প্রশ্নগুলো একবার দ্রুত পড়ে নিন।",
+          "skill": "Tip 7: Reading Order"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_37",
+          "question": "Why does reading questions before the passage help your brain?",
+          "options": [
+            "Your brain automatically knows what kind of information to search for",
+            "It makes the font bigger",
+            "It reduces total questions",
+            "It eliminates spelling rules"
+          ],
+          "answer": 0,
+          "explanation": "এতে প্যাসেজ পড়ার সময় আপনার মস্তিষ্ক স্বয়ংক্রিয়ভাবেই জানবে যে তাকে কী ধরনের তথ্য খুঁজতে হবে।",
+          "skill": "Tip 7: Reading Order"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_38",
+          "question": "Should your first read of the questions before the passage be slow or quick?",
+          "options": [
+            "A quick scan to know what to look for",
+            "A 15-minute deep memorization",
+            "Copy them all out first",
+            "Skip them entirely"
+          ],
+          "answer": 0,
+          "explanation": "প্রশ্নগুলো একবার দ্রুত পড়ে নেওয়া উচিত।",
+          "skill": "Tip 7: Reading Order"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_39",
+          "question": "Which newspapers are recommended in the notes to improve IELTS Reading habits?",
+          "options": [
+            "Only comic books",
+            "The Guardian and BBC News",
+            "Social media memes only",
+            "Cooking recipes only"
+          ],
+          "answer": 1,
+          "explanation": "নিয়মিত ইংরেজি পত্রিকা (যেমন- The Guardian, BBC News) পড়ার অভ্যাস করুন।",
+          "skill": "Tip 8: Diverse Reading"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_40",
+          "question": "Besides newspapers, what other reading materials are suggested for daily practice?",
+          "options": [
+            "Science articles, journals, and magazines",
+            "Only grocery lists",
+            "Only text messages",
+            "Only road signs"
+          ],
+          "answer": 0,
+          "explanation": "বিজ্ঞান বিষয়ক আর্টিকেল, জার্নাল এবং ম্যাগাজিন পড়ার অভ্যাস করুন।",
+          "skill": "Tip 8: Diverse Reading"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_41",
+          "question": "Why should you NOT limit your reading practice strictly to IELTS books?",
+          "options": [
+            "Reading diverse real-world texts builds broader vocabulary and speed",
+            "IELTS books have no words",
+            "Newspapers give you exam answers",
+            "Journals replace the test"
+          ],
+          "answer": 0,
+          "explanation": "শুধু আইইএলটিএস বইয়ের মধ্যে সীমাবদ্ধ না থেকে বিভিন্ন ধরণের টেক্সট পড়লে দক্ষতা দ্রুত বাড়ে।",
+          "skill": "Tip 8: Diverse Reading"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_42",
+          "question": "Where is the 'Main Idea' of a paragraph usually hidden?",
+          "options": [
+            "Inside the first or last sentence of the paragraph",
+            "Only in the middle word",
+            "Always in the page footer",
+            "Only inside brackets"
+          ],
+          "answer": 0,
+          "explanation": "সাধারণত কোনো একটি প্যারাগ্রাফের মূল বক্তব্য সেই প্যারাগ্রাফের প্রথম অথবা শেষ বাক্যের ভেতরেই লুকিয়ে থাকে।",
+          "skill": "Tip 9: Main Idea"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_43",
+          "question": "For which IELTS Reading question type does reading the first and last sentences work BEST?",
+          "options": [
+            "Matching Headings",
+            "Counting syllables",
+            "Typing speed",
+            "Audio dictation"
+          ],
+          "answer": 0,
+          "explanation": "'Matching Headings' প্রশ্নের ক্ষেত্রে এই কৌশলটি দারুণ কাজ করে।",
+          "skill": "Tip 9: Matching Headings"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_44",
+          "question": "When solving 'Matching Headings', which parts of each paragraph deserve extra attention?",
+          "options": [
+            "First and last sentences",
+            "Only punctuation marks",
+            "Random dates only",
+            "Word count"
+          ],
+          "answer": 0,
+          "explanation": "প্যারাগ্রাফের প্রথম ও শেষ বাক্য মন দিয়ে পড়লে মূল ভাব ধরা সহজ হয়।",
+          "skill": "Tip 9: Matching Headings"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_45",
+          "question": "What is described as the most important part of final IELTS Reading preparation?",
+          "options": [
+            "Taking regular timed 60-minute mock tests",
+            "Only watching movies",
+            "Studying without a clock",
+            "Skipping practice entirely"
+          ],
+          "answer": 0,
+          "explanation": "প্রস্তুতির সবচেয়ে গুরুত্বপূর্ণ অংশ হলো নিয়মিত ঘড়ি ধরে ৬০ মিনিটের পূর্ণাঙ্গ রিডিং মক টেস্ট দেওয়া।",
+          "skill": "Tip 10: Mock Tests"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_46",
+          "question": "After finishing a timed 60-minute mock test, what should you do next?",
+          "options": [
+            "Analyze your mistakes and correct them",
+            "Throw the test away immediately",
+            "Never check the answers",
+            "Stop preparing"
+          ],
+          "answer": 0,
+          "explanation": "নিজের ভুলগুলো বিশ্লেষণ করে শুধরে নিন।",
+          "skill": "Tip 10: Error Analysis"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_47",
+          "question": "How often should you take a full 60-minute timed Reading mock test in the weeks right before the exam?",
+          "options": [
+            "Every day (daily)",
+            "Once a year",
+            "Never",
+            "Once every two months"
+          ],
+          "answer": 0,
+          "explanation": "পরীক্ষার ঠিক আগের সপ্তাহগুলোতে প্রতিদিন ঘড়ি ধরে ৬০ মিনিটের পূর্ণাঙ্গ রিডিং টেস্ট দিন।",
+          "skill": "Tip 10: Mock Tests"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_48",
+          "question": "Which video lecture link is assigned for IELTS Reading Lecture 01?",
+          "options": [
+            "https://youtu.be/ie10xdIMJes",
+            "https://example.com/demo1",
+            "https://example.org/demo2",
+            "https://example.net/demo3"
+          ],
+          "answer": 0,
+          "explanation": "Video Lecture 01 URL: https://youtu.be/ie10xdIMJes",
+          "skill": "Lecture Source"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_49",
+          "question": "Which Google Sites study resource link accompanies IELTS Reading Lecture 01?",
+          "options": [
+            "https://sites.google.com/view/ieltserading-/home",
+            "https://example.com/notes",
+            "https://example.org/old",
+            "https://example.net/test"
+          ],
+          "answer": 0,
+          "explanation": "Source URL: https://sites.google.com/view/ieltserading-/home",
+          "skill": "Lecture Source"
+        },
+        {
+          "id": "lecture_01_ielts_reading_guidelines_q_50",
+          "question": "How many random MCQs are shown one by one in each attempt of this exam portal from the 50-MCQ bank?",
+          "options": [
+            "5 random MCQs",
+            "10 MCQs all at once",
+            "25 MCQs",
+            "All 50 MCQs"
+          ],
+          "answer": 0,
+          "explanation": "প্রতিবার ৫০টি MCQ ব্যাংক থেকে র‍্যান্ডমভাবে ৫টি MCQ একটি একটি করে আসবে (পাস মার্ক ৮০% / ৫-এর মধ্যে ৪)।",
+          "skill": "Portal Exam Rule"
+        }
+      ]
+    },
+    {
+      "id": "practice_02",
+      "category": "practice",
+      "number": 2,
+      "title": "Video Lecture 02: True/False/Not Given & Matching Headings",
+      "videoUrl": "https://www.youtube.com/embed/aqz-KE-bpKQ",
+      "sourceUrl": "https://ielts.org/take-a-test/preparation-resources",
+      "documentSummary": "Explains the exact distinction between FALSE and NOT GIVEN, qualifier traps (only, always, mostly), and how to match paragraph main ideas with headings.",
+      "questions": [
+        {
+          "id": "lecture_02_t_f_ng_headings_q_1",
+          "question": "In a True/False/Not Given task, what distinguishes 'FALSE' from 'NOT GIVEN'?",
+          "options": [
+            "FALSE contradicts the text; NOT GIVEN is not addressed enough to judge",
+            "They are completely interchangeable",
+            "FALSE is for opinions; NOT GIVEN is for dates",
+            "NOT GIVEN means the passage is missing a page"
+          ],
+          "answer": 0,
+          "explanation": "Only choose FALSE when the passage clearly states the opposite. Otherwise choose NOT GIVEN.",
+          "skill": "T/F/NG"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_q_2",
+          "question": "Passage says: 'The museum opens daily except Mondays.' Statement: 'The museum is open every day of the week.'",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN",
+            "UNKNOWN"
+          ],
+          "answer": 1,
+          "explanation": "Closing on Mondays directly contradicts being open every day of the week.",
+          "skill": "T/F/NG"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_q_3",
+          "question": "Passage says: 'The expedition reached the summit in 1998.' Statement: 'The expedition was funded by a university.'",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN",
+            "IMPLIED"
+          ],
+          "answer": 2,
+          "explanation": "Funding is never mentioned, so the statement is NOT GIVEN.",
+          "skill": "T/F/NG"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_q_4",
+          "question": "Which modal verb in a passage indicates strong certainty?",
+          "options": [
+            "Might",
+            "Could",
+            "Must",
+            "Possibly"
+          ],
+          "answer": 2,
+          "explanation": "'Must' expresses high certainty compared to tentative modals like 'might' or 'could'.",
+          "skill": "Modality"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_q_5",
+          "question": "Why should you pay close attention to words like 'only', 'mainly', and 'rarely'?",
+          "options": [
+            "They often flip a TRUE statement into FALSE or vice versa",
+            "They are always ignored by examiners",
+            "They indicate spelling errors",
+            "They appear only in the title"
+          ],
+          "answer": 0,
+          "explanation": "Small qualifiers narrow or broaden claims and frequently determine the exact answer.",
+          "skill": "Qualifier Analysis"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_q_6",
+          "question": "What is the best meaning of 'ameliorate' in academic texts?",
+          "options": [
+            "Make something bad better",
+            "Make a situation worse",
+            "Record data in a chart",
+            "Split into two parts"
+          ],
+          "answer": 0,
+          "explanation": "'Ameliorate' means to improve or relieve an unsatisfactory condition.",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_q_7",
+          "question": "In Matching Headings, how many headings are typically provided compared to paragraphs?",
+          "options": [
+            "Usually more headings than paragraphs",
+            "Always fewer headings than paragraphs",
+            "Exactly one heading total",
+            "Only two headings for all passages"
+          ],
+          "answer": 0,
+          "explanation": "Extra distractor headings are included so you must match the true main idea of each paragraph.",
+          "skill": "Matching Headings"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_q_8",
+          "question": "A paragraph describing causes followed by a proposed remedy would best suit which heading?",
+          "options": [
+            "Origins of the Issue and a Possible Solution",
+            "A Brief History of Ancient Rome",
+            "Financial Losses in 1850",
+            "Unrelated Travel Advice"
+          ],
+          "answer": 0,
+          "explanation": "Headings must cover the full scope of the paragraph, not just one minor example.",
+          "skill": "Matching Headings"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_q_9",
+          "question": "Which phrase is a paraphrase of 'despite the challenges'?",
+          "options": [
+            "In spite of the obstacles",
+            "Because of the rewards",
+            "Prior to the meeting",
+            "According to the survey"
+          ],
+          "answer": 0,
+          "explanation": "'In spite of the obstacles' preserves the exact concessive meaning.",
+          "skill": "Paraphrasing"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_q_10",
+          "question": "What should you do if a passage quotes two opposing scientists?",
+          "options": [
+            "Track which specific claim belongs to which scientist",
+            "Combine their views into one sentence",
+            "Ignore both names completely",
+            "Assume the first scientist is always wrong"
+          ],
+          "answer": 0,
+          "explanation": "Matching features questions test careful attribution of claims to the right person.",
+          "skill": "Matching Features"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_11",
+          "question": "In \"Lecture 02 T/F/NG & Headings\", which reading strategy is most effective for locating a specific year or name?",
+          "options": [
+            "Memorizing the final paragraph first",
+            "Ignoring paragraph headings",
+            "Scanning for keywords and capital letters",
+            "Reading every word aloud slowly"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Scanning).",
+          "skill": "Scanning"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_12",
+          "question": "What is the primary goal of skimming \"Lecture 02 T/F/NG & Headings\" before answering MCQs?",
+          "options": [
+            "To guess all answers immediately",
+            "To count the number of sentences",
+            "To grasp the general structure and main idea",
+            "To translate every unfamiliar word"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Skimming).",
+          "skill": "Skimming"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_13",
+          "question": "When a statement in IELTS Reading contradicts the passage \"Lecture 02 T/F/NG & Headings\", the correct answer is:",
+          "options": [
+            "TRUE",
+            "PARTIALLY TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: T/F/NG).",
+          "skill": "T/F/NG"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_14",
+          "question": "When information about a claim is neither confirmed nor contradicted in \"Lecture 02 T/F/NG & Headings\", choose:",
+          "options": [
+            "TRUE",
+            "IMPLIED",
+            "NOT GIVEN",
+            "FALSE"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: T/F/NG).",
+          "skill": "T/F/NG"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_15",
+          "question": "In an IELTS Reading MCQ on \"Lecture 02 T/F/NG & Headings\", distractors are often created by:",
+          "options": [
+            "Leaving options blank",
+            "Always making the longest option correct",
+            "Using exact words from the text with an altered meaning",
+            "Writing in a completely different language"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: MCQ Strategy).",
+          "skill": "MCQ Strategy"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_16",
+          "question": "Which clue best helps you infer the meaning of an unknown word in \"Lecture 02 T/F/NG & Headings\"?",
+          "options": [
+            "Its alphabetical order",
+            "The font size of the title",
+            "Context clues in surrounding sentences",
+            "The number of letters in the word"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Vocabulary in Context).",
+          "skill": "Vocabulary in Context"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_17",
+          "question": "The topic sentence of a paragraph in \"Lecture 02 T/F/NG & Headings\" is most frequently placed:",
+          "options": [
+            "Only in the bibliography",
+            "After the exam instructions",
+            "At or near the beginning of the paragraph",
+            "Inside the page footer"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Paragraph Structure).",
+          "skill": "Paragraph Structure"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_18",
+          "question": "Which transitional phrase signals a contrast in arguments within \"Lecture 02 T/F/NG & Headings\"?",
+          "options": [
+            "For example / Specifically",
+            "Therefore / Consequently",
+            "However / On the other hand",
+            "Furthermore / In addition"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Cohesion).",
+          "skill": "Cohesion"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_19",
+          "question": "Which linking word indicates a cause-and-effect relationship in \"Lecture 02 T/F/NG & Headings\"?",
+          "options": [
+            "Meanwhile",
+            "Although",
+            "Consequently",
+            "Similarly"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Cohesion).",
+          "skill": "Cohesion"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_20",
+          "question": "In \"Lecture 02 T/F/NG & Headings\", a paraphrase of \"rapidly increased\" would most likely be:",
+          "options": [
+            "Remained constant",
+            "Ended abruptly",
+            "Surged dramatically",
+            "Declined steadily"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Paraphrasing).",
+          "skill": "Paraphrasing"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_21",
+          "question": "If an option in \"Lecture 02 T/F/NG & Headings\" uses extreme words like \"always\" or \"never\", you should:",
+          "options": [
+            "Ignore the entire question",
+            "Assume it is a typo",
+            "Verify whether the passage makes an equally absolute claim",
+            "Select it automatically"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Qualifier Analysis).",
+          "skill": "Qualifier Analysis"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_22",
+          "question": "Which skill is tested when asked to choose the best title for a section of \"Lecture 02 T/F/NG & Headings\"?",
+          "options": [
+            "Note dictation",
+            "Handwriting speed",
+            "Matching Headings (Main Idea)",
+            "Spelling accuracy"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Matching Headings).",
+          "skill": "Matching Headings"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_23",
+          "question": "When matching sentence endings for \"Lecture 02 T/F/NG & Headings\", the completed sentence must be:",
+          "options": [
+            "Copied verbatim from the prompt",
+            "Based solely on personal opinion",
+            "Both grammatically accurate and factually consistent with the text",
+            "As short as possible"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Sentence Completion).",
+          "skill": "Sentence Completion"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_24",
+          "question": "For summary completion tasks based on \"Lecture 02 T/F/NG & Headings\", what should you always check first?",
+          "options": [
+            "The author's email address",
+            "The total page count of the test",
+            "The maximum word limit instructed",
+            "The color of the header"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Exam Instructions).",
+          "skill": "Exam Instructions"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_25",
+          "question": "In \"Lecture 02 T/F/NG & Headings\", why do IELTS passages follow paraphrasing instead of exact keyword repetition?",
+          "options": [
+            "To confuse dictionary apps",
+            "Because synonyms are required by law",
+            "To test genuine comprehension rather than simple word matching",
+            "To make the passage shorter"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Paraphrasing).",
+          "skill": "Paraphrasing"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_26",
+          "question": "Which phrase best paraphrases \"substantial evidence\" in \"Lecture 02 T/F/NG & Headings\"?",
+          "options": [
+            "Temporary guess",
+            "Unlikely exception",
+            "Considerable proof",
+            "Minor rumor"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Paraphrasing).",
+          "skill": "Paraphrasing"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_27",
+          "question": "What does the word \"mitigate\" most closely mean when discussing solutions in \"Lecture 02 T/F/NG & Headings\"?",
+          "options": [
+            "Accelerate rapidly",
+            "Measure numerically",
+            "Reduce the severity of",
+            "Completely ignore"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_28",
+          "question": "If two paragraphs in \"Lecture 02 T/F/NG & Headings\" present opposing theories, the writer's attitude is best found by:",
+          "options": [
+            "Checking only the first sentence of the passage",
+            "Skipping to the next passage",
+            "Reading evaluative adverbs and concluding remarks carefully",
+            "Counting proper nouns in each paragraph"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Author's Attitude).",
+          "skill": "Author's Attitude"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_29",
+          "question": "Which time-management practice works best during an IELTS Reading exam like \"Lecture 02 T/F/NG & Headings\"?",
+          "options": [
+            "Reading all three passages before looking at any question",
+            "Answering questions strictly backwards",
+            "Allocating roughly 20 minutes per passage and moving on when stuck",
+            "Spending 45 minutes on the first five questions"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Time Management).",
+          "skill": "Time Management"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_30",
+          "question": "When a passage like \"Lecture 02 T/F/NG & Headings\" contains technical terms, how should you handle them?",
+          "options": [
+            "Assume they are distractors",
+            "Replace them with random words",
+            "Look for definitions or examples given right next to them in the text",
+            "Stop the exam to memorize a glossary"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Technical Reading).",
+          "skill": "Technical Reading"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_31",
+          "question": "Which word is closest in meaning to \"crucial\" in \"Lecture 02 T/F/NG & Headings\"?",
+          "options": [
+            "Accidental",
+            "Irrelevant",
+            "Essential",
+            "Optional"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_32",
+          "question": "What is the best synonym for \"fluctuate\" in academic IELTS Reading passages?",
+          "options": [
+            "Disappear completely",
+            "Double every week",
+            "Rise and fall irregularly",
+            "Stay permanently flat"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_33",
+          "question": "In \"Lecture 02 T/F/NG & Headings\", which phrase signals that the author is giving an illustration?",
+          "options": [
+            "Despite this",
+            "In conclusion",
+            "For instance",
+            "In contrast"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Cohesion).",
+          "skill": "Cohesion"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_34",
+          "question": "Which approach reduces careless errors in \"Lecture 02 T/F/NG & Headings\" MCQs?",
+          "options": [
+            "Selecting the same letter for all five questions",
+            "Avoiding re-reading the question stem",
+            "Eliminating clearly wrong options before choosing the best fit",
+            "Changing every answer in the last 10 seconds"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: MCQ Strategy).",
+          "skill": "MCQ Strategy"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_35",
+          "question": "In YES/NO/NOT GIVEN questions on \"Lecture 02 T/F/NG & Headings\", what is the main focus?",
+          "options": [
+            "The number of paragraphs",
+            "Pronunciation rules",
+            "The writer's views or claims",
+            "Only historical dates"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Y/N/NG).",
+          "skill": "Y/N/NG"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_36",
+          "question": "A \"feasible\" solution mentioned in \"Lecture 02 T/F/NG & Headings\" means a solution that is:",
+          "options": [
+            "Overly expensive to imagine",
+            "Strictly theoretical forever",
+            "Practical and achievable",
+            "Impossible to test"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_37",
+          "question": "What does \"predominantly\" mean in the context of \"Lecture 02 T/F/NG & Headings\"?",
+          "options": [
+            "Secretly and quietly",
+            "Temporarily",
+            "Mainly or for the most part",
+            "Rarely or almost never"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_38",
+          "question": "Which part of \"Lecture 02 T/F/NG & Headings\" usually summarizes the overall argument or implication?",
+          "options": [
+            "The candidate number box",
+            "The margin notes",
+            "The concluding paragraph",
+            "The exam cover page"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Main Idea).",
+          "skill": "Main Idea"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_39",
+          "question": "What is the purpose of referencing pronouns like \"this trend\" in \"Lecture 02 T/F/NG & Headings\"?",
+          "options": [
+            "To signal the end of the exam",
+            "To repeat a citation number",
+            "To connect back to an idea explained in the previous sentence",
+            "To introduce an unrelated topic"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Reference Words).",
+          "skill": "Reference Words"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_40",
+          "question": "When evaluating a quote from an expert in \"Lecture 02 T/F/NG & Headings\", what should you verify?",
+          "options": [
+            "Whether the quote is on an even page",
+            "How many commas appear inside the quotes",
+            "Exactly what the expert supports or doubts according to the text",
+            "The expert's middle name"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Detail & Opinion).",
+          "skill": "Detail & Opinion"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_41",
+          "question": "The academic verb \"corroborate\" in IELTS Reading most nearly means:",
+          "options": [
+            "Delay indefinitely",
+            "Simplify for beginners",
+            "Confirm or support with evidence",
+            "Challenge or disprove"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_42",
+          "question": "The word \"scarce\" in \"Lecture 02 T/F/NG & Headings\" is opposite in meaning to:",
+          "options": [
+            "Fragile",
+            "Rare",
+            "Abundant",
+            "Limited"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Antonyms).",
+          "skill": "Antonyms"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_43",
+          "question": "In \"Lecture 02 T/F/NG & Headings\", \"subsequently\" refers to an event that happens:",
+          "options": [
+            "At the exact same second",
+            "Never again",
+            "After another event",
+            "Before everything else"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Time Markers).",
+          "skill": "Time Markers"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_44",
+          "question": "What does \"comprehensive\" mean when describing a study in \"Lecture 02 T/F/NG & Headings\"?",
+          "options": [
+            "Unverified and informal",
+            "Outdated and inaccurate",
+            "Complete and including all relevant details",
+            "Brief and incomplete"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_45",
+          "question": "Which option reflects a valid inference from \"Lecture 02 T/F/NG & Headings\"?",
+          "options": [
+            "A statement contradicting the data",
+            "An opinion unrelated to the topic",
+            "A logical conclusion directly supported by clues in the passage",
+            "A wild guess based on outside trivia"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Inference).",
+          "skill": "Inference"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_46",
+          "question": "The phrase \"stem from\" in \"Lecture 02 T/F/NG & Headings\" indicates:",
+          "options": [
+            "To compare two opposites",
+            "To predict the future",
+            "To originate or arise from a cause",
+            "To disappear quickly"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Phrasal Verbs).",
+          "skill": "Phrasal Verbs"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_47",
+          "question": "In IELTS Reading, \"unprecedented\" describes something that:",
+          "options": [
+            "Was already forbidden",
+            "Is easy to copy",
+            "Has never happened or been known before",
+            "Happens every single day"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_48",
+          "question": "What is the best meaning of \"adverse\" in phrases like \"adverse effects\"?",
+          "options": [
+            "Invisible and harmless",
+            "Predictable and positive",
+            "Harmful or unfavorable",
+            "Beneficial and lasting"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_49",
+          "question": "Why should you underline keywords in the question before reading \"Lecture 02 T/F/NG & Headings\"?",
+          "options": [
+            "To check your pen ink",
+            "To memorize the entire test",
+            "To focus your scanning and spot paraphrases faster",
+            "To decorate the question paper"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Active Reading).",
+          "skill": "Active Reading"
+        },
+        {
+          "id": "lecture_02_t_f_ng_headings_gen_50",
+          "question": "Which statement best summarizes the core reading rule for \"Lecture 02 T/F/NG & Headings\"?",
+          "options": [
+            "Skip reading the passage completely",
+            "Always choose Option C",
+            "Base every answer strictly on evidence inside the passage",
+            "Prioritize personal beliefs over the text"
+          ],
+          "answer": 2,
+          "explanation": "Distinguish contradiction (FALSE) from missing information (NOT GIVEN) carefully. (Skill focus: Core Rule).",
+          "skill": "Core Rule"
+        }
+      ]
+    },
+    {
+      "id": "additional_01",
+      "category": "additional",
+      "number": 1,
+      "title": "Additional Practice 01: Academic Vocabulary & Paraphrasing",
+      "videoUrl": "https://www.youtube.com/embed/tgbNymZ7vqY",
+      "sourceUrl": "https://ielts.org/take-a-test/test-types/ielts-academic-test",
+      "documentSummary": "Focused practice on high-frequency IELTS Reading synonyms, tone analysis, context-clue decoding, and paraphrased trend expressions.",
+      "questions": [
+        {
+          "id": "additional_01_vocabulary_paraphrasing_q_1",
+          "question": "Which reading skill is most useful when the question asks 'What is the writer's main purpose?'",
+          "options": [
+            "Evaluating the tone and overarching argument across the passage",
+            "Counting the number of commas",
+            "Reading only the longest word in paragraph 2",
+            "Looking only at numbers"
+          ],
+          "answer": 0,
+          "explanation": "Purpose questions require stepping back to understand why the entire text was written.",
+          "skill": "Global Understanding"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_q_2",
+          "question": "What does the academic word 'inevitable' mean?",
+          "options": [
+            "Certain to happen and unavoidable",
+            "Easily prevented",
+            "Doubtful and rare",
+            "Completely accidental"
+          ],
+          "answer": 0,
+          "explanation": "Something 'inevitable' cannot be avoided.",
+          "skill": "Vocabulary"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_q_3",
+          "question": "When a passage says 'sales plummeted in Q3', which trend occurred?",
+          "options": [
+            "A sharp drop",
+            "A gradual climb",
+            "No change",
+            "A brief plateau"
+          ],
+          "answer": 0,
+          "explanation": "'Plummeted' denotes a sudden, steep fall.",
+          "skill": "Trend Vocabulary"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_q_4",
+          "question": "Which sentence demonstrates a neutral, objective tone?",
+          "options": [
+            "The survey recorded a 12% increase in bicycle commuting.",
+            "It is shockingly foolish not to ride a bike everywhere!",
+            "Everyone obviously hates driving cars.",
+            "Bicycles are the single greatest invention of all time."
+          ],
+          "answer": 0,
+          "explanation": "Academic writing reports measured facts without emotional exaggeration.",
+          "skill": "Tone"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_q_5",
+          "question": "What is the best meaning of 'resilient'?",
+          "options": [
+            "Able to recover quickly from difficulties",
+            "Easily broken",
+            "Slow to adapt",
+            "Permanently damaged"
+          ],
+          "answer": 0,
+          "explanation": "'Resilient' describes strength and flexibility in overcoming setbacks.",
+          "skill": "Vocabulary"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_6",
+          "question": "In \"Additional 01 Vocabulary & Paraphrasing\", which reading strategy is most effective for locating a specific year or name?",
+          "options": [
+            "Ignoring paragraph headings",
+            "Scanning for keywords and capital letters",
+            "Reading every word aloud slowly",
+            "Memorizing the final paragraph first"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Scanning).",
+          "skill": "Scanning"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_7",
+          "question": "What is the primary goal of skimming \"Additional 01 Vocabulary & Paraphrasing\" before answering MCQs?",
+          "options": [
+            "To count the number of sentences",
+            "To grasp the general structure and main idea",
+            "To translate every unfamiliar word",
+            "To guess all answers immediately"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Skimming).",
+          "skill": "Skimming"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_8",
+          "question": "When a statement in IELTS Reading contradicts the passage \"Additional 01 Vocabulary & Paraphrasing\", the correct answer is:",
+          "options": [
+            "PARTIALLY TRUE",
+            "FALSE",
+            "NOT GIVEN",
+            "TRUE"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: T/F/NG).",
+          "skill": "T/F/NG"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_9",
+          "question": "When information about a claim is neither confirmed nor contradicted in \"Additional 01 Vocabulary & Paraphrasing\", choose:",
+          "options": [
+            "IMPLIED",
+            "NOT GIVEN",
+            "FALSE",
+            "TRUE"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: T/F/NG).",
+          "skill": "T/F/NG"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_10",
+          "question": "In an IELTS Reading MCQ on \"Additional 01 Vocabulary & Paraphrasing\", distractors are often created by:",
+          "options": [
+            "Always making the longest option correct",
+            "Using exact words from the text with an altered meaning",
+            "Writing in a completely different language",
+            "Leaving options blank"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: MCQ Strategy).",
+          "skill": "MCQ Strategy"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_11",
+          "question": "Which clue best helps you infer the meaning of an unknown word in \"Additional 01 Vocabulary & Paraphrasing\"?",
+          "options": [
+            "The font size of the title",
+            "Context clues in surrounding sentences",
+            "The number of letters in the word",
+            "Its alphabetical order"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Vocabulary in Context).",
+          "skill": "Vocabulary in Context"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_12",
+          "question": "The topic sentence of a paragraph in \"Additional 01 Vocabulary & Paraphrasing\" is most frequently placed:",
+          "options": [
+            "After the exam instructions",
+            "At or near the beginning of the paragraph",
+            "Inside the page footer",
+            "Only in the bibliography"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Paragraph Structure).",
+          "skill": "Paragraph Structure"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_13",
+          "question": "Which transitional phrase signals a contrast in arguments within \"Additional 01 Vocabulary & Paraphrasing\"?",
+          "options": [
+            "Therefore / Consequently",
+            "However / On the other hand",
+            "Furthermore / In addition",
+            "For example / Specifically"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Cohesion).",
+          "skill": "Cohesion"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_14",
+          "question": "Which linking word indicates a cause-and-effect relationship in \"Additional 01 Vocabulary & Paraphrasing\"?",
+          "options": [
+            "Although",
+            "Consequently",
+            "Similarly",
+            "Meanwhile"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Cohesion).",
+          "skill": "Cohesion"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_15",
+          "question": "In \"Additional 01 Vocabulary & Paraphrasing\", a paraphrase of \"rapidly increased\" would most likely be:",
+          "options": [
+            "Ended abruptly",
+            "Surged dramatically",
+            "Declined steadily",
+            "Remained constant"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Paraphrasing).",
+          "skill": "Paraphrasing"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_16",
+          "question": "If an option in \"Additional 01 Vocabulary & Paraphrasing\" uses extreme words like \"always\" or \"never\", you should:",
+          "options": [
+            "Assume it is a typo",
+            "Verify whether the passage makes an equally absolute claim",
+            "Select it automatically",
+            "Ignore the entire question"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Qualifier Analysis).",
+          "skill": "Qualifier Analysis"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_17",
+          "question": "Which skill is tested when asked to choose the best title for a section of \"Additional 01 Vocabulary & Paraphrasing\"?",
+          "options": [
+            "Handwriting speed",
+            "Matching Headings (Main Idea)",
+            "Spelling accuracy",
+            "Note dictation"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Matching Headings).",
+          "skill": "Matching Headings"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_18",
+          "question": "When matching sentence endings for \"Additional 01 Vocabulary & Paraphrasing\", the completed sentence must be:",
+          "options": [
+            "Based solely on personal opinion",
+            "Both grammatically accurate and factually consistent with the text",
+            "As short as possible",
+            "Copied verbatim from the prompt"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Sentence Completion).",
+          "skill": "Sentence Completion"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_19",
+          "question": "For summary completion tasks based on \"Additional 01 Vocabulary & Paraphrasing\", what should you always check first?",
+          "options": [
+            "The total page count of the test",
+            "The maximum word limit instructed",
+            "The color of the header",
+            "The author's email address"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Exam Instructions).",
+          "skill": "Exam Instructions"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_20",
+          "question": "In \"Additional 01 Vocabulary & Paraphrasing\", why do IELTS passages follow paraphrasing instead of exact keyword repetition?",
+          "options": [
+            "Because synonyms are required by law",
+            "To test genuine comprehension rather than simple word matching",
+            "To make the passage shorter",
+            "To confuse dictionary apps"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Paraphrasing).",
+          "skill": "Paraphrasing"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_21",
+          "question": "Which phrase best paraphrases \"substantial evidence\" in \"Additional 01 Vocabulary & Paraphrasing\"?",
+          "options": [
+            "Unlikely exception",
+            "Considerable proof",
+            "Minor rumor",
+            "Temporary guess"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Paraphrasing).",
+          "skill": "Paraphrasing"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_22",
+          "question": "What does the word \"mitigate\" most closely mean when discussing solutions in \"Additional 01 Vocabulary & Paraphrasing\"?",
+          "options": [
+            "Measure numerically",
+            "Reduce the severity of",
+            "Completely ignore",
+            "Accelerate rapidly"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_23",
+          "question": "If two paragraphs in \"Additional 01 Vocabulary & Paraphrasing\" present opposing theories, the writer's attitude is best found by:",
+          "options": [
+            "Skipping to the next passage",
+            "Reading evaluative adverbs and concluding remarks carefully",
+            "Counting proper nouns in each paragraph",
+            "Checking only the first sentence of the passage"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Author's Attitude).",
+          "skill": "Author's Attitude"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_24",
+          "question": "Which time-management practice works best during an IELTS Reading exam like \"Additional 01 Vocabulary & Paraphrasing\"?",
+          "options": [
+            "Answering questions strictly backwards",
+            "Allocating roughly 20 minutes per passage and moving on when stuck",
+            "Spending 45 minutes on the first five questions",
+            "Reading all three passages before looking at any question"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Time Management).",
+          "skill": "Time Management"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_25",
+          "question": "When a passage like \"Additional 01 Vocabulary & Paraphrasing\" contains technical terms, how should you handle them?",
+          "options": [
+            "Replace them with random words",
+            "Look for definitions or examples given right next to them in the text",
+            "Stop the exam to memorize a glossary",
+            "Assume they are distractors"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Technical Reading).",
+          "skill": "Technical Reading"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_26",
+          "question": "Which word is closest in meaning to \"crucial\" in \"Additional 01 Vocabulary & Paraphrasing\"?",
+          "options": [
+            "Irrelevant",
+            "Essential",
+            "Optional",
+            "Accidental"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_27",
+          "question": "What is the best synonym for \"fluctuate\" in academic IELTS Reading passages?",
+          "options": [
+            "Double every week",
+            "Rise and fall irregularly",
+            "Stay permanently flat",
+            "Disappear completely"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_28",
+          "question": "In \"Additional 01 Vocabulary & Paraphrasing\", which phrase signals that the author is giving an illustration?",
+          "options": [
+            "In conclusion",
+            "For instance",
+            "In contrast",
+            "Despite this"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Cohesion).",
+          "skill": "Cohesion"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_29",
+          "question": "Which approach reduces careless errors in \"Additional 01 Vocabulary & Paraphrasing\" MCQs?",
+          "options": [
+            "Avoiding re-reading the question stem",
+            "Eliminating clearly wrong options before choosing the best fit",
+            "Changing every answer in the last 10 seconds",
+            "Selecting the same letter for all five questions"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: MCQ Strategy).",
+          "skill": "MCQ Strategy"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_30",
+          "question": "In YES/NO/NOT GIVEN questions on \"Additional 01 Vocabulary & Paraphrasing\", what is the main focus?",
+          "options": [
+            "Pronunciation rules",
+            "The writer's views or claims",
+            "Only historical dates",
+            "The number of paragraphs"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Y/N/NG).",
+          "skill": "Y/N/NG"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_31",
+          "question": "A \"feasible\" solution mentioned in \"Additional 01 Vocabulary & Paraphrasing\" means a solution that is:",
+          "options": [
+            "Strictly theoretical forever",
+            "Practical and achievable",
+            "Impossible to test",
+            "Overly expensive to imagine"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_32",
+          "question": "What does \"predominantly\" mean in the context of \"Additional 01 Vocabulary & Paraphrasing\"?",
+          "options": [
+            "Temporarily",
+            "Mainly or for the most part",
+            "Rarely or almost never",
+            "Secretly and quietly"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_33",
+          "question": "Which part of \"Additional 01 Vocabulary & Paraphrasing\" usually summarizes the overall argument or implication?",
+          "options": [
+            "The margin notes",
+            "The concluding paragraph",
+            "The exam cover page",
+            "The candidate number box"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Main Idea).",
+          "skill": "Main Idea"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_34",
+          "question": "What is the purpose of referencing pronouns like \"this trend\" in \"Additional 01 Vocabulary & Paraphrasing\"?",
+          "options": [
+            "To repeat a citation number",
+            "To connect back to an idea explained in the previous sentence",
+            "To introduce an unrelated topic",
+            "To signal the end of the exam"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Reference Words).",
+          "skill": "Reference Words"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_35",
+          "question": "When evaluating a quote from an expert in \"Additional 01 Vocabulary & Paraphrasing\", what should you verify?",
+          "options": [
+            "How many commas appear inside the quotes",
+            "Exactly what the expert supports or doubts according to the text",
+            "The expert's middle name",
+            "Whether the quote is on an even page"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Detail & Opinion).",
+          "skill": "Detail & Opinion"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_36",
+          "question": "The academic verb \"corroborate\" in IELTS Reading most nearly means:",
+          "options": [
+            "Simplify for beginners",
+            "Confirm or support with evidence",
+            "Challenge or disprove",
+            "Delay indefinitely"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_37",
+          "question": "The word \"scarce\" in \"Additional 01 Vocabulary & Paraphrasing\" is opposite in meaning to:",
+          "options": [
+            "Rare",
+            "Abundant",
+            "Limited",
+            "Fragile"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Antonyms).",
+          "skill": "Antonyms"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_38",
+          "question": "In \"Additional 01 Vocabulary & Paraphrasing\", \"subsequently\" refers to an event that happens:",
+          "options": [
+            "Never again",
+            "After another event",
+            "Before everything else",
+            "At the exact same second"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Time Markers).",
+          "skill": "Time Markers"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_39",
+          "question": "What does \"comprehensive\" mean when describing a study in \"Additional 01 Vocabulary & Paraphrasing\"?",
+          "options": [
+            "Outdated and inaccurate",
+            "Complete and including all relevant details",
+            "Brief and incomplete",
+            "Unverified and informal"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_40",
+          "question": "Which option reflects a valid inference from \"Additional 01 Vocabulary & Paraphrasing\"?",
+          "options": [
+            "An opinion unrelated to the topic",
+            "A logical conclusion directly supported by clues in the passage",
+            "A wild guess based on outside trivia",
+            "A statement contradicting the data"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Inference).",
+          "skill": "Inference"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_41",
+          "question": "The phrase \"stem from\" in \"Additional 01 Vocabulary & Paraphrasing\" indicates:",
+          "options": [
+            "To predict the future",
+            "To originate or arise from a cause",
+            "To disappear quickly",
+            "To compare two opposites"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Phrasal Verbs).",
+          "skill": "Phrasal Verbs"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_42",
+          "question": "In IELTS Reading, \"unprecedented\" describes something that:",
+          "options": [
+            "Is easy to copy",
+            "Has never happened or been known before",
+            "Happens every single day",
+            "Was already forbidden"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_43",
+          "question": "What is the best meaning of \"adverse\" in phrases like \"adverse effects\"?",
+          "options": [
+            "Predictable and positive",
+            "Harmful or unfavorable",
+            "Beneficial and lasting",
+            "Invisible and harmless"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_44",
+          "question": "Why should you underline keywords in the question before reading \"Additional 01 Vocabulary & Paraphrasing\"?",
+          "options": [
+            "To memorize the entire test",
+            "To focus your scanning and spot paraphrases faster",
+            "To decorate the question paper",
+            "To check your pen ink"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Active Reading).",
+          "skill": "Active Reading"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_45",
+          "question": "Which statement best summarizes the core reading rule for \"Additional 01 Vocabulary & Paraphrasing\"?",
+          "options": [
+            "Always choose Option C",
+            "Base every answer strictly on evidence inside the passage",
+            "Prioritize personal beliefs over the text",
+            "Skip reading the passage completely"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Core Rule).",
+          "skill": "Core Rule"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_46",
+          "question": "In \"Additional 01 Vocabulary & Paraphrasing\", what does the academic word \"significant\" most closely mean?",
+          "options": [
+            "Temporary or hidden",
+            "Important or notable",
+            "Trivial or minor",
+            "Accidental or rare"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_47",
+          "question": "Which approach is best when checking a numerical statistic in \"Additional 01 Vocabulary & Paraphrasing\"?",
+          "options": [
+            "Only look at the first digit",
+            "Verify both the exact figure and the unit or year attached to it",
+            "Round the number randomly",
+            "Ignore percentages"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Scanning).",
+          "skill": "Scanning"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_48",
+          "question": "What is the meaning of \"controversial\" when describing a proposal in \"Additional 01 Vocabulary & Paraphrasing\"?",
+          "options": [
+            "Proven mathematically",
+            "Likely to provoke public disagreement or debate",
+            "Universally accepted without question",
+            "Illegal in every country"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_49",
+          "question": "In \"Additional 01 Vocabulary & Paraphrasing\", which phrase signals a summary or conclusion?",
+          "options": [
+            "Previously",
+            "Overall / In essence",
+            "For instance",
+            "On the contrary"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: Cohesion).",
+          "skill": "Cohesion"
+        },
+        {
+          "id": "additional_01_vocabulary_paraphrasing_gen_50",
+          "question": "Why should you re-read the final question option carefully in \"Additional 01 Vocabulary & Paraphrasing\"?",
+          "options": [
+            "It carries double marks",
+            "Distractors often differ by only a single qualifying word",
+            "The final option is always correct",
+            "Fonts change on the last option"
+          ],
+          "answer": 1,
+          "explanation": "Recognize academic synonyms and paraphrases instead of searching for exact word matches. (Skill focus: MCQ Strategy).",
+          "skill": "MCQ Strategy"
+        }
+      ]
+    },
+    {
+      "id": "additional_02",
+      "category": "additional",
+      "number": 2,
+      "title": "Additional Practice 02: Inference, Cohesion & Reference Words",
+      "videoUrl": "https://www.youtube.com/embed/M7lc1UVf-VE",
+      "sourceUrl": "https://ielts.org/take-a-test/preparation-resources",
+      "documentSummary": "Drills linking words (however, consequently, despite), pronoun references, and drawing evidence-backed inferences from complex academic paragraphs.",
+      "questions": [
+        {
+          "id": "additional_02_inference_cohesion_q_1",
+          "question": "In a True/False/Not Given task, what distinguishes 'FALSE' from 'NOT GIVEN'?",
+          "options": [
+            "FALSE contradicts the text; NOT GIVEN is not addressed enough to judge",
+            "They are completely interchangeable",
+            "FALSE is for opinions; NOT GIVEN is for dates",
+            "NOT GIVEN means the passage is missing a page"
+          ],
+          "answer": 0,
+          "explanation": "Only choose FALSE when the passage clearly states the opposite. Otherwise choose NOT GIVEN.",
+          "skill": "T/F/NG"
+        },
+        {
+          "id": "additional_02_inference_cohesion_q_2",
+          "question": "Passage says: 'The museum opens daily except Mondays.' Statement: 'The museum is open every day of the week.'",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN",
+            "UNKNOWN"
+          ],
+          "answer": 1,
+          "explanation": "Closing on Mondays directly contradicts being open every day of the week.",
+          "skill": "T/F/NG"
+        },
+        {
+          "id": "additional_02_inference_cohesion_q_3",
+          "question": "Passage says: 'The expedition reached the summit in 1998.' Statement: 'The expedition was funded by a university.'",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN",
+            "IMPLIED"
+          ],
+          "answer": 2,
+          "explanation": "Funding is never mentioned, so the statement is NOT GIVEN.",
+          "skill": "T/F/NG"
+        },
+        {
+          "id": "additional_02_inference_cohesion_q_4",
+          "question": "Which modal verb in a passage indicates strong certainty?",
+          "options": [
+            "Might",
+            "Could",
+            "Must",
+            "Possibly"
+          ],
+          "answer": 2,
+          "explanation": "'Must' expresses high certainty compared to tentative modals like 'might' or 'could'.",
+          "skill": "Modality"
+        },
+        {
+          "id": "additional_02_inference_cohesion_q_5",
+          "question": "Why should you pay close attention to words like 'only', 'mainly', and 'rarely'?",
+          "options": [
+            "They often flip a TRUE statement into FALSE or vice versa",
+            "They are always ignored by examiners",
+            "They indicate spelling errors",
+            "They appear only in the title"
+          ],
+          "answer": 0,
+          "explanation": "Small qualifiers narrow or broaden claims and frequently determine the exact answer.",
+          "skill": "Qualifier Analysis"
+        },
+        {
+          "id": "additional_02_inference_cohesion_q_6",
+          "question": "What is the best meaning of 'ameliorate' in academic texts?",
+          "options": [
+            "Make something bad better",
+            "Make a situation worse",
+            "Record data in a chart",
+            "Split into two parts"
+          ],
+          "answer": 0,
+          "explanation": "'Ameliorate' means to improve or relieve an unsatisfactory condition.",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_7",
+          "question": "In \"Additional 02 Inference & Cohesion\", which reading strategy is most effective for locating a specific year or name?",
+          "options": [
+            "Memorizing the final paragraph first",
+            "Ignoring paragraph headings",
+            "Scanning for keywords and capital letters",
+            "Reading every word aloud slowly"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Scanning).",
+          "skill": "Scanning"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_8",
+          "question": "What is the primary goal of skimming \"Additional 02 Inference & Cohesion\" before answering MCQs?",
+          "options": [
+            "To guess all answers immediately",
+            "To count the number of sentences",
+            "To grasp the general structure and main idea",
+            "To translate every unfamiliar word"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Skimming).",
+          "skill": "Skimming"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_9",
+          "question": "When a statement in IELTS Reading contradicts the passage \"Additional 02 Inference & Cohesion\", the correct answer is:",
+          "options": [
+            "TRUE",
+            "PARTIALLY TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: T/F/NG).",
+          "skill": "T/F/NG"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_10",
+          "question": "When information about a claim is neither confirmed nor contradicted in \"Additional 02 Inference & Cohesion\", choose:",
+          "options": [
+            "TRUE",
+            "IMPLIED",
+            "NOT GIVEN",
+            "FALSE"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: T/F/NG).",
+          "skill": "T/F/NG"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_11",
+          "question": "In an IELTS Reading MCQ on \"Additional 02 Inference & Cohesion\", distractors are often created by:",
+          "options": [
+            "Leaving options blank",
+            "Always making the longest option correct",
+            "Using exact words from the text with an altered meaning",
+            "Writing in a completely different language"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: MCQ Strategy).",
+          "skill": "MCQ Strategy"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_12",
+          "question": "Which clue best helps you infer the meaning of an unknown word in \"Additional 02 Inference & Cohesion\"?",
+          "options": [
+            "Its alphabetical order",
+            "The font size of the title",
+            "Context clues in surrounding sentences",
+            "The number of letters in the word"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Vocabulary in Context).",
+          "skill": "Vocabulary in Context"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_13",
+          "question": "The topic sentence of a paragraph in \"Additional 02 Inference & Cohesion\" is most frequently placed:",
+          "options": [
+            "Only in the bibliography",
+            "After the exam instructions",
+            "At or near the beginning of the paragraph",
+            "Inside the page footer"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Paragraph Structure).",
+          "skill": "Paragraph Structure"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_14",
+          "question": "Which transitional phrase signals a contrast in arguments within \"Additional 02 Inference & Cohesion\"?",
+          "options": [
+            "For example / Specifically",
+            "Therefore / Consequently",
+            "However / On the other hand",
+            "Furthermore / In addition"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Cohesion).",
+          "skill": "Cohesion"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_15",
+          "question": "Which linking word indicates a cause-and-effect relationship in \"Additional 02 Inference & Cohesion\"?",
+          "options": [
+            "Meanwhile",
+            "Although",
+            "Consequently",
+            "Similarly"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Cohesion).",
+          "skill": "Cohesion"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_16",
+          "question": "In \"Additional 02 Inference & Cohesion\", a paraphrase of \"rapidly increased\" would most likely be:",
+          "options": [
+            "Remained constant",
+            "Ended abruptly",
+            "Surged dramatically",
+            "Declined steadily"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Paraphrasing).",
+          "skill": "Paraphrasing"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_17",
+          "question": "If an option in \"Additional 02 Inference & Cohesion\" uses extreme words like \"always\" or \"never\", you should:",
+          "options": [
+            "Ignore the entire question",
+            "Assume it is a typo",
+            "Verify whether the passage makes an equally absolute claim",
+            "Select it automatically"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Qualifier Analysis).",
+          "skill": "Qualifier Analysis"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_18",
+          "question": "Which skill is tested when asked to choose the best title for a section of \"Additional 02 Inference & Cohesion\"?",
+          "options": [
+            "Note dictation",
+            "Handwriting speed",
+            "Matching Headings (Main Idea)",
+            "Spelling accuracy"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Matching Headings).",
+          "skill": "Matching Headings"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_19",
+          "question": "When matching sentence endings for \"Additional 02 Inference & Cohesion\", the completed sentence must be:",
+          "options": [
+            "Copied verbatim from the prompt",
+            "Based solely on personal opinion",
+            "Both grammatically accurate and factually consistent with the text",
+            "As short as possible"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Sentence Completion).",
+          "skill": "Sentence Completion"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_20",
+          "question": "For summary completion tasks based on \"Additional 02 Inference & Cohesion\", what should you always check first?",
+          "options": [
+            "The author's email address",
+            "The total page count of the test",
+            "The maximum word limit instructed",
+            "The color of the header"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Exam Instructions).",
+          "skill": "Exam Instructions"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_21",
+          "question": "In \"Additional 02 Inference & Cohesion\", why do IELTS passages follow paraphrasing instead of exact keyword repetition?",
+          "options": [
+            "To confuse dictionary apps",
+            "Because synonyms are required by law",
+            "To test genuine comprehension rather than simple word matching",
+            "To make the passage shorter"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Paraphrasing).",
+          "skill": "Paraphrasing"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_22",
+          "question": "Which phrase best paraphrases \"substantial evidence\" in \"Additional 02 Inference & Cohesion\"?",
+          "options": [
+            "Temporary guess",
+            "Unlikely exception",
+            "Considerable proof",
+            "Minor rumor"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Paraphrasing).",
+          "skill": "Paraphrasing"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_23",
+          "question": "What does the word \"mitigate\" most closely mean when discussing solutions in \"Additional 02 Inference & Cohesion\"?",
+          "options": [
+            "Accelerate rapidly",
+            "Measure numerically",
+            "Reduce the severity of",
+            "Completely ignore"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_24",
+          "question": "If two paragraphs in \"Additional 02 Inference & Cohesion\" present opposing theories, the writer's attitude is best found by:",
+          "options": [
+            "Checking only the first sentence of the passage",
+            "Skipping to the next passage",
+            "Reading evaluative adverbs and concluding remarks carefully",
+            "Counting proper nouns in each paragraph"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Author's Attitude).",
+          "skill": "Author's Attitude"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_25",
+          "question": "Which time-management practice works best during an IELTS Reading exam like \"Additional 02 Inference & Cohesion\"?",
+          "options": [
+            "Reading all three passages before looking at any question",
+            "Answering questions strictly backwards",
+            "Allocating roughly 20 minutes per passage and moving on when stuck",
+            "Spending 45 minutes on the first five questions"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Time Management).",
+          "skill": "Time Management"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_26",
+          "question": "When a passage like \"Additional 02 Inference & Cohesion\" contains technical terms, how should you handle them?",
+          "options": [
+            "Assume they are distractors",
+            "Replace them with random words",
+            "Look for definitions or examples given right next to them in the text",
+            "Stop the exam to memorize a glossary"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Technical Reading).",
+          "skill": "Technical Reading"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_27",
+          "question": "Which word is closest in meaning to \"crucial\" in \"Additional 02 Inference & Cohesion\"?",
+          "options": [
+            "Accidental",
+            "Irrelevant",
+            "Essential",
+            "Optional"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_28",
+          "question": "What is the best synonym for \"fluctuate\" in academic IELTS Reading passages?",
+          "options": [
+            "Disappear completely",
+            "Double every week",
+            "Rise and fall irregularly",
+            "Stay permanently flat"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_29",
+          "question": "In \"Additional 02 Inference & Cohesion\", which phrase signals that the author is giving an illustration?",
+          "options": [
+            "Despite this",
+            "In conclusion",
+            "For instance",
+            "In contrast"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Cohesion).",
+          "skill": "Cohesion"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_30",
+          "question": "Which approach reduces careless errors in \"Additional 02 Inference & Cohesion\" MCQs?",
+          "options": [
+            "Selecting the same letter for all five questions",
+            "Avoiding re-reading the question stem",
+            "Eliminating clearly wrong options before choosing the best fit",
+            "Changing every answer in the last 10 seconds"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: MCQ Strategy).",
+          "skill": "MCQ Strategy"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_31",
+          "question": "In YES/NO/NOT GIVEN questions on \"Additional 02 Inference & Cohesion\", what is the main focus?",
+          "options": [
+            "The number of paragraphs",
+            "Pronunciation rules",
+            "The writer's views or claims",
+            "Only historical dates"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Y/N/NG).",
+          "skill": "Y/N/NG"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_32",
+          "question": "A \"feasible\" solution mentioned in \"Additional 02 Inference & Cohesion\" means a solution that is:",
+          "options": [
+            "Overly expensive to imagine",
+            "Strictly theoretical forever",
+            "Practical and achievable",
+            "Impossible to test"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_33",
+          "question": "What does \"predominantly\" mean in the context of \"Additional 02 Inference & Cohesion\"?",
+          "options": [
+            "Secretly and quietly",
+            "Temporarily",
+            "Mainly or for the most part",
+            "Rarely or almost never"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_34",
+          "question": "Which part of \"Additional 02 Inference & Cohesion\" usually summarizes the overall argument or implication?",
+          "options": [
+            "The candidate number box",
+            "The margin notes",
+            "The concluding paragraph",
+            "The exam cover page"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Main Idea).",
+          "skill": "Main Idea"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_35",
+          "question": "What is the purpose of referencing pronouns like \"this trend\" in \"Additional 02 Inference & Cohesion\"?",
+          "options": [
+            "To signal the end of the exam",
+            "To repeat a citation number",
+            "To connect back to an idea explained in the previous sentence",
+            "To introduce an unrelated topic"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Reference Words).",
+          "skill": "Reference Words"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_36",
+          "question": "When evaluating a quote from an expert in \"Additional 02 Inference & Cohesion\", what should you verify?",
+          "options": [
+            "Whether the quote is on an even page",
+            "How many commas appear inside the quotes",
+            "Exactly what the expert supports or doubts according to the text",
+            "The expert's middle name"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Detail & Opinion).",
+          "skill": "Detail & Opinion"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_37",
+          "question": "The academic verb \"corroborate\" in IELTS Reading most nearly means:",
+          "options": [
+            "Delay indefinitely",
+            "Simplify for beginners",
+            "Confirm or support with evidence",
+            "Challenge or disprove"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_38",
+          "question": "The word \"scarce\" in \"Additional 02 Inference & Cohesion\" is opposite in meaning to:",
+          "options": [
+            "Fragile",
+            "Rare",
+            "Abundant",
+            "Limited"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Antonyms).",
+          "skill": "Antonyms"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_39",
+          "question": "In \"Additional 02 Inference & Cohesion\", \"subsequently\" refers to an event that happens:",
+          "options": [
+            "At the exact same second",
+            "Never again",
+            "After another event",
+            "Before everything else"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Time Markers).",
+          "skill": "Time Markers"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_40",
+          "question": "What does \"comprehensive\" mean when describing a study in \"Additional 02 Inference & Cohesion\"?",
+          "options": [
+            "Unverified and informal",
+            "Outdated and inaccurate",
+            "Complete and including all relevant details",
+            "Brief and incomplete"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_41",
+          "question": "Which option reflects a valid inference from \"Additional 02 Inference & Cohesion\"?",
+          "options": [
+            "A statement contradicting the data",
+            "An opinion unrelated to the topic",
+            "A logical conclusion directly supported by clues in the passage",
+            "A wild guess based on outside trivia"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Inference).",
+          "skill": "Inference"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_42",
+          "question": "The phrase \"stem from\" in \"Additional 02 Inference & Cohesion\" indicates:",
+          "options": [
+            "To compare two opposites",
+            "To predict the future",
+            "To originate or arise from a cause",
+            "To disappear quickly"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Phrasal Verbs).",
+          "skill": "Phrasal Verbs"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_43",
+          "question": "In IELTS Reading, \"unprecedented\" describes something that:",
+          "options": [
+            "Was already forbidden",
+            "Is easy to copy",
+            "Has never happened or been known before",
+            "Happens every single day"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_44",
+          "question": "What is the best meaning of \"adverse\" in phrases like \"adverse effects\"?",
+          "options": [
+            "Invisible and harmless",
+            "Predictable and positive",
+            "Harmful or unfavorable",
+            "Beneficial and lasting"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_45",
+          "question": "Why should you underline keywords in the question before reading \"Additional 02 Inference & Cohesion\"?",
+          "options": [
+            "To check your pen ink",
+            "To memorize the entire test",
+            "To focus your scanning and spot paraphrases faster",
+            "To decorate the question paper"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Active Reading).",
+          "skill": "Active Reading"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_46",
+          "question": "Which statement best summarizes the core reading rule for \"Additional 02 Inference & Cohesion\"?",
+          "options": [
+            "Skip reading the passage completely",
+            "Always choose Option C",
+            "Base every answer strictly on evidence inside the passage",
+            "Prioritize personal beliefs over the text"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Core Rule).",
+          "skill": "Core Rule"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_47",
+          "question": "In \"Additional 02 Inference & Cohesion\", what does the academic word \"significant\" most closely mean?",
+          "options": [
+            "Accidental or rare",
+            "Temporary or hidden",
+            "Important or notable",
+            "Trivial or minor"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_48",
+          "question": "Which approach is best when checking a numerical statistic in \"Additional 02 Inference & Cohesion\"?",
+          "options": [
+            "Ignore percentages",
+            "Only look at the first digit",
+            "Verify both the exact figure and the unit or year attached to it",
+            "Round the number randomly"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Scanning).",
+          "skill": "Scanning"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_49",
+          "question": "What is the meaning of \"controversial\" when describing a proposal in \"Additional 02 Inference & Cohesion\"?",
+          "options": [
+            "Illegal in every country",
+            "Proven mathematically",
+            "Likely to provoke public disagreement or debate",
+            "Universally accepted without question"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "additional_02_inference_cohesion_gen_50",
+          "question": "In \"Additional 02 Inference & Cohesion\", which phrase signals a summary or conclusion?",
+          "options": [
+            "On the contrary",
+            "Previously",
+            "Overall / In essence",
+            "For instance"
+          ],
+          "answer": 2,
+          "explanation": "Track cohesive markers and pronouns to make accurate logical inferences. (Skill focus: Cohesion).",
+          "skill": "Cohesion"
+        }
+      ]
+    },
+    {
+      "id": "model_01",
+      "category": "model",
+      "number": 1,
+      "title": "Model Test 01: IELTS Reading Full Simulation",
+      "videoUrl": "https://www.youtube.com/embed/ScMzIvxBSi4",
+      "sourceUrl": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading",
+      "documentSummary": "Exam-condition simulation drawn from a 50-question pool covering instructions, word limits, sentence completion, and multi-paragraph comprehension.",
+      "questions": [
+        {
+          "id": "model_test_01_simulation_q_1",
+          "question": "In a full IELTS Reading Model Test, how many questions are there in total across all three passages?",
+          "options": [
+            "20",
+            "30",
+            "40",
+            "50"
+          ],
+          "answer": 2,
+          "explanation": "The standard IELTS Reading test contains 40 questions worth 1 mark each.",
+          "skill": "Exam Format"
+        },
+        {
+          "id": "model_test_01_simulation_q_2",
+          "question": "Which band score strategy ensures the highest overall Reading score?",
+          "options": [
+            "Completing easier questions first and double-checking word limits",
+            "Leaving blank spaces for tough questions",
+            "Ignoring spelling in completion answers",
+            "Spending 40 minutes on Passage 1"
+          ],
+          "answer": 0,
+          "explanation": "Accuracy on word limits and steady pacing across all 3 passages maximize your score.",
+          "skill": "Test Strategy"
+        },
+        {
+          "id": "model_test_01_simulation_q_3",
+          "question": "In Sentence Completion, if the instruction says 'NO MORE THAN TWO WORDS', which answer is INVALID?",
+          "options": [
+            "Solar power",
+            "Renewable clean energy",
+            "Clean energy",
+            "Electricity"
+          ],
+          "answer": 1,
+          "explanation": "'Renewable clean energy' contains three words, violating the two-word limit.",
+          "skill": "Instructions"
+        },
+        {
+          "id": "model_test_01_simulation_q_4",
+          "question": "What does the phrase 'a growing body of evidence' mean?",
+          "options": [
+            "An increasing amount of research proof",
+            "A single unverified rumor",
+            "A physical museum exhibit",
+            "A declining number of surveys"
+          ],
+          "answer": 0,
+          "explanation": "In academic prose, a 'body of evidence' refers to accumulated supporting research.",
+          "skill": "Collocations"
+        },
+        {
+          "id": "model_test_01_simulation_q_5",
+          "question": "If a passage states 'The policy was initially rejected but later adopted in modified form,' what happened?",
+          "options": [
+            "A revised version was eventually accepted",
+            "The policy was permanently banned",
+            "It was accepted immediately without edits",
+            "It was never discussed"
+          ],
+          "answer": 0,
+          "explanation": "Notice the timeline shift from 'initially rejected' to 'later adopted in modified form'.",
+          "skill": "Detail & Sequence"
+        },
+        {
+          "id": "model_test_01_simulation_gen_6",
+          "question": "In \"Model Test 01 Simulation\", which reading strategy is most effective for locating a specific year or name?",
+          "options": [
+            "Ignoring paragraph headings",
+            "Scanning for keywords and capital letters",
+            "Reading every word aloud slowly",
+            "Memorizing the final paragraph first"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Scanning).",
+          "skill": "Scanning"
+        },
+        {
+          "id": "model_test_01_simulation_gen_7",
+          "question": "What is the primary goal of skimming \"Model Test 01 Simulation\" before answering MCQs?",
+          "options": [
+            "To count the number of sentences",
+            "To grasp the general structure and main idea",
+            "To translate every unfamiliar word",
+            "To guess all answers immediately"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Skimming).",
+          "skill": "Skimming"
+        },
+        {
+          "id": "model_test_01_simulation_gen_8",
+          "question": "When a statement in IELTS Reading contradicts the passage \"Model Test 01 Simulation\", the correct answer is:",
+          "options": [
+            "PARTIALLY TRUE",
+            "FALSE",
+            "NOT GIVEN",
+            "TRUE"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: T/F/NG).",
+          "skill": "T/F/NG"
+        },
+        {
+          "id": "model_test_01_simulation_gen_9",
+          "question": "When information about a claim is neither confirmed nor contradicted in \"Model Test 01 Simulation\", choose:",
+          "options": [
+            "IMPLIED",
+            "NOT GIVEN",
+            "FALSE",
+            "TRUE"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: T/F/NG).",
+          "skill": "T/F/NG"
+        },
+        {
+          "id": "model_test_01_simulation_gen_10",
+          "question": "In an IELTS Reading MCQ on \"Model Test 01 Simulation\", distractors are often created by:",
+          "options": [
+            "Always making the longest option correct",
+            "Using exact words from the text with an altered meaning",
+            "Writing in a completely different language",
+            "Leaving options blank"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: MCQ Strategy).",
+          "skill": "MCQ Strategy"
+        },
+        {
+          "id": "model_test_01_simulation_gen_11",
+          "question": "Which clue best helps you infer the meaning of an unknown word in \"Model Test 01 Simulation\"?",
+          "options": [
+            "The font size of the title",
+            "Context clues in surrounding sentences",
+            "The number of letters in the word",
+            "Its alphabetical order"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Vocabulary in Context).",
+          "skill": "Vocabulary in Context"
+        },
+        {
+          "id": "model_test_01_simulation_gen_12",
+          "question": "The topic sentence of a paragraph in \"Model Test 01 Simulation\" is most frequently placed:",
+          "options": [
+            "After the exam instructions",
+            "At or near the beginning of the paragraph",
+            "Inside the page footer",
+            "Only in the bibliography"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Paragraph Structure).",
+          "skill": "Paragraph Structure"
+        },
+        {
+          "id": "model_test_01_simulation_gen_13",
+          "question": "Which transitional phrase signals a contrast in arguments within \"Model Test 01 Simulation\"?",
+          "options": [
+            "Therefore / Consequently",
+            "However / On the other hand",
+            "Furthermore / In addition",
+            "For example / Specifically"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Cohesion).",
+          "skill": "Cohesion"
+        },
+        {
+          "id": "model_test_01_simulation_gen_14",
+          "question": "Which linking word indicates a cause-and-effect relationship in \"Model Test 01 Simulation\"?",
+          "options": [
+            "Although",
+            "Consequently",
+            "Similarly",
+            "Meanwhile"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Cohesion).",
+          "skill": "Cohesion"
+        },
+        {
+          "id": "model_test_01_simulation_gen_15",
+          "question": "In \"Model Test 01 Simulation\", a paraphrase of \"rapidly increased\" would most likely be:",
+          "options": [
+            "Ended abruptly",
+            "Surged dramatically",
+            "Declined steadily",
+            "Remained constant"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Paraphrasing).",
+          "skill": "Paraphrasing"
+        },
+        {
+          "id": "model_test_01_simulation_gen_16",
+          "question": "If an option in \"Model Test 01 Simulation\" uses extreme words like \"always\" or \"never\", you should:",
+          "options": [
+            "Assume it is a typo",
+            "Verify whether the passage makes an equally absolute claim",
+            "Select it automatically",
+            "Ignore the entire question"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Qualifier Analysis).",
+          "skill": "Qualifier Analysis"
+        },
+        {
+          "id": "model_test_01_simulation_gen_17",
+          "question": "Which skill is tested when asked to choose the best title for a section of \"Model Test 01 Simulation\"?",
+          "options": [
+            "Handwriting speed",
+            "Matching Headings (Main Idea)",
+            "Spelling accuracy",
+            "Note dictation"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Matching Headings).",
+          "skill": "Matching Headings"
+        },
+        {
+          "id": "model_test_01_simulation_gen_18",
+          "question": "When matching sentence endings for \"Model Test 01 Simulation\", the completed sentence must be:",
+          "options": [
+            "Based solely on personal opinion",
+            "Both grammatically accurate and factually consistent with the text",
+            "As short as possible",
+            "Copied verbatim from the prompt"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Sentence Completion).",
+          "skill": "Sentence Completion"
+        },
+        {
+          "id": "model_test_01_simulation_gen_19",
+          "question": "For summary completion tasks based on \"Model Test 01 Simulation\", what should you always check first?",
+          "options": [
+            "The total page count of the test",
+            "The maximum word limit instructed",
+            "The color of the header",
+            "The author's email address"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Exam Instructions).",
+          "skill": "Exam Instructions"
+        },
+        {
+          "id": "model_test_01_simulation_gen_20",
+          "question": "In \"Model Test 01 Simulation\", why do IELTS passages follow paraphrasing instead of exact keyword repetition?",
+          "options": [
+            "Because synonyms are required by law",
+            "To test genuine comprehension rather than simple word matching",
+            "To make the passage shorter",
+            "To confuse dictionary apps"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Paraphrasing).",
+          "skill": "Paraphrasing"
+        },
+        {
+          "id": "model_test_01_simulation_gen_21",
+          "question": "Which phrase best paraphrases \"substantial evidence\" in \"Model Test 01 Simulation\"?",
+          "options": [
+            "Unlikely exception",
+            "Considerable proof",
+            "Minor rumor",
+            "Temporary guess"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Paraphrasing).",
+          "skill": "Paraphrasing"
+        },
+        {
+          "id": "model_test_01_simulation_gen_22",
+          "question": "What does the word \"mitigate\" most closely mean when discussing solutions in \"Model Test 01 Simulation\"?",
+          "options": [
+            "Measure numerically",
+            "Reduce the severity of",
+            "Completely ignore",
+            "Accelerate rapidly"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "model_test_01_simulation_gen_23",
+          "question": "If two paragraphs in \"Model Test 01 Simulation\" present opposing theories, the writer's attitude is best found by:",
+          "options": [
+            "Skipping to the next passage",
+            "Reading evaluative adverbs and concluding remarks carefully",
+            "Counting proper nouns in each paragraph",
+            "Checking only the first sentence of the passage"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Author's Attitude).",
+          "skill": "Author's Attitude"
+        },
+        {
+          "id": "model_test_01_simulation_gen_24",
+          "question": "Which time-management practice works best during an IELTS Reading exam like \"Model Test 01 Simulation\"?",
+          "options": [
+            "Answering questions strictly backwards",
+            "Allocating roughly 20 minutes per passage and moving on when stuck",
+            "Spending 45 minutes on the first five questions",
+            "Reading all three passages before looking at any question"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Time Management).",
+          "skill": "Time Management"
+        },
+        {
+          "id": "model_test_01_simulation_gen_25",
+          "question": "When a passage like \"Model Test 01 Simulation\" contains technical terms, how should you handle them?",
+          "options": [
+            "Replace them with random words",
+            "Look for definitions or examples given right next to them in the text",
+            "Stop the exam to memorize a glossary",
+            "Assume they are distractors"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Technical Reading).",
+          "skill": "Technical Reading"
+        },
+        {
+          "id": "model_test_01_simulation_gen_26",
+          "question": "Which word is closest in meaning to \"crucial\" in \"Model Test 01 Simulation\"?",
+          "options": [
+            "Irrelevant",
+            "Essential",
+            "Optional",
+            "Accidental"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "model_test_01_simulation_gen_27",
+          "question": "What is the best synonym for \"fluctuate\" in academic IELTS Reading passages?",
+          "options": [
+            "Double every week",
+            "Rise and fall irregularly",
+            "Stay permanently flat",
+            "Disappear completely"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "model_test_01_simulation_gen_28",
+          "question": "In \"Model Test 01 Simulation\", which phrase signals that the author is giving an illustration?",
+          "options": [
+            "In conclusion",
+            "For instance",
+            "In contrast",
+            "Despite this"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Cohesion).",
+          "skill": "Cohesion"
+        },
+        {
+          "id": "model_test_01_simulation_gen_29",
+          "question": "Which approach reduces careless errors in \"Model Test 01 Simulation\" MCQs?",
+          "options": [
+            "Avoiding re-reading the question stem",
+            "Eliminating clearly wrong options before choosing the best fit",
+            "Changing every answer in the last 10 seconds",
+            "Selecting the same letter for all five questions"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: MCQ Strategy).",
+          "skill": "MCQ Strategy"
+        },
+        {
+          "id": "model_test_01_simulation_gen_30",
+          "question": "In YES/NO/NOT GIVEN questions on \"Model Test 01 Simulation\", what is the main focus?",
+          "options": [
+            "Pronunciation rules",
+            "The writer's views or claims",
+            "Only historical dates",
+            "The number of paragraphs"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Y/N/NG).",
+          "skill": "Y/N/NG"
+        },
+        {
+          "id": "model_test_01_simulation_gen_31",
+          "question": "A \"feasible\" solution mentioned in \"Model Test 01 Simulation\" means a solution that is:",
+          "options": [
+            "Strictly theoretical forever",
+            "Practical and achievable",
+            "Impossible to test",
+            "Overly expensive to imagine"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "model_test_01_simulation_gen_32",
+          "question": "What does \"predominantly\" mean in the context of \"Model Test 01 Simulation\"?",
+          "options": [
+            "Temporarily",
+            "Mainly or for the most part",
+            "Rarely or almost never",
+            "Secretly and quietly"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "model_test_01_simulation_gen_33",
+          "question": "Which part of \"Model Test 01 Simulation\" usually summarizes the overall argument or implication?",
+          "options": [
+            "The margin notes",
+            "The concluding paragraph",
+            "The exam cover page",
+            "The candidate number box"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Main Idea).",
+          "skill": "Main Idea"
+        },
+        {
+          "id": "model_test_01_simulation_gen_34",
+          "question": "What is the purpose of referencing pronouns like \"this trend\" in \"Model Test 01 Simulation\"?",
+          "options": [
+            "To repeat a citation number",
+            "To connect back to an idea explained in the previous sentence",
+            "To introduce an unrelated topic",
+            "To signal the end of the exam"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Reference Words).",
+          "skill": "Reference Words"
+        },
+        {
+          "id": "model_test_01_simulation_gen_35",
+          "question": "When evaluating a quote from an expert in \"Model Test 01 Simulation\", what should you verify?",
+          "options": [
+            "How many commas appear inside the quotes",
+            "Exactly what the expert supports or doubts according to the text",
+            "The expert's middle name",
+            "Whether the quote is on an even page"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Detail & Opinion).",
+          "skill": "Detail & Opinion"
+        },
+        {
+          "id": "model_test_01_simulation_gen_36",
+          "question": "The academic verb \"corroborate\" in IELTS Reading most nearly means:",
+          "options": [
+            "Simplify for beginners",
+            "Confirm or support with evidence",
+            "Challenge or disprove",
+            "Delay indefinitely"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "model_test_01_simulation_gen_37",
+          "question": "The word \"scarce\" in \"Model Test 01 Simulation\" is opposite in meaning to:",
+          "options": [
+            "Rare",
+            "Abundant",
+            "Limited",
+            "Fragile"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Antonyms).",
+          "skill": "Antonyms"
+        },
+        {
+          "id": "model_test_01_simulation_gen_38",
+          "question": "In \"Model Test 01 Simulation\", \"subsequently\" refers to an event that happens:",
+          "options": [
+            "Never again",
+            "After another event",
+            "Before everything else",
+            "At the exact same second"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Time Markers).",
+          "skill": "Time Markers"
+        },
+        {
+          "id": "model_test_01_simulation_gen_39",
+          "question": "What does \"comprehensive\" mean when describing a study in \"Model Test 01 Simulation\"?",
+          "options": [
+            "Outdated and inaccurate",
+            "Complete and including all relevant details",
+            "Brief and incomplete",
+            "Unverified and informal"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "model_test_01_simulation_gen_40",
+          "question": "Which option reflects a valid inference from \"Model Test 01 Simulation\"?",
+          "options": [
+            "An opinion unrelated to the topic",
+            "A logical conclusion directly supported by clues in the passage",
+            "A wild guess based on outside trivia",
+            "A statement contradicting the data"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Inference).",
+          "skill": "Inference"
+        },
+        {
+          "id": "model_test_01_simulation_gen_41",
+          "question": "The phrase \"stem from\" in \"Model Test 01 Simulation\" indicates:",
+          "options": [
+            "To predict the future",
+            "To originate or arise from a cause",
+            "To disappear quickly",
+            "To compare two opposites"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Phrasal Verbs).",
+          "skill": "Phrasal Verbs"
+        },
+        {
+          "id": "model_test_01_simulation_gen_42",
+          "question": "In IELTS Reading, \"unprecedented\" describes something that:",
+          "options": [
+            "Is easy to copy",
+            "Has never happened or been known before",
+            "Happens every single day",
+            "Was already forbidden"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "model_test_01_simulation_gen_43",
+          "question": "What is the best meaning of \"adverse\" in phrases like \"adverse effects\"?",
+          "options": [
+            "Predictable and positive",
+            "Harmful or unfavorable",
+            "Beneficial and lasting",
+            "Invisible and harmless"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "model_test_01_simulation_gen_44",
+          "question": "Why should you underline keywords in the question before reading \"Model Test 01 Simulation\"?",
+          "options": [
+            "To memorize the entire test",
+            "To focus your scanning and spot paraphrases faster",
+            "To decorate the question paper",
+            "To check your pen ink"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Active Reading).",
+          "skill": "Active Reading"
+        },
+        {
+          "id": "model_test_01_simulation_gen_45",
+          "question": "Which statement best summarizes the core reading rule for \"Model Test 01 Simulation\"?",
+          "options": [
+            "Always choose Option C",
+            "Base every answer strictly on evidence inside the passage",
+            "Prioritize personal beliefs over the text",
+            "Skip reading the passage completely"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Core Rule).",
+          "skill": "Core Rule"
+        },
+        {
+          "id": "model_test_01_simulation_gen_46",
+          "question": "In \"Model Test 01 Simulation\", what does the academic word \"significant\" most closely mean?",
+          "options": [
+            "Temporary or hidden",
+            "Important or notable",
+            "Trivial or minor",
+            "Accidental or rare"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "model_test_01_simulation_gen_47",
+          "question": "Which approach is best when checking a numerical statistic in \"Model Test 01 Simulation\"?",
+          "options": [
+            "Only look at the first digit",
+            "Verify both the exact figure and the unit or year attached to it",
+            "Round the number randomly",
+            "Ignore percentages"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Scanning).",
+          "skill": "Scanning"
+        },
+        {
+          "id": "model_test_01_simulation_gen_48",
+          "question": "What is the meaning of \"controversial\" when describing a proposal in \"Model Test 01 Simulation\"?",
+          "options": [
+            "Proven mathematically",
+            "Likely to provoke public disagreement or debate",
+            "Universally accepted without question",
+            "Illegal in every country"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "model_test_01_simulation_gen_49",
+          "question": "In \"Model Test 01 Simulation\", which phrase signals a summary or conclusion?",
+          "options": [
+            "Previously",
+            "Overall / In essence",
+            "For instance",
+            "On the contrary"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: Cohesion).",
+          "skill": "Cohesion"
+        },
+        {
+          "id": "model_test_01_simulation_gen_50",
+          "question": "Why should you re-read the final question option carefully in \"Model Test 01 Simulation\"?",
+          "options": [
+            "It carries double marks",
+            "Distractors often differ by only a single qualifying word",
+            "The final option is always correct",
+            "Fonts change on the last option"
+          ],
+          "answer": 1,
+          "explanation": "Apply strict pacing and word-limit discipline under real IELTS Reading conditions. (Skill focus: MCQ Strategy).",
+          "skill": "MCQ Strategy"
+        }
+      ]
+    },
+    {
+      "id": "model_02",
+      "category": "model",
+      "number": 2,
+      "title": "Model Test 02: High-Band Speed & Accuracy Challenge",
+      "videoUrl": "https://www.youtube.com/embed/jNQXAC9IVRw",
+      "sourceUrl": "https://ielts.org/take-a-test/preparation-resources",
+      "documentSummary": "Advanced Band 7–9 IELTS Reading drills testing nuanced author views, distractors, and rapid elimination under the 80% pass threshold.",
+      "questions": [
+        {
+          "id": "model_test_02_high_band_challenge_q_1",
+          "question": "What is the total time limit for the IELTS Reading test?",
+          "options": [
+            "45 minutes",
+            "60 minutes",
+            "75 minutes",
+            "90 minutes"
+          ],
+          "answer": 1,
+          "explanation": "রিডিং টেস্টের জন্য মোট সময় ৬০ মিনিট।",
+          "skill": "Time Limit"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_q_2",
+          "question": "Unlike IELTS Listening, how much extra time is given to transfer Reading answers onto the answer sheet?",
+          "options": [
+            "10 extra minutes",
+            "5 extra minutes",
+            "No extra time",
+            "15 extra minutes"
+          ],
+          "answer": 2,
+          "explanation": "লিসেনিং টেস্টের মতো এখানে উত্তরপত্রে উত্তর তোলার জন্য অতিরিক্ত কোনো সময় দেওয়া হয় না।",
+          "skill": "Instructions"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_q_3",
+          "question": "If the instruction says 'NO MORE THAN TWO WORDS', what happens if you write three words?",
+          "options": [
+            "You lose half a mark",
+            "The answer is marked directly wrong / rejected",
+            "Examiners pick the best two words",
+            "Nothing happens"
+          ],
+          "answer": 1,
+          "explanation": "নির্দেশিত শব্দসীমার চেয়ে বেশি শব্দ লিখলে উত্তর সরাসরি বাতিল বলে গণ্য হবে।",
+          "skill": "Word Limit"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_q_4",
+          "question": "What does the instruction 'ONE WORD ONLY' strictly require?",
+          "options": [
+            "One word or one short phrase",
+            "Strictly a single word",
+            "At least one sentence",
+            "One word plus a number"
+          ],
+          "answer": 1,
+          "explanation": "'ONE WORD ONLY' নির্দেশনায় কেবল একটি শব্দই লিখতে হবে।",
+          "skill": "Word Limit"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_q_5",
+          "question": "Where should you write your answers while reading the IELTS passages?",
+          "options": [
+            "On rough paper to copy later",
+            "Directly on the main answer sheet as you read",
+            "Only in your question booklet",
+            "Wait until the final 2 minutes"
+          ],
+          "answer": 1,
+          "explanation": "পড়ার সাথে সাথেই মূল উত্তরপত্রে উত্তর লিখে ফেলুন।",
+          "skill": "Answer Sheet"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_6",
+          "question": "In \"Model Test 02 High-Band Challenge\", which reading strategy is most effective for locating a specific year or name?",
+          "options": [
+            "Ignoring paragraph headings",
+            "Scanning for keywords and capital letters",
+            "Reading every word aloud slowly",
+            "Memorizing the final paragraph first"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Scanning).",
+          "skill": "Scanning"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_7",
+          "question": "What is the primary goal of skimming \"Model Test 02 High-Band Challenge\" before answering MCQs?",
+          "options": [
+            "To count the number of sentences",
+            "To grasp the general structure and main idea",
+            "To translate every unfamiliar word",
+            "To guess all answers immediately"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Skimming).",
+          "skill": "Skimming"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_8",
+          "question": "When a statement in IELTS Reading contradicts the passage \"Model Test 02 High-Band Challenge\", the correct answer is:",
+          "options": [
+            "PARTIALLY TRUE",
+            "FALSE",
+            "NOT GIVEN",
+            "TRUE"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: T/F/NG).",
+          "skill": "T/F/NG"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_9",
+          "question": "When information about a claim is neither confirmed nor contradicted in \"Model Test 02 High-Band Challenge\", choose:",
+          "options": [
+            "IMPLIED",
+            "NOT GIVEN",
+            "FALSE",
+            "TRUE"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: T/F/NG).",
+          "skill": "T/F/NG"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_10",
+          "question": "In an IELTS Reading MCQ on \"Model Test 02 High-Band Challenge\", distractors are often created by:",
+          "options": [
+            "Always making the longest option correct",
+            "Using exact words from the text with an altered meaning",
+            "Writing in a completely different language",
+            "Leaving options blank"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: MCQ Strategy).",
+          "skill": "MCQ Strategy"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_11",
+          "question": "Which clue best helps you infer the meaning of an unknown word in \"Model Test 02 High-Band Challenge\"?",
+          "options": [
+            "The font size of the title",
+            "Context clues in surrounding sentences",
+            "The number of letters in the word",
+            "Its alphabetical order"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Vocabulary in Context).",
+          "skill": "Vocabulary in Context"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_12",
+          "question": "The topic sentence of a paragraph in \"Model Test 02 High-Band Challenge\" is most frequently placed:",
+          "options": [
+            "After the exam instructions",
+            "At or near the beginning of the paragraph",
+            "Inside the page footer",
+            "Only in the bibliography"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Paragraph Structure).",
+          "skill": "Paragraph Structure"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_13",
+          "question": "Which transitional phrase signals a contrast in arguments within \"Model Test 02 High-Band Challenge\"?",
+          "options": [
+            "Therefore / Consequently",
+            "However / On the other hand",
+            "Furthermore / In addition",
+            "For example / Specifically"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Cohesion).",
+          "skill": "Cohesion"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_14",
+          "question": "Which linking word indicates a cause-and-effect relationship in \"Model Test 02 High-Band Challenge\"?",
+          "options": [
+            "Although",
+            "Consequently",
+            "Similarly",
+            "Meanwhile"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Cohesion).",
+          "skill": "Cohesion"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_15",
+          "question": "In \"Model Test 02 High-Band Challenge\", a paraphrase of \"rapidly increased\" would most likely be:",
+          "options": [
+            "Ended abruptly",
+            "Surged dramatically",
+            "Declined steadily",
+            "Remained constant"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Paraphrasing).",
+          "skill": "Paraphrasing"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_16",
+          "question": "If an option in \"Model Test 02 High-Band Challenge\" uses extreme words like \"always\" or \"never\", you should:",
+          "options": [
+            "Assume it is a typo",
+            "Verify whether the passage makes an equally absolute claim",
+            "Select it automatically",
+            "Ignore the entire question"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Qualifier Analysis).",
+          "skill": "Qualifier Analysis"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_17",
+          "question": "Which skill is tested when asked to choose the best title for a section of \"Model Test 02 High-Band Challenge\"?",
+          "options": [
+            "Handwriting speed",
+            "Matching Headings (Main Idea)",
+            "Spelling accuracy",
+            "Note dictation"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Matching Headings).",
+          "skill": "Matching Headings"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_18",
+          "question": "When matching sentence endings for \"Model Test 02 High-Band Challenge\", the completed sentence must be:",
+          "options": [
+            "Based solely on personal opinion",
+            "Both grammatically accurate and factually consistent with the text",
+            "As short as possible",
+            "Copied verbatim from the prompt"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Sentence Completion).",
+          "skill": "Sentence Completion"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_19",
+          "question": "For summary completion tasks based on \"Model Test 02 High-Band Challenge\", what should you always check first?",
+          "options": [
+            "The total page count of the test",
+            "The maximum word limit instructed",
+            "The color of the header",
+            "The author's email address"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Exam Instructions).",
+          "skill": "Exam Instructions"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_20",
+          "question": "In \"Model Test 02 High-Band Challenge\", why do IELTS passages follow paraphrasing instead of exact keyword repetition?",
+          "options": [
+            "Because synonyms are required by law",
+            "To test genuine comprehension rather than simple word matching",
+            "To make the passage shorter",
+            "To confuse dictionary apps"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Paraphrasing).",
+          "skill": "Paraphrasing"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_21",
+          "question": "Which phrase best paraphrases \"substantial evidence\" in \"Model Test 02 High-Band Challenge\"?",
+          "options": [
+            "Unlikely exception",
+            "Considerable proof",
+            "Minor rumor",
+            "Temporary guess"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Paraphrasing).",
+          "skill": "Paraphrasing"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_22",
+          "question": "What does the word \"mitigate\" most closely mean when discussing solutions in \"Model Test 02 High-Band Challenge\"?",
+          "options": [
+            "Measure numerically",
+            "Reduce the severity of",
+            "Completely ignore",
+            "Accelerate rapidly"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_23",
+          "question": "If two paragraphs in \"Model Test 02 High-Band Challenge\" present opposing theories, the writer's attitude is best found by:",
+          "options": [
+            "Skipping to the next passage",
+            "Reading evaluative adverbs and concluding remarks carefully",
+            "Counting proper nouns in each paragraph",
+            "Checking only the first sentence of the passage"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Author's Attitude).",
+          "skill": "Author's Attitude"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_24",
+          "question": "Which time-management practice works best during an IELTS Reading exam like \"Model Test 02 High-Band Challenge\"?",
+          "options": [
+            "Answering questions strictly backwards",
+            "Allocating roughly 20 minutes per passage and moving on when stuck",
+            "Spending 45 minutes on the first five questions",
+            "Reading all three passages before looking at any question"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Time Management).",
+          "skill": "Time Management"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_25",
+          "question": "When a passage like \"Model Test 02 High-Band Challenge\" contains technical terms, how should you handle them?",
+          "options": [
+            "Replace them with random words",
+            "Look for definitions or examples given right next to them in the text",
+            "Stop the exam to memorize a glossary",
+            "Assume they are distractors"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Technical Reading).",
+          "skill": "Technical Reading"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_26",
+          "question": "Which word is closest in meaning to \"crucial\" in \"Model Test 02 High-Band Challenge\"?",
+          "options": [
+            "Irrelevant",
+            "Essential",
+            "Optional",
+            "Accidental"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_27",
+          "question": "What is the best synonym for \"fluctuate\" in academic IELTS Reading passages?",
+          "options": [
+            "Double every week",
+            "Rise and fall irregularly",
+            "Stay permanently flat",
+            "Disappear completely"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_28",
+          "question": "In \"Model Test 02 High-Band Challenge\", which phrase signals that the author is giving an illustration?",
+          "options": [
+            "In conclusion",
+            "For instance",
+            "In contrast",
+            "Despite this"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Cohesion).",
+          "skill": "Cohesion"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_29",
+          "question": "Which approach reduces careless errors in \"Model Test 02 High-Band Challenge\" MCQs?",
+          "options": [
+            "Avoiding re-reading the question stem",
+            "Eliminating clearly wrong options before choosing the best fit",
+            "Changing every answer in the last 10 seconds",
+            "Selecting the same letter for all five questions"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: MCQ Strategy).",
+          "skill": "MCQ Strategy"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_30",
+          "question": "In YES/NO/NOT GIVEN questions on \"Model Test 02 High-Band Challenge\", what is the main focus?",
+          "options": [
+            "Pronunciation rules",
+            "The writer's views or claims",
+            "Only historical dates",
+            "The number of paragraphs"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Y/N/NG).",
+          "skill": "Y/N/NG"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_31",
+          "question": "A \"feasible\" solution mentioned in \"Model Test 02 High-Band Challenge\" means a solution that is:",
+          "options": [
+            "Strictly theoretical forever",
+            "Practical and achievable",
+            "Impossible to test",
+            "Overly expensive to imagine"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_32",
+          "question": "What does \"predominantly\" mean in the context of \"Model Test 02 High-Band Challenge\"?",
+          "options": [
+            "Temporarily",
+            "Mainly or for the most part",
+            "Rarely or almost never",
+            "Secretly and quietly"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_33",
+          "question": "Which part of \"Model Test 02 High-Band Challenge\" usually summarizes the overall argument or implication?",
+          "options": [
+            "The margin notes",
+            "The concluding paragraph",
+            "The exam cover page",
+            "The candidate number box"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Main Idea).",
+          "skill": "Main Idea"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_34",
+          "question": "What is the purpose of referencing pronouns like \"this trend\" in \"Model Test 02 High-Band Challenge\"?",
+          "options": [
+            "To repeat a citation number",
+            "To connect back to an idea explained in the previous sentence",
+            "To introduce an unrelated topic",
+            "To signal the end of the exam"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Reference Words).",
+          "skill": "Reference Words"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_35",
+          "question": "When evaluating a quote from an expert in \"Model Test 02 High-Band Challenge\", what should you verify?",
+          "options": [
+            "How many commas appear inside the quotes",
+            "Exactly what the expert supports or doubts according to the text",
+            "The expert's middle name",
+            "Whether the quote is on an even page"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Detail & Opinion).",
+          "skill": "Detail & Opinion"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_36",
+          "question": "The academic verb \"corroborate\" in IELTS Reading most nearly means:",
+          "options": [
+            "Simplify for beginners",
+            "Confirm or support with evidence",
+            "Challenge or disprove",
+            "Delay indefinitely"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_37",
+          "question": "The word \"scarce\" in \"Model Test 02 High-Band Challenge\" is opposite in meaning to:",
+          "options": [
+            "Rare",
+            "Abundant",
+            "Limited",
+            "Fragile"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Antonyms).",
+          "skill": "Antonyms"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_38",
+          "question": "In \"Model Test 02 High-Band Challenge\", \"subsequently\" refers to an event that happens:",
+          "options": [
+            "Never again",
+            "After another event",
+            "Before everything else",
+            "At the exact same second"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Time Markers).",
+          "skill": "Time Markers"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_39",
+          "question": "What does \"comprehensive\" mean when describing a study in \"Model Test 02 High-Band Challenge\"?",
+          "options": [
+            "Outdated and inaccurate",
+            "Complete and including all relevant details",
+            "Brief and incomplete",
+            "Unverified and informal"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_40",
+          "question": "Which option reflects a valid inference from \"Model Test 02 High-Band Challenge\"?",
+          "options": [
+            "An opinion unrelated to the topic",
+            "A logical conclusion directly supported by clues in the passage",
+            "A wild guess based on outside trivia",
+            "A statement contradicting the data"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Inference).",
+          "skill": "Inference"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_41",
+          "question": "The phrase \"stem from\" in \"Model Test 02 High-Band Challenge\" indicates:",
+          "options": [
+            "To predict the future",
+            "To originate or arise from a cause",
+            "To disappear quickly",
+            "To compare two opposites"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Phrasal Verbs).",
+          "skill": "Phrasal Verbs"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_42",
+          "question": "In IELTS Reading, \"unprecedented\" describes something that:",
+          "options": [
+            "Is easy to copy",
+            "Has never happened or been known before",
+            "Happens every single day",
+            "Was already forbidden"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_43",
+          "question": "What is the best meaning of \"adverse\" in phrases like \"adverse effects\"?",
+          "options": [
+            "Predictable and positive",
+            "Harmful or unfavorable",
+            "Beneficial and lasting",
+            "Invisible and harmless"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_44",
+          "question": "Why should you underline keywords in the question before reading \"Model Test 02 High-Band Challenge\"?",
+          "options": [
+            "To memorize the entire test",
+            "To focus your scanning and spot paraphrases faster",
+            "To decorate the question paper",
+            "To check your pen ink"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Active Reading).",
+          "skill": "Active Reading"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_45",
+          "question": "Which statement best summarizes the core reading rule for \"Model Test 02 High-Band Challenge\"?",
+          "options": [
+            "Always choose Option C",
+            "Base every answer strictly on evidence inside the passage",
+            "Prioritize personal beliefs over the text",
+            "Skip reading the passage completely"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Core Rule).",
+          "skill": "Core Rule"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_46",
+          "question": "In \"Model Test 02 High-Band Challenge\", what does the academic word \"significant\" most closely mean?",
+          "options": [
+            "Temporary or hidden",
+            "Important or notable",
+            "Trivial or minor",
+            "Accidental or rare"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_47",
+          "question": "Which approach is best when checking a numerical statistic in \"Model Test 02 High-Band Challenge\"?",
+          "options": [
+            "Only look at the first digit",
+            "Verify both the exact figure and the unit or year attached to it",
+            "Round the number randomly",
+            "Ignore percentages"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Scanning).",
+          "skill": "Scanning"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_48",
+          "question": "What is the meaning of \"controversial\" when describing a proposal in \"Model Test 02 High-Band Challenge\"?",
+          "options": [
+            "Proven mathematically",
+            "Likely to provoke public disagreement or debate",
+            "Universally accepted without question",
+            "Illegal in every country"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Academic Vocabulary).",
+          "skill": "Academic Vocabulary"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_49",
+          "question": "In \"Model Test 02 High-Band Challenge\", which phrase signals a summary or conclusion?",
+          "options": [
+            "Previously",
+            "Overall / In essence",
+            "For instance",
+            "On the contrary"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: Cohesion).",
+          "skill": "Cohesion"
+        },
+        {
+          "id": "model_test_02_high_band_challenge_gen_50",
+          "question": "Why should you re-read the final question option carefully in \"Model Test 02 High-Band Challenge\"?",
+          "options": [
+            "It carries double marks",
+            "Distractors often differ by only a single qualifying word",
+            "The final option is always correct",
+            "Fonts change on the last option"
+          ],
+          "answer": 1,
+          "explanation": "Eliminate subtle distractors and verify every claim directly against the passage. (Skill focus: MCQ Strategy).",
+          "skill": "MCQ Strategy"
+        }
+      ]
+    }
+  ]
+}
