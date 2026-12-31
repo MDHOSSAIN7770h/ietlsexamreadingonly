@@ -872,6 +872,34 @@ h3 {
   margin-top: 12px;
 }
 
+.home-bottom-banner {
+  margin-top: 28px;
+  padding: 20px 26px;
+  border-radius: var(--radius);
+  background: linear-gradient(95deg, #0b192c 0%, #163a5f 45%, #0f5257 100%);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  box-shadow: 0 12px 30px rgba(11, 25, 44, 0.2);
+  color: #f8fafc;
+  text-align: center;
+  line-height: 1.65;
+}
+
+.home-bottom-banner strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #7dd3fc;
+  margin-bottom: 6px;
+}
+
+.home-bottom-banner span {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
 .bangla-notice-card {
   background: linear-gradient(135deg, #fffbeb, #fef3c7);
   border: 1px solid #fcd34d;
