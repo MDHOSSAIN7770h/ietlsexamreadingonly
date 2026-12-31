@@ -21,6 +21,7 @@
 
   let firebaseApp = null;
   let firestoreDb = null;
+  let firebaseAuth = null;
   let firebaseSdkPromise = null;
 
   function getDriveScriptUrl() {
@@ -90,6 +91,7 @@
     if (!firebaseSdkPromise) {
       firebaseSdkPromise = Promise.all([
         loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"),
+        loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"),
         loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"),
       ]);
     }
@@ -100,8 +102,33 @@
       const existing = window.firebase.apps.find((a) => a.name === "ieltsPortal");
       firebaseApp = existing || window.firebase.initializeApp(config, "ieltsPortal");
     }
+    firebaseAuth = firebaseApp.auth();
+    if (!firebaseAuth.currentUser) {
+      try {
+        await firebaseAuth.signInAnonymously();
+      } catch {
+        // Anonymous auth may be disabled in console; Firestore rules determine access
+      }
+    }
     firestoreDb = firebaseApp.firestore();
     return firestoreDb;
+  }
+
+  async function signInFirebaseAdmin(email, password) {
+    await ensureFirestore();
+    if (!firebaseAuth) throw new Error("Firebase Auth is not initialized.");
+    const cred = await firebaseAuth.signInWithEmailAndPassword(email, password);
+    return cred.user;
+  }
+
+  async function signOutFirebaseAuth() {
+    if (firebaseAuth) {
+      await firebaseAuth.signOut();
+    }
+  }
+
+  function getFirebaseAuthUser() {
+    return firebaseAuth?.currentUser || null;
   }
 
   function buildFullSnapshot(state) {
@@ -164,6 +191,7 @@
       }
 
       const nowIso = new Date().toISOString();
+      const uid = firebaseAuth?.currentUser?.uid || null;
 
       // 1. Save active learner
       if (state.learner && extraPayload?.learnerKey) {
@@ -174,6 +202,7 @@
             {
               ...state.learner,
               learnerKey: extraPayload.learnerKey,
+              ...(uid ? { uid } : {}),
               updatedAt: nowIso,
             },
             { merge: true }
@@ -186,6 +215,7 @@
         const attemptId = `${a.learnerKey}_${a.timestamp}`;
         await db.collection("ielts_attempts").doc(attemptId).set({
           ...a,
+          ...(uid ? { uid } : {}),
           syncedAt: nowIso,
         });
       }
@@ -199,6 +229,7 @@
             {
               ...extraPayload.lockout,
               learnerKey: extraPayload.learnerKey,
+              ...(uid ? { uid } : {}),
               updatedAt: nowIso,
             },
             { merge: true }
@@ -308,6 +339,9 @@
     syncToFirebase,
     syncAll,
     pullFromFirebase,
+    signInFirebaseAdmin,
+    signOutFirebaseAuth,
+    getFirebaseAuthUser,
     downloadJsonBackup,
     getStatusSummary,
     buildFullSnapshot,

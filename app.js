@@ -579,7 +579,8 @@
     };
     writeStorage(STORAGE_KEYS.PROGRESS, state.progress);
 
-    // Record history
+    // Record history (with estimated IELTS Band Score)
+    const band = typeof estimateIeltsBand === "function" ? estimateIeltsBand(percent) : "6.0";
     const attemptRecord = {
       learnerKey: key,
       learnerName: state.learner.name,
@@ -590,6 +591,7 @@
       score,
       total,
       percent,
+      band,
       passed,
       timedOut,
       elapsedSec,
@@ -632,8 +634,10 @@
       ? `Great work, ${state.learner.name}! You scored ${percent}% (required: 80%).${timeNote} The next exam is now unlocked.`
       : `${EXAM_RULES.failMessage}${timedOut ? " — 5-minute time limit ended." : ""}${timeNote}`;
 
+    const band = typeof estimateIeltsBand === "function" ? estimateIeltsBand(percent) : "6.0";
     $("resultScoreText").textContent = `${score} / ${total}`;
     $("resultPercentText").textContent = `${percent}%`;
+    if ($("resultBandText")) $("resultBandText").textContent = `Band ${band}`;
     $("resultStatusText").textContent = passed ? "PASSED" : "FAILED";
     $("resultStatusText").style.color = passed ? "var(--success)" : "var(--danger)";
 
@@ -807,7 +811,25 @@
     $("certPreviewId").textContent = $("certIdInput").value.trim() || "IELTS-CERT-000001";
   }
 
+  function saveIssuedCertificateRecord() {
+    const id = ($("certIdInput")?.value || "").trim().toUpperCase();
+    if (!id) return;
+    const certs = readStorage(STORAGE_KEYS.CERTIFICATES, {});
+    certs[id] = {
+      id,
+      studentName: $("certStudentName").value.trim() || "Student Name",
+      examTitle: $("certExamTitle").value.trim() || "IELTS Reading Exam",
+      scoreText: $("certScoreText").value.trim() || "5 / 5 (100% — Band 9.0 — PASSED)",
+      orgName: $("certOrgName").value.trim() || "IELTS READING AI EXAM PORTAL",
+      signatory: $("certSignatory").value.trim() || "Authorized Signatory",
+      issueDate: $("certIssueDate").value.trim() || new Date().toLocaleDateString(),
+      issuedAt: Date.now(),
+    };
+    writeStorage(STORAGE_KEYS.CERTIFICATES, certs);
+  }
+
   function downloadCertificatePng() {
+    saveIssuedCertificateRecord();
     const canvas = document.createElement("canvas");
     canvas.width = 1400;
     canvas.height = 960;
@@ -1362,6 +1384,82 @@ Each object in the JSON array MUST have:
 
   // Event Binding
   function bindEvents() {
+    // Multi-Module Top Bar Pills (WRITING, READING, SPEAKING, LISTENING, PHONETICS)
+    document.querySelectorAll("[data-module]").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const mod = pill.getAttribute("data-module");
+        document.querySelectorAll("[data-module]").forEach((p) => p.classList.remove("mod-pill-active"));
+        pill.classList.add("mod-pill-active");
+
+        if (!state.learner) {
+          showToast("Please register (Name, WhatsApp & Email) first to open this module.", "error");
+          showView("viewRegister");
+          return;
+        }
+        if (mod === "reading") {
+          renderCategories();
+          showView("viewCategories");
+          setActiveSidebarCard("navHomeBtn");
+        } else {
+          state.selectedCategory = mod;
+          renderLectures(mod);
+          showView("viewLectures");
+          setActiveSidebarCard(null);
+        }
+      });
+    });
+
+    // Public Certificate Verification Page
+    if ($("openVerifyCertBtn")) {
+      $("openVerifyCertBtn").addEventListener("click", () => {
+        $("verifyCertOutput").classList.add("hidden");
+        showView("viewVerifyCert");
+        setActiveSidebarCard("openVerifyCertBtn");
+      });
+    }
+    if ($("backFromVerifyBtn")) {
+      $("backFromVerifyBtn").addEventListener("click", () => {
+        if (state.learner) {
+          renderCategories();
+          showView("viewCategories");
+        } else {
+          showView("viewRegister");
+        }
+      });
+    }
+    if ($("verifyCertForm")) {
+      $("verifyCertForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const rawId = ($("verifyCertInput").value || "").trim().toUpperCase();
+        const out = $("verifyCertOutput");
+        const certs = readStorage(STORAGE_KEYS.CERTIFICATES, {});
+        const found = certs[rawId];
+        out.classList.remove("hidden");
+        if (found) {
+          out.innerHTML = `
+            <div class="gen-status success" style="font-size:18px;padding:18px 20px;">
+              ✅ <strong>VERIFIED AUTHENTIC CERTIFICATE</strong><br>
+              <div style="margin-top:8px;color:#0f172a;font-weight:500;">
+                <strong>Certificate ID:</strong> ${escapeHtml(found.id)}<br>
+                <strong>Student Name:</strong> ${escapeHtml(found.studentName)}<br>
+                <strong>Exam / Course:</strong> ${escapeHtml(found.examTitle)}<br>
+                <strong>Score &amp; Band:</strong> ${escapeHtml(found.scoreText)}<br>
+                <strong>Issued On:</strong> ${escapeHtml(found.issueDate)}<br>
+                <strong>Authorized By:</strong> ${escapeHtml(found.signatory)}
+              </div>
+            </div>
+          `;
+        } else {
+          out.innerHTML = `
+            <div class="gen-status error" style="font-size:17px;padding:16px 18px;">
+              ✕ No official certificate found for ID "<strong>${escapeHtml(rawId)}</strong>".<br>
+              <span style="font-weight:400;">Please double-check the Certificate ID issued by the Admin Panel.</span>
+            </div>
+          `;
+        }
+      });
+    }
+
     // Left Sidebar Innovative Button Card Navigation
     const openTrackFromSidebar = (catId, btnId) => {
       if (!state.learner) {
@@ -1689,7 +1787,8 @@ Each object in the JSON array MUST have:
         if (!item) return;
         $("certStudentName").value = item.learnerName || "";
         $("certExamTitle").value = item.lectureTitle || "IELTS Reading Exam";
-        $("certScoreText").value = `${item.score} / ${item.total} (${item.percent}% — PASSED)`;
+        const itemBand = item.band || (typeof estimateIeltsBand === "function" ? estimateIeltsBand(item.percent) : "7.5");
+        $("certScoreText").value = `${item.score} / ${item.total} (${item.percent}% — Band ${itemBand} — PASSED)`;
         $("certIssueDate").value = new Date(item.timestamp).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
         $("certIdInput").value = generateCertId();
         updateCertPreview();
@@ -1706,6 +1805,7 @@ Each object in the JSON array MUST have:
     }
     if ($("certPrintBtn")) {
       $("certPrintBtn").addEventListener("click", () => {
+        saveIssuedCertificateRecord();
         document.body.classList.add("cert-printing");
         window.print();
         setTimeout(() => document.body.classList.remove("cert-printing"), 800);
@@ -1831,6 +1931,37 @@ Each object in the JSON array MUST have:
       box.textContent = msg;
       box.classList.remove("hidden");
     };
+
+    // Firebase Admin Auth Sign-In / Sign-Out
+    if ($("fbAdminSignInBtn")) {
+      $("fbAdminSignInBtn").addEventListener("click", async () => {
+        const email = ($("fbAuthEmail")?.value || "").trim();
+        const pass = $("fbAuthPassword")?.value || "";
+        const badge = $("fbAuthStatusBadge");
+        if (!email || !pass) return setCloudMsg("Enter Firebase Admin Email and Password.", "error");
+        try {
+          const user = await window.CloudSync.signInFirebaseAdmin(email, pass);
+          if (badge) {
+            badge.textContent = `Signed in: ${user.email}`;
+            badge.className = "badge badge-success";
+          }
+          setCloudMsg(`Signed in to Firebase Auth as ${user.email}!`, "success");
+        } catch (err) {
+          setCloudMsg(`Firebase Auth error: ${err.message}`, "error");
+        }
+      });
+    }
+    if ($("fbAdminSignOutBtn")) {
+      $("fbAdminSignOutBtn").addEventListener("click", async () => {
+        await window.CloudSync.signOutFirebaseAuth();
+        const badge = $("fbAuthStatusBadge");
+        if (badge) {
+          badge.textContent = "Not signed in";
+          badge.className = "badge badge-muted";
+        }
+        setCloudMsg("Signed out of Firebase Auth.");
+      });
+    }
 
     $("saveDriveUrlBtn").addEventListener("click", () => {
       window.CloudSync.setDriveScriptUrl($("driveScriptUrlInput").value);

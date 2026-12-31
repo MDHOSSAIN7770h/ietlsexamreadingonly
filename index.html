@@ -24,15 +24,15 @@
         WELCOME TO ONLINE IELTS EXAM PORTAL &nbsp;|&nbsp; READ LEARN AND EARN &nbsp;|||&nbsp; IELTS READING EXAM PORTAL &amp; VIDEOS
       </div>
       <div class="cognitive-single-row" aria-label="IELTS Modules and Account Controls">
-        <span class="mod-pill">WRITING</span>
+        <button type="button" class="mod-pill" data-module="writing">WRITING</button>
         <span class="mod-sep">|</span>
-        <span class="mod-pill mod-pill-active">READING</span>
+        <button type="button" class="mod-pill mod-pill-active" data-module="reading">READING</button>
         <span class="mod-sep">|</span>
-        <span class="mod-pill">SPEAKING</span>
+        <button type="button" class="mod-pill" data-module="speaking">SPEAKING</button>
         <span class="mod-sep">|</span>
-        <span class="mod-pill">LISTENING</span>
+        <button type="button" class="mod-pill" data-module="listening">LISTENING</button>
         <span class="mod-sep">|</span>
-        <span class="mod-pill">PHONETICS</span>
+        <button type="button" class="mod-pill" data-module="phonetics">PHONETICS</button>
         <span class="mod-sep">|</span>
         <a href="https://magic-vocab-lifetime-bd.web.app/" target="_blank" rel="noopener noreferrer" class="mod-pill" style="text-decoration:none;" title="Open Magic Vocabulary">VOCABULARY ↗</a>
         <span class="mod-sep">|</span>
@@ -136,6 +136,15 @@
             <small>Admin Only • Lock Protected</small>
           </span>
           <span class="nbc-arrow">🔒</span>
+        </button>
+
+        <button type="button" class="nav-btn-card" id="openVerifyCertBtn" title="Verify any student certificate ID">
+          <span class="nbc-icon nbc-cyan">✅</span>
+          <span class="nbc-copy">
+            <strong>Verify Cert</strong>
+            <small>Check Certificate ID</small>
+          </span>
+          <span class="nbc-arrow">›</span>
         </button>
       </div>
 
@@ -398,7 +407,7 @@
           <div class="countdown-large" id="resultLockoutTimer">03:00:00</div>
         </div>
 
-        <div class="result-metrics">
+        <div class="result-metrics result-metrics-4">
           <div class="metric-box">
             <div class="metric-num" id="resultScoreText">5 / 5</div>
             <div class="metric-lbl">Marks Obtained</div>
@@ -406,6 +415,10 @@
           <div class="metric-box">
             <div class="metric-num" id="resultPercentText">100%</div>
             <div class="metric-lbl">Percentage (80% Required)</div>
+          </div>
+          <div class="metric-box metric-band-box">
+            <div class="metric-num" id="resultBandText">Band 9.0</div>
+            <div class="metric-lbl">Estimated IELTS Band</div>
           </div>
           <div class="metric-box">
             <div class="metric-num" id="resultStatusText">PASSED</div>
@@ -423,6 +436,26 @@
       <div class="card review-card">
         <h3>Full Answer Review (Your Answer vs. Correct Answer)</h3>
         <div id="reviewList" class="review-list"></div>
+      </div>
+    </section>
+
+    <!-- 7. PUBLIC CERTIFICATE VERIFICATION PAGE -->
+    <section id="viewVerifyCert" class="view">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Official Verification</div>
+          <h2>Verify Student Certificate</h2>
+          <p class="section-sub">Enter a Certificate ID (e.g. <code>IELTS-CERT-123456</code>) to check its authenticity.</p>
+        </div>
+        <button id="backFromVerifyBtn" class="btn btn-outline btn-sm">← Back to Portal</button>
+      </div>
+
+      <div class="card" style="max-width:740px;">
+        <form id="verifyCertForm" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+          <input type="text" id="verifyCertInput" placeholder="Enter Certificate ID (e.g. IELTS-CERT-123456)" style="flex:1;min-width:240px;" required />
+          <button type="submit" class="btn btn-primary btn-lg">Verify ID</button>
+        </form>
+        <div id="verifyCertOutput" class="hidden" style="margin-top:20px;"></div>
       </div>
     </section>
   </main>
@@ -886,7 +919,26 @@
             <button id="syncFirebaseNowBtn" class="btn btn-outline btn-sm">Push All to Firebase</button>
             <button id="pullFirebaseBtn" class="btn btn-outline btn-sm">Pull from Firebase</button>
           </div>
-          <p class="form-note">Saves learners, lectures (50-MCQ banks), attempts, and 3-hour lockouts to Firestore collections.</p>
+          <p class="form-note">Saves learners, lectures (50-MCQ banks), attempts, and 3-hour lockouts to Firestore collections with Firebase Auth UID.</p>
+        </div>
+
+        <div class="card-inset" style="margin-bottom:16px;">
+          <h4 class="sub-heading" style="margin-top:0;">Firebase Admin Auth (Optional Server-Enforced Login)</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fbAuthEmail">Firebase Admin Email</label>
+              <input type="email" id="fbAuthEmail" placeholder="mrahaman27@gmail.com" />
+            </div>
+            <div class="form-group">
+              <label for="fbAuthPassword">Firebase Admin Password</label>
+              <input type="password" id="fbAuthPassword" placeholder="Firebase Auth password" />
+            </div>
+          </div>
+          <div class="inline-actions">
+            <button id="fbAdminSignInBtn" type="button" class="btn btn-success btn-sm">Sign In with Firebase Auth</button>
+            <button id="fbAdminSignOutBtn" type="button" class="btn btn-outline btn-sm">Sign Out Firebase</button>
+            <span id="fbAuthStatusBadge" class="badge badge-muted">Not signed in</span>
+          </div>
         </div>
 
         <hr class="divider" />

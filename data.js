@@ -6,10 +6,25 @@ const STORAGE_KEYS = {
   LEARNER: "ielts_portal_learner_v1",
   PROGRESS: "ielts_portal_progress_v1",
   LOCKOUTS: "ielts_portal_lockouts_v1",
-  LECTURES: "ielts_portal_lectures_v2",
+  LECTURES: "ielts_portal_lectures_v3",
   HISTORY: "ielts_portal_history_v1",
   GEMINI_KEY: "ielts_portal_gemini_key_v1",
+  CERTIFICATES: "ielts_portal_certificates_v1",
 };
+
+// IELTS Band Score Estimator (0–9) from percentage
+function estimateIeltsBand(percent) {
+  const p = Number(percent || 0);
+  if (p >= 95) return "9.0";
+  if (p >= 88) return "8.5";
+  if (p >= 80) return "7.5";
+  if (p >= 70) return "6.5";
+  if (p >= 60) return "6.0";
+  if (p >= 50) return "5.5";
+  if (p >= 40) return "5.0";
+  if (p >= 20) return "4.0";
+  return "3.0";
+}
 
 const EXAM_RULES = {
   examName: "IELTS READING",
@@ -49,6 +64,38 @@ const EXAM_CATEGORIES = [
     description: "Full exam-style IELTS Reading simulations drawn randomly from 50-question pools under strict progression rules.",
     badge: "Exam Simulation",
     icon: "award",
+  },
+  {
+    id: "writing",
+    name: "Writing Module",
+    shortName: "Writing",
+    description: "Task 1 & Task 2 essay structure, coherence, grammar, and 50-MCQ drills.",
+    badge: "Multi-Module",
+    icon: "pen-tool",
+  },
+  {
+    id: "speaking",
+    name: "Speaking Module",
+    shortName: "Speaking",
+    description: "Fluency, Part 2 Cue Cards, Part 3 discussion skills, and 50-MCQ drills.",
+    badge: "Multi-Module",
+    icon: "mic",
+  },
+  {
+    id: "listening",
+    name: "Listening Module",
+    shortName: "Listening",
+    description: "Section signposting, distractor spotting, spelling checks, and 50-MCQ drills.",
+    badge: "Multi-Module",
+    icon: "headphones",
+  },
+  {
+    id: "phonetics",
+    name: "Phonetics Module",
+    shortName: "Phonetics",
+    description: "IPA sounds, word stress, connected speech, intonation, and 50-MCQ drills.",
+    badge: "Multi-Module",
+    icon: "volume-2",
   },
 ];
 
@@ -966,6 +1013,79 @@ const DEFAULT_LECTURES = [
       PRACTICE_L1_SEEDS.slice(0, 5),
       "Model Test 02 High-Band Challenge",
       "Eliminate subtle distractors and verify every claim directly against the passage."
+    ),
+  },
+  // MULTI-MODULE EXPANSION TRACKS (WRITING, SPEAKING, LISTENING, PHONETICS)
+  {
+    id: "writing_01",
+    category: "writing",
+    number: 1,
+    title: "IELTS Writing Lecture 01: Task 1 & Task 2 Essay Structure",
+    videoUrl: "https://www.youtube.com/embed/ie10xdIMJes",
+    sourceUrl: "https://sites.google.com/view/massbdieltspte/core-database-ielts",
+    documentSummary: "Covers IELTS Writing Task 1 overview writing, Task 2 thesis statements, paragraph coherence, lexical resource, and grammar accuracy.",
+    questions: buildFiftyMcqBank(
+      [
+        { q: "How many total minutes are given for IELTS Writing (Task 1 + Task 2)?", options: ["45 minutes", "60 minutes", "75 minutes", "90 minutes"], answer: 1, skill: "Exam Format", explanation: "IELTS Writing gives 60 minutes total (recommended: 20m Task 1, 40m Task 2)." },
+        { q: "What is the minimum word count for IELTS Writing Task 2?", options: ["100 words", "150 words", "250 words", "350 words"], answer: 2, skill: "Word Count", explanation: "Task 2 requires at least 250 words and carries twice the weight of Task 1." },
+        { q: "What is the minimum word count for IELTS Writing Task 1?", options: ["100 words", "150 words", "200 words", "250 words"], answer: 1, skill: "Word Count", explanation: "Task 1 requires at least 150 words." },
+      ],
+      "IELTS Writing Task 1 & Task 2",
+      "Master Task Response, Coherence & Cohesion, Lexical Resource, and Grammar."
+    ),
+  },
+  {
+    id: "speaking_01",
+    category: "speaking",
+    number: 1,
+    title: "IELTS Speaking Lecture 01: Fluency, Part 2 Cue Card & Part 3",
+    videoUrl: "https://www.youtube.com/embed/ie10xdIMJes",
+    sourceUrl: "https://sites.google.com/view/massbdieltspte/core-database-ielts",
+    documentSummary: "Guides candidates through Speaking Part 1 introductions, Part 2 1-minute prep + 2-minute talk, and Part 3 analytical discussion.",
+    questions: buildFiftyMcqBank(
+      [
+        { q: "How long do you get to prepare notes before speaking in IELTS Speaking Part 2 (Cue Card)?", options: ["30 seconds", "1 minute", "2 minutes", "3 minutes"], answer: 1, skill: "Exam Format", explanation: "Candidates get 1 minute to prepare and up to 2 minutes to speak." },
+        { q: "How many parts are in the IELTS Speaking test?", options: ["2 parts", "3 parts", "4 parts", "5 parts"], answer: 1, skill: "Exam Format", explanation: "IELTS Speaking consists of Part 1, Part 2 (Cue Card), and Part 3 (Discussion)." },
+        { q: "Which criterion evaluates smooth natural speech without excessive hesitation?", options: ["Fluency and Coherence", "Spelling", "Word Limit", "Handwriting"], answer: 0, skill: "Band Criteria", explanation: "Fluency and Coherence scores how naturally and logically you speak." },
+      ],
+      "IELTS Speaking Fluency & Cue Card",
+      "Speak naturally with clear ideas, varied vocabulary, and confident pronunciation."
+    ),
+  },
+  {
+    id: "listening_01",
+    category: "listening",
+    number: 1,
+    title: "IELTS Listening Lecture 01: Signposting, Distractors & Spelling",
+    videoUrl: "https://www.youtube.com/embed/ie10xdIMJes",
+    sourceUrl: "https://sites.google.com/view/massbdieltspte/core-database-ielts",
+    documentSummary: "Covers the 4 IELTS Listening sections, predicting answers before audio plays, spotting speaker corrections, and spelling accuracy.",
+    questions: buildFiftyMcqBank(
+      [
+        { q: "How many questions are there in total in the IELTS Listening test?", options: ["20", "30", "40", "50"], answer: 2, skill: "Exam Format", explanation: "IELTS Listening has 40 questions across 4 sections." },
+        { q: "In paper-based IELTS Listening, how much extra time is given to transfer answers?", options: ["No extra time", "5 minutes", "10 minutes", "15 minutes"], answer: 2, skill: "Exam Format", explanation: "Paper-based Listening gives 10 extra minutes to transfer answers carefully." },
+        { q: "Why must you listen carefully for words like 'actually' or 'sorry, I meant'?", options: ["They often signal a distractor correction with the real answer", "They mark the end of the test", "They mean skip the question", "They are never tested"], answer: 0, skill: "Distractors", explanation: "Speakers frequently correct themselves; the corrected info is usually the answer." },
+      ],
+      "IELTS Listening Sections & Distractors",
+      "Track signposting language and verify spelling & singular-plural accuracy."
+    ),
+  },
+  {
+    id: "phonetics_01",
+    category: "phonetics",
+    number: 1,
+    title: "Phonetics Lecture 01: IPA Sounds, Word Stress & Intonation",
+    videoUrl: "https://www.youtube.com/embed/ie10xdIMJes",
+    sourceUrl: "https://sites.google.com/view/massbdieltspte/core-database-ielts",
+    documentSummary: "Builds clear English pronunciation through vowel/consonant accuracy, syllable stress, connected speech, and natural intonation patterns.",
+    questions: buildFiftyMcqBank(
+      [
+        { q: "What does 'IPA' stand for in English Phonetics?", options: ["International Phonetic Alphabet", "Internet Protocol Address", "IELTS Practice Assessment", "Internal Pronunciation Aid"], answer: 0, skill: "Phonetics", explanation: "IPA stands for the International Phonetic Alphabet." },
+        { q: "What is 'word stress' in English pronunciation?", options: ["Speaking with more force and clarity on one syllable of a word", "Whispering every vowel", "Reading silently", "Pausing after every letter"], answer: 0, skill: "Stress", explanation: "English words highlight a stressed syllable with higher pitch, length, and loudness." },
+        { q: "Which feature helps spoken English sound smooth and natural between words?", options: ["Connected speech / linking", "Pausing for 2 seconds between every word", "Dropping all consonants", "Speaking in monotone"], answer: 0, skill: "Connected Speech", explanation: "Linking sounds smoothly improves intelligibility and fluency scores." },
+      ],
+      "English Phonetics & Pronunciation",
+      "Practice clear vowel/consonant sounds, word stress, and natural intonation."
     ),
   },
 ];

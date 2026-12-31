@@ -1694,6 +1694,25 @@ textarea {
   margin: 20px 0;
 }
 
+.result-metrics-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.metric-band-box {
+  background: linear-gradient(135deg, #eff6ff, #ecfeff);
+  border-color: #38bdf8;
+}
+
+.metric-band-box .metric-num {
+  color: #0369a1;
+}
+
+@media (max-width: 720px) {
+  .result-metrics-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 .metric-box {
   background: var(--surface-alt);
   border: 1px solid var(--border);
