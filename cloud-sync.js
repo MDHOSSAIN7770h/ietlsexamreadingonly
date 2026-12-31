@@ -16,7 +16,16 @@
   // so every visitor automatically connects without typing anything in Admin.
   const DEFAULT_CLOUD_CONFIG = {
     googleDriveScriptUrl: "https://script.google.com/macros/s/AKfycbyJI6VHpNW7_aaQULXofiOB2exsIE8HRSXJ0C4USd0NKsRiesSmSAHBcwNFrwhagU8DUw/exec",
-    firebaseConfig: null,     // e.g. { apiKey: "...", authDomain: "...", projectId: "...", ... }
+    firebaseConfig: {
+      apiKey: "AIzaSyB47tV3eqjZZABfVHpcekqqMFrH5bUJbGQ",
+      authDomain: "post-facto-approval.firebaseapp.com",
+      databaseURL: "https://post-facto-approval-default-rtdb.firebaseio.com",
+      projectId: "post-facto-approval",
+      storageBucket: "post-facto-approval.firebasestorage.app",
+      messagingSenderId: "323011444189",
+      appId: "1:323011444189:web:abdb2ccc8d7b576b30ca34",
+      measurementId: "G-TL4S6LNT7G",
+    },
   };
 
   let firebaseApp = null;
