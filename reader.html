@@ -216,6 +216,19 @@
       100% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
     }
 
+    /* Fast / Slow Reading Pace Alert Variants */
+    .praise-banner.pace-fast {
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 60%, #7f1d1d 100%);
+      border-color: #fde047;
+      box-shadow: 0 18px 42px rgba(220, 38, 38, 0.45), 0 0 24px rgba(253, 224, 71, 0.38);
+    }
+
+    .praise-banner.pace-slow {
+      background: linear-gradient(135deg, #d97706 0%, #ea580c 60%, #9a3412 100%);
+      border-color: #fef08a;
+      box-shadow: 0 18px 42px rgba(234, 88, 12, 0.45), 0 0 24px rgba(254, 240, 138, 0.38);
+    }
+
     .book-sheet img {
       display: block;
       width: 100%;
@@ -954,6 +967,10 @@
     let lastFlipSoundIdx = -1;
     let pagesReadStreak = 0;
     let praiseTimer = null;
+    let pageEnteredAt = Date.now();
+    let slowReadTimer = null;
+    const MIN_READ_TIME_MS = 4000;   // < 4s on a content page = moving too fast
+    const MAX_READ_TIME_MS = 60000;  // > 60s on a content page = taking too much time
 
     function getAudioCtx() {
       if (!audioCtx) {
@@ -1064,8 +1081,11 @@
 
     function triggerPraiseBanner() {
       const banner = document.getElementById("praiseBanner");
+      const titleEl = banner ? banner.querySelector("strong") : null;
       const sub = document.getElementById("praiseSubtitle");
       if (!banner) return;
+      banner.classList.remove("pace-fast", "pace-slow");
+      if (titleEl) titleEl.textContent = "🎉 GOOD JOB! WELL DONE!";
       if (sub) sub.textContent = `You read ${pagesReadStreak} consecutive pages — keep going!`;
       banner.classList.remove("hidden");
       playCelebrationChimeAndVoice();
@@ -1073,9 +1093,78 @@
       praiseTimer = setTimeout(() => banner.classList.add("hidden"), 4200);
     }
 
+    function playWarningTone(kind) {
+      const ctx = getAudioCtx();
+      if (ctx) {
+        const base = ctx.currentTime;
+        const freqs = kind === "fast" ? [520, 390, 300] : [440, 440, 560];
+        freqs.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(freq, base + i * 0.14);
+          g.gain.setValueAtTime(0.001, base + i * 0.14);
+          g.gain.linearRampToValueAtTime(0.16, base + i * 0.14 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, base + i * 0.14 + 0.12);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(base + i * 0.14);
+          osc.stop(base + i * 0.14 + 0.13);
+        });
+      }
+      if ("speechSynthesis" in window && !audioActive) {
+        try {
+          window.speechSynthesis.cancel();
+          const msgText =
+            kind === "fast"
+              ? "You are not reading perfectly!"
+              : "Your speed is very bad, go fast!";
+          const msg = new SpeechSynthesisUtterance(msgText);
+          msg.lang = "en-GB";
+          msg.rate = 1.02;
+          msg.volume = 1;
+          window.speechSynthesis.speak(msg);
+        } catch {}
+      }
+    }
+
+    function triggerPaceAlert(kind) {
+      const banner = document.getElementById("praiseBanner");
+      const titleEl = banner ? banner.querySelector("strong") : null;
+      const sub = document.getElementById("praiseSubtitle");
+      if (!banner) return;
+      banner.classList.remove("pace-fast", "pace-slow");
+      if (kind === "fast") {
+        banner.classList.add("pace-fast");
+        if (titleEl) titleEl.textContent = "⚠️ YOU ARE NOT READING PERFECTLY!!!!!!!!!!!!!";
+        if (sub) sub.textContent = "Slow down and read each page carefully before flipping.";
+      } else {
+        banner.classList.add("pace-slow");
+        if (titleEl) titleEl.textContent = "⏱️ YOU SPEED IS VERY BAD GO FAST !!!";
+        if (sub) sub.textContent = "You spent over 1 minute on this page — keep a steady exam pace!";
+      }
+      banner.classList.remove("hidden");
+      playWarningTone(kind);
+      clearTimeout(praiseTimer);
+      praiseTimer = setTimeout(() => banner.classList.add("hidden"), 5000);
+    }
+
+    function resetSlowReadTimer(pageObj) {
+      clearTimeout(slowReadTimer);
+      if (!pageObj || pageObj.type === "cover") return;
+      slowReadTimer = setTimeout(() => {
+        if (!audioActive) {
+          triggerPaceAlert("slow");
+        }
+      }, MAX_READ_TIME_MS);
+    }
+
     function renderPage(idx, isUserFlip = false) {
       stopAudio();
       const prevIdx = currentIdx;
+      const prevPage = PAGES[prevIdx];
+      const timeSpentMs = Date.now() - pageEnteredAt;
+
       currentIdx = Math.max(0, Math.min(PAGES.length - 1, idx));
       const p = PAGES[currentIdx];
 
@@ -1085,11 +1174,20 @@
         void sheet.offsetWidth; // trigger reflow for smooth 3D replay
         sheet.classList.add(currentIdx > prevIdx ? "flip-next" : "flip-prev");
 
-        pagesReadStreak += 1;
-        if (pagesReadStreak > 0 && pagesReadStreak % 3 === 0) {
-          setTimeout(triggerPraiseBanner, 260);
+        const isTooFast = prevPage && prevPage.type !== "cover" && timeSpentMs < MIN_READ_TIME_MS;
+        if (isTooFast) {
+          pagesReadStreak = 0;
+          setTimeout(() => triggerPaceAlert("fast"), 200);
+        } else {
+          pagesReadStreak += 1;
+          if (pagesReadStreak > 0 && pagesReadStreak % 3 === 0) {
+            setTimeout(triggerPraiseBanner, 260);
+          }
         }
       }
+
+      pageEnteredAt = Date.now();
+      resetSlowReadTimer(p);
 
       if (p.type === "cover") {
         sheet.innerHTML = `
