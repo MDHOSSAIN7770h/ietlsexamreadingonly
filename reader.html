@@ -162,6 +162,83 @@
       background: #ffffff;
     }
 
+    /* Razor-Sharp Typeset HTML Book Page */
+    .html-book-page {
+      padding: 48px 54px 40px;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: 20px;
+      line-height: 1.75;
+    }
+
+    .html-book-page h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 32px;
+      text-align: center;
+      letter-spacing: 0.08em;
+      color: #0f172a;
+      margin-bottom: 22px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #cbd5e1;
+    }
+
+    .toc-row-list {
+      list-style: none;
+      margin-bottom: 24px;
+      padding: 16px 20px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      font-family: "Inter", sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .toc-row-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .toc-row-list li:last-child {
+      border-bottom: none;
+    }
+
+    .topics-flow {
+      font-size: 19px;
+      line-height: 1.9;
+      text-align: left;
+      color: #1e293b;
+    }
+
+    .cue-card-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 19px;
+      line-height: 1.65;
+    }
+
+    .cue-card-list li {
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 3px solid #1d4ed8;
+    }
+
+    @media (max-width: 720px) {
+      .html-book-page {
+        padding: 26px 20px;
+        font-size: 17px;
+      }
+      .topics-flow, .cue-card-list {
+        font-size: 17px;
+      }
+    }
+
     /* Cover Page Slide (Page 1) */
     .cover-slide {
       background:
@@ -377,31 +454,155 @@
       {
         type: "cover",
         label: "Cover Page — IELTS SPEAKING by MD HOSSAIN",
-        audioText: "IELTS Speaking by MD Hossain. Official Master Series, Band 8.5 plus edition. Includes Part 1 with 156 topics, and Part 2 and 3 Cue Cards with 86 sample answers. Click Next to start reading.",
+        audioText: "IELTS Speaking by MD Hossain. Official Master Series, Band 8.5 plus edition. Part 1 with 156 topics, and Part 2 and 3 Cue Cards with 86 sample answers.",
       },
       {
-        type: "image",
-        src: "./assets/speaking/page-1.png",
+        type: "html",
         label: "Page 1 — Content & IELTS Speaking Part 1 (156 Topics)",
-        audioText: "Content. One: IELTS Speaking Band 5 to 9. Two: Speaking Part 1 Tips. Three: The List of Starters and Signposting Phrases. Four: Gap Fillers in Speaking. Five: 50 Common Idiomatic Expressions for IELTS Speaking. Six: IELTS Speaking Part 1, 156 Topics with sample answers, including Work or Study, Home and Accommodation, Borrowing and Lending, Artificial Intelligence, Text Messages, Being Busy, Puzzles, Courtesy, Plans, Spare Time, Hometown, Teamwork, Challenges, Plants, Morning Routine, Science, Holidays, Language, Colors, Crowded Places, Friends, Technology, Sports, Music, Weather, Travel, Social Media, and Smile.",
+        html: `
+          <div class="html-book-page">
+            <h2>CONTENT</h2>
+            <ul class="toc-row-list">
+              <li><span>I. IELTS Speaking Band 5 to 9 (খাঁটি বাংলায়)</span><span>7</span></li>
+              <li><span>II. Speaking Part 1 Tips</span><span>10</span></li>
+              <li><span>III. The List of Starters / Signposting Phrases</span><span>10</span></li>
+              <li><span>IV. Gap Fillers in Speaking</span><span>12</span></li>
+              <li><span>V. 50 Common Idiomatic Expressions for IELTS Speaking</span><span>14</span></li>
+              <li><span>VI. IELTS Speaking Part 1 (156 Topics — Sample Answers)</span><span>17</span></li>
+            </ul>
+            <p class="topics-flow">
+              <strong>1.</strong> (a) Work/Study, (b) Work/Study &nbsp;<strong>2.</strong> Home/Accommodation &nbsp;<strong>3.</strong> Borrowing/Lending &nbsp;<strong>4.</strong> Artificial Intelligence &nbsp;<strong>5.</strong> Text Messages &nbsp;<strong>6.</strong> Being Busy &nbsp;<strong>7.</strong> Puzzles &nbsp;<strong>8.</strong> Courtesy &nbsp;<strong>9.</strong> Plans &nbsp;<strong>10.</strong> Spare Time &nbsp;<strong>11.</strong> Spending Time by Yourself &nbsp;<strong>12.</strong> Hat &nbsp;<strong>13.</strong> Hometown &nbsp;<strong>14.</strong> Teamwork &nbsp;<strong>15.</strong> Bus or Taxi &nbsp;<strong>16.</strong> Challenges &nbsp;<strong>17.</strong> Plants &nbsp;<strong>18.</strong> Morning Routine &nbsp;<strong>19.</strong> Science &nbsp;<strong>20.</strong> Holidays &nbsp;<strong>21.</strong> Language &nbsp;<strong>22.</strong> Stages of Life &nbsp;<strong>23.</strong> T-shirts &nbsp;<strong>24.</strong> Sunglasses &nbsp;<strong>25.</strong> Colors &nbsp;<strong>26.</strong> Crowded Place &nbsp;<strong>27.</strong> Chatting &nbsp;<strong>28.</strong> Musical Instruments &nbsp;<strong>29.</strong> Gifts &nbsp;<strong>30.</strong> Concentrate &nbsp;<strong>31.</strong> Friends &nbsp;<strong>32.</strong> Bags &nbsp;<strong>33.</strong> Technology &nbsp;<strong>34.</strong> Puzzles &nbsp;<strong>35.</strong> Housework and Cooking &nbsp;<strong>36.</strong> Watch &nbsp;<strong>37.</strong> Sport Programs &nbsp;<strong>38.</strong> Books &nbsp;<strong>39.</strong> Sports &nbsp;<strong>40.</strong> Mirrors &nbsp;<strong>41.</strong> Birthday &nbsp;<strong>42.</strong> Morning Time &nbsp;<strong>43.</strong> Names &nbsp;<strong>44.</strong> Singing &nbsp;<strong>45.</strong> Snacks &nbsp;<strong>46.</strong> Music &nbsp;<strong>47.</strong> School &nbsp;<strong>48.</strong> Day Off &nbsp;<strong>49.</strong> Rain &nbsp;<strong>50.</strong> Dream &nbsp;<strong>51.</strong> Health &nbsp;<strong>52.</strong> Ice Cream &nbsp;<strong>53.</strong> Films &nbsp;<strong>54.</strong> Robots &nbsp;<strong>55.</strong> Tea and Coffee &nbsp;<strong>56.</strong> Clothing &nbsp;<strong>57.</strong> Maps &nbsp;<strong>58.</strong> Running &nbsp;<strong>59.</strong> Advertisement &nbsp;<strong>60.</strong> Feeling Bored &nbsp;<strong>61.</strong> Losing Things &nbsp;<strong>62.</strong> Cake &nbsp;<strong>63.</strong> Video Games &nbsp;<strong>64.</strong> Breakfast &nbsp;<strong>65.</strong> Library &nbsp;<strong>66.</strong> Weather &nbsp;<strong>67.</strong> Pen or Pencil &nbsp;<strong>68.</strong> Happy Things &nbsp;<strong>69.</strong> Jewelry &nbsp;<strong>70.</strong> Small Business &nbsp;<strong>71.</strong> E-books and Paper Books &nbsp;<strong>72.</strong> News &nbsp;<strong>73.</strong> Numbers &nbsp;<strong>74.</strong> Keys &nbsp;<strong>75.</strong> Sharing &nbsp;<strong>76.</strong> Staying at Home &nbsp;<strong>77.</strong> Internet &nbsp;<strong>78.</strong> Childhood Memory &nbsp;<strong>79.</strong> Transport &nbsp;<strong>80.</strong> Bikes &nbsp;<strong>81.</strong> Roads and Streets &nbsp;<strong>82.</strong> Perfume &nbsp;<strong>83.</strong> Laughing &nbsp;<strong>84.</strong> Good View &nbsp;<strong>85.</strong> Making Friends &nbsp;<strong>86.</strong> Fishing &nbsp;<strong>87.</strong> Teachers &nbsp;<strong>88.</strong> Exciting Activities &nbsp;<strong>89.</strong> Asking for Help &nbsp;<strong>90.</strong> Art &nbsp;<strong>91.</strong> Outer Space and Stars &nbsp;<strong>92.</strong> Staying Up &nbsp;<strong>93.</strong> Chocolate &nbsp;<strong>94.</strong> Writing &nbsp;<strong>95.</strong> Weekends &nbsp;<strong>96.</strong> Social Media &nbsp;<strong>97.</strong> Memory &nbsp;<strong>98.</strong> Celebrity &nbsp;<strong>99.</strong> Helping Others &nbsp;<strong>100.</strong> Noise &nbsp;<strong>101.</strong> Geography &nbsp;<strong>102.</strong> Fixing Things &nbsp;<strong>103.</strong> Favorite Day &nbsp;<strong>104.</strong> Wild Animals &nbsp;<strong>105.</strong> Public Transportation &nbsp;<strong>106.</strong> Talent &nbsp;<strong>107.</strong> Sitting Down &nbsp;<strong>108.</strong> Meeting Places &nbsp;<strong>109.</strong> Computers &nbsp;<strong>110.</strong> Boring Things &nbsp;<strong>111.</strong> Films/Cinema &nbsp;<strong>112.</strong> Pets and Animals &nbsp;<strong>113.</strong> Shoes &nbsp;<strong>114.</strong> Apps &nbsp;<strong>115.</strong> Getting Lost &nbsp;<strong>116.</strong> Flowers &nbsp;<strong>117.</strong> Special Costumes &nbsp;<strong>118.</strong> Car Trip &nbsp;<strong>119.</strong> Primary School &nbsp;<strong>120.</strong> New Year &nbsp;<strong>121.</strong> Trees &nbsp;<strong>122.</strong> Farming &nbsp;<strong>123.</strong> Home Country &nbsp;<strong>124.</strong> Reading &nbsp;<strong>125.</strong> New Activities &nbsp;<strong>126.</strong> Text Messaging &nbsp;<strong>127.</strong> Picnic &nbsp;<strong>128.</strong> Meeting New People &nbsp;<strong>129.</strong> Tidiness &nbsp;<strong>130.</strong> Shopping &nbsp;<strong>131.</strong> Newspaper &amp; Magazine &nbsp;<strong>132.</strong> Jokes and Comedies &nbsp;<strong>133.</strong> List &nbsp;<strong>134.</strong> Recycle &nbsp;<strong>135.</strong> Clothes and Fashion &nbsp;<strong>136.</strong> Getting Up Early &nbsp;<strong>137.</strong> Window View &nbsp;<strong>138.</strong> Taking Rest &nbsp;<strong>139.</strong> Furniture &nbsp;<strong>140.</strong> Decoration &nbsp;<strong>141.</strong> Feel Happy &nbsp;<strong>142.</strong> Environmental Protection &nbsp;<strong>143.</strong> Wallet &nbsp;<strong>144.</strong> Relax &nbsp;<strong>145.</strong> Barbecue &nbsp;<strong>146.</strong> Concentration &nbsp;<strong>147.</strong> Public Gardens and Parks &nbsp;<strong>148.</strong> Headphones &nbsp;<strong>149.</strong> Spending Time with Others &nbsp;<strong>150.</strong> Collecting Things &nbsp;<strong>151.</strong> Evening Time &nbsp;<strong>152.</strong> Old Buildings &nbsp;<strong>153.</strong> Age &nbsp;<strong>154.</strong> Water Sports &nbsp;<strong>155.</strong> Break &nbsp;<strong>156.</strong> Smile.
+            </p>
+          </div>
+        `,
+        audioText: "Content. One: IELTS Speaking Band 5 to 9. Two: Speaking Part 1 Tips. Three: The List of Starters and Signposting Phrases. Four: Gap Fillers in Speaking. Five: 50 Common Idiomatic Expressions for IELTS Speaking. Six: IELTS Speaking Part 1, 156 Topics with sample answers: Work or Study, Home and Accommodation, Borrowing and Lending, Artificial Intelligence, Text Messages, Being Busy, Puzzles, Courtesy, Plans, Spare Time, Hometown, Teamwork, Challenges, Plants, Morning Routine, Science, Holidays, Language, Colors, Crowded Place, Chatting, Musical Instruments, Gifts, Friends, Bags, Technology, Housework and Cooking, Watch, Sports, Books, Mirrors, Birthday, Singing, Music, School, Rain, Dream, Health, Ice Cream, Films, Robots, Tea and Coffee, Clothing, Maps, Running, Advertisement, Losing Things, Cake, Video Games, Breakfast, Library, Weather, Small Business, News, Internet, Childhood Memory, Transport, Making Friends, Teachers, Art, Writing, Weekends, Social Media, Memory, Helping Others, Noise, Public Transportation, Computers, Pets, Flowers, Primary School, Trees, Farming, Reading, Shopping, Recycle, Early Rising, Furniture, Parks, Headphones, Old Buildings, Water Sports, Break, and Smile.",
       },
       {
-        type: "image",
-        src: "./assets/speaking/page-2.png",
+        type: "html",
         label: "Page 2 — Part 2 & 3 Cue Cards (1–37)",
-        audioText: "Section Seven: Speaking Part 2 and 3 Tips and Tricks. Section Eight: How to Start Part 2 Answers, 86 Examples. Section Nine: IELTS Speaking Part 2 and 3 Cue Cards 1 to 37. Topics include: a time when someone gave you something you really wanted, a famous person you would like to meet, an intelligent person you know, an article on health, a beautiful sky, a plan made with many people, a photo you are proud of, a skill you can teach, a person who inspired you, a goal you tried to achieve, a quiet place, an important river or event, and an ambition you have not achieved.",
+        html: `
+          <div class="html-book-page">
+            <h2>PART 2 &amp; 3 CUE CARDS (1–37)</h2>
+            <ul class="toc-row-list">
+              <li><span>VII. Speaking Part 2 &amp; 3 Tips and Tricks</span><span>260</span></li>
+              <li><span>VIII. How to Start Part 2 Answers (86 Examples)</span><span>260</span></li>
+              <li><span>IX. IELTS Speaking Part 2 &amp; 3 (Cue Cards 86: Sample Answers)</span><span>267</span></li>
+            </ul>
+            <ol class="cue-card-list">
+              <li><strong>1.</strong> Describe a time when someone gave you something that you really wanted.</li>
+              <li><strong>2.</strong> Describe a famous person you would like to meet.</li>
+              <li><strong>3.</strong> Describe an intelligent person you know.</li>
+              <li><strong>4.</strong> Describe an article on health you read in a magazine or on the Internet.</li>
+              <li><strong>5.</strong> Describe a beautiful sky you enjoyed seeing.</li>
+              <li><strong>6.</strong> Describe a time when you made a plan to do an activity with a lot of people.</li>
+              <li><strong>7.</strong> Describe a photo you took that you are proud of.</li>
+              <li><strong>8.</strong> Describe an object that you think is beautiful.</li>
+              <li><strong>9.</strong> Describe something you had to share with others.</li>
+              <li><strong>10.</strong> Describe an advertisement which introduced a product you have seen.</li>
+              <li><strong>11.</strong> Describe a friend you know from your childhood.</li>
+              <li><strong>12.</strong> Describe a person who inspired you to do something interesting.</li>
+              <li><strong>13.</strong> Describe a skill that you can teach other people.</li>
+              <li><strong>14.</strong> Describe a time you saw children behave badly in public.</li>
+              <li><strong>15.</strong> Describe a person who persuaded you to do something.</li>
+              <li><strong>16.</strong> Describe a person who likes to grow plants.</li>
+              <li><strong>17.</strong> Describe a time when you received money as a gift.</li>
+              <li><strong>18.</strong> Describe an unusual but interesting building you would like to visit.</li>
+              <li><strong>19.</strong> Describe a person who shows his/her feelings very openly.</li>
+              <li><strong>20.</strong> Describe a goal you set that you tried your best to achieve.</li>
+              <li><strong>21.</strong> Describe an impressive talk/conversation you had that you remember well.</li>
+              <li><strong>22.</strong> Describe a photo that you enjoy looking at.</li>
+              <li><strong>23.</strong> Describe a disagreement you had with someone.</li>
+              <li><strong>24.</strong> Describe a person you disliked at first but ended up being friends with.</li>
+              <li><strong>25.</strong> Describe a time when you were stuck in a traffic jam.</li>
+              <li><strong>26.</strong> Describe a quiet place you like to go.</li>
+              <li><strong>27.</strong> Describe something that surprised you and made you happy.</li>
+              <li><strong>28.</strong> Describe a family member who you want to work with in the future.</li>
+              <li><strong>29.</strong> Describe a special day out that cost you little money / didn't cost you much.</li>
+              <li><strong>30.</strong> Describe an occasion when you lost something in public.</li>
+              <li><strong>31.</strong> Describe a job that one of your grandparents did.</li>
+              <li><strong>32.</strong> Describe something you do to keep fit and healthy.</li>
+              <li><strong>33.</strong> Describe a popular/well-known person in your country.</li>
+              <li><strong>34.</strong> Describe an occasion when someone gave you positive advice or suggestions about your work/study.</li>
+              <li><strong>35.</strong> Describe an interesting neighbor.</li>
+              <li><strong>36.</strong> Describe an important event you celebrated.</li>
+              <li><strong>37.</strong> Describe an ambition that you haven't achieved.</li>
+            </ol>
+          </div>
+        `,
+        audioText: "Speaking Part 2 and 3 Cue Cards 1 to 37. 1: Describe a time when someone gave you something you really wanted. 2: Describe a famous person you would like to meet. 3: Describe an intelligent person you know. 4: Describe an article on health you read. 5: Describe a beautiful sky you enjoyed seeing. 6: Describe a plan to do an activity with many people. 7: Describe a photo you are proud of. 8: Describe a beautiful object. 9: Describe something you shared. 10: Describe an advertisement. 11: Describe a childhood friend. 12: Describe a person who inspired you. 13: Describe a skill you can teach. 14: Describe children behaving badly. 15: Describe someone who persuaded you. 16: Describe a person who grows plants. 17: Describe receiving money as a gift. 18: Describe an interesting building. 19: Describe a person who shows feelings openly. 20: Describe a goal you tried to achieve. 21: Describe an impressive conversation. 22: Describe a photo you enjoy looking at. 23: Describe a disagreement. 24: Describe someone you ended up being friends with. 25: Describe being stuck in a traffic jam. 26: Describe a quiet place. 27: Describe something that surprised you. 28: Describe a family member you want to work with. 29: Describe a special low-cost day out. 30: Describe losing something in public. 31: Describe a grandparent's job. 32: Describe something you do to keep fit. 33: Describe a popular person in your country. 34: Describe positive advice you received. 35: Describe an interesting neighbor. 36: Describe an important event you celebrated. 37: Describe an ambition you haven't achieved.",
       },
       {
-        type: "image",
-        src: "./assets/speaking/page-3.png",
+        type: "html",
         label: "Page 3 — Part 2 & 3 Cue Cards (38–76)",
-        audioText: "IELTS Speaking Cue Cards 38 to 76. Topics include: organizing a happy event successfully, something that helps you concentrate, a traditional product in Bangladesh, an invention that changed the world, an interesting discussion with a friend, learning another language, a song you like, a skill learned from older people, something you cannot live without, a course that impressed you, a movie you watched recently, a prize you received, a difficult challenge, an ideal place to stay, a crowded place, a city you think is interesting, a river or lake in your country, good service in a store, and a public park or garden.",
+        html: `
+          <div class="html-book-page">
+            <h2>PART 2 &amp; 3 CUE CARDS (38–76)</h2>
+            <ol class="cue-card-list">
+              <li><strong>38.</strong> Describe a time when you organized a happy event successfully.</li>
+              <li><strong>39.</strong> Describe something you do that can help you concentrate on work/study.</li>
+              <li><strong>40.</strong> Describe a traditional product in your country (Bangladesh).</li>
+              <li><strong>41.</strong> Describe an invention that has changed the world in a positive way.</li>
+              <li><strong>42.</strong> Describe a time when you were busy.</li>
+              <li><strong>43.</strong> Describe an interesting discussion you had with your friend.</li>
+              <li><strong>44.</strong> Describe a thing you did to learn another language.</li>
+              <li><strong>45.</strong> Describe an interesting song that you like.</li>
+              <li><strong>46.</strong> Describe a special cake you received from others.</li>
+              <li><strong>47.</strong> Describe someone you really like to spend time with.</li>
+              <li><strong>48.</strong> Describe a skill that you learned from older people.</li>
+              <li><strong>49.</strong> Describe the longest walk you have ever had.</li>
+              <li><strong>50.</strong> Describe something that you can't live without (not a computer/phone).</li>
+              <li><strong>51.</strong> Describe a course that impressed you a lot.</li>
+              <li><strong>52.</strong> Describe something that was broken in your home and then repaired.</li>
+              <li><strong>53.</strong> Describe a movie you watched recently.</li>
+              <li><strong>54.</strong> Describe a person who likes to make things by hand (e.g., toys, furniture).</li>
+              <li><strong>55.</strong> Describe an online video in which you learned something new.</li>
+              <li><strong>56.</strong> Describe a prize you have received recently (e.g., money, something valuable, a medal).</li>
+              <li><strong>57.</strong> Describe a challenge you faced that you thought was rather difficult.</li>
+              <li><strong>58.</strong> Describe an ideal and perfect place where you would like to stay (e.g., a house, an apartment).</li>
+              <li><strong>59.</strong> Describe a crowded place you have visited.</li>
+              <li><strong>60.</strong> Describe a person who has strong opinions.</li>
+              <li><strong>61.</strong> Describe a time that you showed something new to others.</li>
+              <li><strong>62.</strong> Describe an occasion when you helped a family member/relative with something.</li>
+              <li><strong>63.</strong> Describe a toy you liked in your childhood.</li>
+              <li><strong>64.</strong> Describe a story someone told you and you remember.</li>
+              <li><strong>65.</strong> Describe a city that you think is very interesting or famous.</li>
+              <li><strong>66.</strong> Describe a rule you dislike and would like to change in the future.</li>
+              <li><strong>67.</strong> Describe a person who you follow on social media.</li>
+              <li><strong>68.</strong> Describe an item of clothing that someone gave you.</li>
+              <li><strong>69.</strong> Describe a time you visited a new place.</li>
+              <li><strong>70.</strong> Describe a gift you would like to buy for your friend.</li>
+              <li><strong>71.</strong> Describe an important river or lake in your country.</li>
+              <li><strong>72.</strong> Describe an old friend you had lost touch with and got in contact with again.</li>
+              <li><strong>73.</strong> Describe a time when you received good service in a shop/store.</li>
+              <li><strong>74.</strong> Describe a public park or garden.</li>
+              <li><strong>75.</strong> Describe someone else's room you enjoy spending time in.</li>
+              <li><strong>76.</strong> Describe a place in your city you have been to where you can see wildlife (e.g., animals, birds, insects, plants).</li>
+            </ol>
+          </div>
+        `,
+        audioText: "Speaking Part 2 and 3 Cue Cards 38 to 76. 38: Organizing a happy event. 39: Helping you concentrate on work or study. 40: A traditional product in Bangladesh. 41: An invention that changed the world positively. 42: A time you were busy. 43: An interesting discussion with a friend. 44: Learning another language. 45: An interesting song you like. 46: A special cake you received. 47: Someone you like spending time with. 48: A skill learned from older people. 49: The longest walk you had. 50: Something you can't live without. 51: A course that impressed you. 52: Something broken and repaired. 53: A movie watched recently. 54: Someone who makes things by hand. 55: An online video where you learned something new. 56: A prize received recently. 57: A difficult challenge. 58: An ideal place to stay. 59: A crowded place. 60: A person with strong opinions. 61: Showing something new to others. 62: Helping a family member. 63: A childhood toy. 64: A story you remember. 65: An interesting or famous city. 66: A rule you dislike. 67: Someone you follow on social media. 68: An item of clothing given to you. 69: Visiting a new place. 70: A gift for your friend. 71: An important river or lake. 72: Reconnecting with an old friend. 73: Good service in a shop. 74: A public park or garden. 75: Someone else's room you enjoy. 76: A place in your city to see wildlife.",
       },
       {
-        type: "image",
-        src: "./assets/speaking/page-4.png",
+        type: "html",
         label: "Page 4 — Part 2 & 3 Cue Cards (77–86)",
-        audioText: "IELTS Speaking Cue Cards 77 to 86. 77: Describe a new development in your country or area. 78: Describe a place in your hometown that is different from other places. 79: Describe a place where you would like to learn about the culture. 80: Describe a party that you enjoyed. 81: Describe a person who likes to read a lot. 82: Describe a time when someone asked for your opinion. 83: Describe an old person you know who has had an interesting life. 84: Describe a positive change you made in your daily routine. 85: Describe a person who chose a career in the medical field. 86: Describe a time when you lost an important and valuable item.",
+        html: `
+          <div class="html-book-page">
+            <h2>PART 2 &amp; 3 CUE CARDS (77–86)</h2>
+            <ol class="cue-card-list">
+              <li><strong>77.</strong> Describe a new development in your country or the area where you live (e.g., shopping center, park, etc.).</li>
+              <li><strong>78.</strong> Describe a place in your hometown/city that is different from other places and that you enjoy visiting with your parents/friends.</li>
+              <li><strong>79.</strong> Describe a place that you would like to learn the culture there (e.g., a library, museum, theatre).</li>
+              <li><strong>80.</strong> Describe a party that you enjoyed.</li>
+              <li><strong>81.</strong> Describe a person who likes to read a lot.</li>
+              <li><strong>82.</strong> Describe a time when someone asked for your opinion.</li>
+              <li><strong>83.</strong> Describe an old person you know who has had an interesting life.</li>
+              <li><strong>84.</strong> Describe a positive change that you have made recently in your daily routine.</li>
+              <li><strong>85.</strong> Describe a person you know who has chosen a career in the medical field (e.g., a doctor, a nurse).</li>
+              <li><strong>86.</strong> Describe a time when you lost an important and valuable item.</li>
+            </ol>
+          </div>
+        `,
+        audioText: "Speaking Part 2 and 3 Cue Cards 77 to 86. 77: Describe a new development in your country or area. 78: Describe a unique place in your hometown you enjoy visiting. 79: Describe a place to learn about culture such as a library, museum, or theatre. 80: Describe a party you enjoyed. 81: Describe a person who likes to read a lot. 82: Describe a time when someone asked for your opinion. 83: Describe an old person who has had an interesting life. 84: Describe a positive change in your daily routine. 85: Describe a person who chose a career in the medical field. 86: Describe a time when you lost an important and valuable item.",
       },
     ];
 
@@ -447,6 +648,8 @@
           </div>
           <div class="page-caption">${p.label}</div>
         `;
+      } else if (p.type === "html") {
+        sheet.innerHTML = `${p.html}<div class="page-caption">${p.label}</div>`;
       } else {
         sheet.innerHTML = `
           <img src="${p.src}" alt="${p.label}" />
