@@ -753,6 +753,94 @@
       color: #1d4ed8;
       white-space: nowrap;
     }
+
+    /* User Wallet Pill & Modal */
+    .wallet-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid #f59e0b;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      color: #78350f;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.22);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .wallet-pill:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.34);
+    }
+
+    .wallet-bdt {
+      color: #065f46;
+      background: #d1fae5;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .tutor-box {
+      margin: 16px 0;
+      padding: 16px 20px;
+      border-radius: 10px;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-left: 5px solid #16a34a;
+      font-family: "Inter", sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      color: #14532d;
+    }
+
+    .bn-script {
+      margin: 12px 0;
+      padding: 14px 18px;
+      border-radius: 10px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid #2563eb;
+      font-family: "Inter", sans-serif;
+      font-size: 17px;
+      line-height: 1.75;
+      color: #1e3a8a;
+    }
+
+    .wallet-stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .wallet-stat-card {
+      padding: 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      text-align: center;
+    }
+
+    .wallet-stat-card strong {
+      display: block;
+      font-size: 20px;
+      color: #0f172a;
+      margin-top: 2px;
+    }
+
+    .wallet-rules-list {
+      margin: 10px 0 0 18px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #334155;
+    }
   </style>
 </head>
 <body oncontextmenu="return false;">
@@ -786,6 +874,11 @@
       <span class="audio-status" id="audioStatusText">Ready</span>
     </div>
 
+    <button type="button" id="walletBtn" class="wallet-pill" title="Open Wallet & Earning Rules">
+      💰 <span id="walletPtsText">0.0000 pts</span>
+      <span id="walletBdtText" class="wallet-bdt">BDT 0.00 TK</span>
+    </button>
+
     <button type="button" id="nextPageBtn" class="reader-btn reader-btn-primary">Next ›</button>
   </header>
 
@@ -808,11 +901,48 @@
     </div>
   </div>
 
+  <!-- User Wallet Modal -->
+  <div id="walletOverlay" class="contents-overlay hidden">
+    <div class="contents-card" style="max-width:520px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;">💰 Student Wallet &amp; Rewards</h3>
+        <button type="button" id="closeWalletBtn" class="reader-btn" style="padding:5px 12px;">✕</button>
+      </div>
+      <div class="wallet-stat-grid">
+        <div class="wallet-stat-card">
+          <span style="font-size:12px;font-weight:700;color:#64748b;">TOTAL POINTS</span>
+          <strong id="modalWalletPts">0.0000</strong>
+        </div>
+        <div class="wallet-stat-card" style="background:#f0fdf4;border-color:#86efac;">
+          <span style="font-size:12px;font-weight:700;color:#15803d;">VALUE (1000 pts = 100 TK)</span>
+          <strong id="modalWalletBdt" style="color:#065f46;">BDT 0.00 TK</strong>
+        </div>
+        <div class="wallet-stat-card">
+          <span style="font-size:12px;font-weight:700;color:#64748b;">PAGES COMPLETED</span>
+          <strong id="modalPagesEarned">0</strong>
+        </div>
+        <div class="wallet-stat-card" style="background:#fef2f2;border-color:#fecaca;">
+          <span style="font-size:12px;font-weight:700;color:#b91c1c;">FAST-FLIP PENALTIES</span>
+          <strong id="modalPenalties" style="color:#dc2626;">0</strong>
+        </div>
+      </div>
+      <div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:10px;padding:12px 14px;margin-top:8px;">
+        <strong style="font-size:13.5px;color:#78350f;">How to Earn &amp; Protect Points (নিয়মাবলী):</strong>
+        <ul class="wallet-rules-list">
+          <li><strong>Reading Books:</strong> Complete each page at a normal pace (≥ 4 sec) = <strong>+0.0010 pts</strong>.</li>
+          <li><strong>Conversion Rate:</strong> <strong>1,000 points = BDT 100 TK</strong> (<code>1 pt = 0.10 TK</code>).</li>
+          <li><strong>Too-Fast Penalty:</strong> Flipping faster than 4 sec = <strong>−0.0010 pts deducted</strong> + warning!</li>
+          <li><strong>Practice Exams &amp; Other Exams:</strong> Standard exam rules apply — earn bonus points for passing (80%+), completing Practice Drills, Additional Practice, Model Tests &amp; Cambridge CBT Sets.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
   <script>
     const BOOKS = {
       speaking: {
         title: "SPEAKING",
-        subtitle: "Complete Pro Master Book • Pages 1–12 • British RP Edition",
+        subtitle: "Complete Pro Master Book • Pages 1–13 • EN + বাংলা Tutor Edition",
         theme: "theme-speaking",
         pages: [
           {
@@ -841,34 +971,67 @@
           },
           {
             type: "html",
-            label: "Page 3 — Master Content Index (Serially Numbered 1–12)",
+            label: "Page 3 — Master Content Index (Serially Numbered 1–13)",
             html: `
               <div class="html-book-page">
                 <h2>CONTENT INDEX</h2>
                 <div class="book-callout">
-                  <strong>Tap any row below</strong> to jump straight to that exact page! Every page number is serially matched from <strong>Page 1</strong> to <strong>Page 12</strong>.
+                  <strong>Tap any row below</strong> to jump straight to that exact page! <em>(যেকোনো চ্যাপ্টারে ক্লিক করলেই সরাসরি সেই পেজে চলে যাবেন — সিরিয়াল ১ থেকে ১৩)</em>
                 </div>
                 <ul class="toc-row-list">
                   <li class="toc-clickable" data-goto-idx="0"><span>1. Cover Page — IELTS SPEAKING by MD HOSSAIN</span><span>1</span></li>
-                  <li class="toc-clickable" data-goto-idx="1"><span>2. Dedication (Late Mother &amp; Daughter)</span><span>2</span></li>
-                  <li class="toc-clickable" data-goto-idx="2"><span>3. Master Content Index (Serial Pages 1–12)</span><span>3</span></li>
-                  <li class="toc-clickable" data-goto-idx="3"><span>4. Test Format, Timing &amp; 4 Examiner Pillars (Graphic)</span><span>4</span></li>
-                  <li class="toc-clickable" data-goto-idx="4"><span>5. Band 5 to 9 Roadmap (খাঁটি বাংলায়), Starters &amp; Fillers</span><span>5</span></li>
-                  <li class="toc-clickable" data-goto-idx="5"><span>6. IELTS Speaking Part 1 — All 156 Topics</span><span>6</span></li>
-                  <li class="toc-clickable" data-goto-idx="6"><span>7. Part 2 Cue Cards (1–43) &amp; 1-Min Prep Timeline</span><span>7</span></li>
-                  <li class="toc-clickable" data-goto-idx="7"><span>8. Part 2 Cue Cards (44–86) &amp; Part 3 AREA Framework</span><span>8</span></li>
-                  <li class="toc-clickable" data-goto-idx="8"><span>9. British RP Phonetics &amp; Pronunciation Lab (UK IPA)</span><span>9</span></li>
-                  <li class="toc-clickable" data-goto-idx="9"><span>10. Essential IELTS Contractions (British RP + Rule)</span><span>10</span></li>
-                  <li class="toc-clickable" data-goto-idx="10"><span>11. Band 8+ Grammar &amp; 20-Theme Vocabulary Upgrades</span><span>11</span></li>
-                  <li class="toc-clickable" data-goto-idx="11"><span>12. 30-Day Intensive Speaking Plan &amp; Self-Audit</span><span>12</span></li>
+                  <li class="toc-clickable" data-goto-idx="1"><span>2. Dedication (Late Mother &amp; Late Daughter)</span><span>2</span></li>
+                  <li class="toc-clickable" data-goto-idx="2"><span>3. Master Content Index (Serial Pages 1–13)</span><span>3</span></li>
+                  <li class="toc-clickable" data-goto-idx="3"><span>4. How to Use This Book &amp; 30-Day Quick Start (EN + বাংলা)</span><span>4</span></li>
+                  <li class="toc-clickable" data-goto-idx="4"><span>5. IELTS Speaking Test Format &amp; Timing — Full Tutor Guide</span><span>5</span></li>
+                  <li class="toc-clickable" data-goto-idx="5"><span>6. Band 5 to 9 Roadmap (খাঁটি বাংলায়), Starters &amp; Fillers</span><span>6</span></li>
+                  <li class="toc-clickable" data-goto-idx="6"><span>7. IELTS Speaking Part 1 — All 156 Topics</span><span>7</span></li>
+                  <li class="toc-clickable" data-goto-idx="7"><span>8. Part 2 Cue Cards (1–43) &amp; 1-Min Prep Timeline</span><span>8</span></li>
+                  <li class="toc-clickable" data-goto-idx="8"><span>9. Part 2 Cue Cards (44–86) &amp; Part 3 AREA Framework</span><span>9</span></li>
+                  <li class="toc-clickable" data-goto-idx="9"><span>10. British RP Phonetics &amp; Pronunciation Lab (UK IPA)</span><span>10</span></li>
+                  <li class="toc-clickable" data-goto-idx="10"><span>11. Essential IELTS Contractions (British RP + Rule)</span><span>11</span></li>
+                  <li class="toc-clickable" data-goto-idx="11"><span>12. Band 8+ Grammar &amp; 20-Theme Vocabulary Upgrades</span><span>12</span></li>
+                  <li class="toc-clickable" data-goto-idx="12"><span>13. 30-Day Intensive Speaking Plan &amp; Wallet Rules</span><span>13</span></li>
                 </ul>
               </div>
             `,
-            audioText: "Page 3. Master Content Index, serially numbered from page 1 to page 12. Cover, Dedication, Content Index, Test Format and 4 Examiner Pillars, Band 5 to 9 Roadmap in Bangla, Part 1 156 Topics, Part 2 Cue Cards 1 to 43, Cue Cards 44 to 86 and AREA Framework, British RP Phonetics, Essential Contractions, Band 8 plus Grammar and Vocabulary, and the 30-Day Intensive Speaking Plan.",
+            audioText: "Page 3. Master Content Index, serially numbered from page 1 to page 13.",
           },
           {
             type: "html",
-            label: "Page 4 — Test Format, Timing & 4 Examiner Pillars",
+            label: "Page 4 — How to Use This Book & 30-Day Quick Start (EN + বাংলা)",
+            html: `
+              <div class="html-book-page">
+                <h2>HOW TO USE THIS BOOK &amp; 30-DAY QUICK START</h2>
+                <div class="bn-script">
+                  <strong>বাংলা ভূমিকা (Welcome Note):</strong> এই বইটি এমনভাবে তৈরি করা হয়েছে যাতে একজন <strong>শিক্ষার্থী নিজে নিজেই (Self-Study)</strong> পড়তে পারে এবং একজন <strong>শিক্ষক (Tutor) সরাসরি ক্লাসে</strong> এই বই থেকেই IELTS Speaking শেখাতে পারেন। প্রতিটি পেজ ধীরে ও মনোযোগ সহকারে পড়লে আপনার <strong>Wallet-এ +0.0010 Points</strong> যোগ হবে (<strong>1,000 Points = BDT 100 TK</strong>)।
+                </div>
+                <div class="tutor-box">
+                  <strong>👨‍🏫 Tutor Teaching Script (ক্লাসে পড়ানোর নিয়ম):</strong><br />
+                  1. <strong>Warm-up (5 min):</strong> Ask 3 Part-1 questions aloud from Page 7.<br />
+                  2. <strong>Phonetics Drill (5 min):</strong> Read 5 contractions from Page 11 in <em>British RP</em> using <strong>🔊 Listen (3×)</strong>.<br />
+                  3. <strong>Main Practice (15 min):</strong> Assign 1 Cue Card (Page 8–9) with strict <strong>1-minute prep + 2-minute talk</strong>.<br />
+                  4. <strong>Feedback &amp; Upgrade (5 min):</strong> Fix 2 pronunciation/grammar slips and upgrade 3 words using Page 12.
+                </div>
+                <table class="book-table">
+                  <thead><tr><th>Daily Step</th><th>Time</th><th>English + বাংলা Action</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Step 1: Listen &amp; Shadow</strong></td><td>10 min</td><td>Play <strong>🔊 Listen (3×)</strong> and repeat aloud — <em>ব্রিটিশ উচ্চারণে জোরে জোরে অনুশীলন করুন।</em></td></tr>
+                    <tr><td><strong>Step 2: Read Slowly</strong></td><td>15 min</td><td>Never rush! Stay ≥ 4s per page — <em>তাড়াহুড়া করলে Wallet থেকে পয়েন্ট কাটা যাবে!</em></td></tr>
+                    <tr><td><strong>Step 3: Record Voice</strong></td><td>10 min</td><td>Record 1 Cue Card on phone — <em>নিজের রেকর্ড শুনে ভুলগুলো নিজেই ধরুন।</em></td></tr>
+                    <tr><td><strong>Step 4: Practice Exam</strong></td><td>15 min</td><td>Sit for portal quizzes — <em>পরীক্ষায় পাস করে অতিরিক্ত Wallet পয়েন্ট জিতুন।</em></td></tr>
+                  </tbody>
+                </table>
+                <div class="book-callout">
+                  <strong>30-Day Quick Start Formula:</strong> Week 1 → Sounds &amp; Part 1 | Week 2 → Cue Cards 1–43 | Week 3 → Cue Cards 44–86 &amp; Part 3 | Week 4 → Full Timed Mock Tests. <em>(প্রতিদিন মাত্র ৫০ মিনিট নিয়মিত চর্চা করলেই Band 7.5–8.5+ সম্ভব!)</em>
+                </div>
+              </div>
+            `,
+            audioText: "Page 4. How to use this book and 30-day quick start. This book is written in English and Bangla so both students and tutors can use it directly. Read every page steadily to earn 0.0010 points in your wallet.",
+          },
+          {
+            type: "html",
+            label: "Page 5 — IELTS Speaking Test Format & Timing (Full Tutor Guide)",
             html: `
               <div class="html-book-page">
                 <h2>TEST FORMAT &amp; SCORING PILLARS</h2>
@@ -925,7 +1088,7 @@
           },
           {
             type: "html",
-            label: "Page 5 — Band 5 to 9 Roadmap (খাঁটি বাংলায়), Starters & Fillers",
+            label: "Page 6 — Band 5 to 9 Roadmap (খাঁটি বাংলায়), Starters & Fillers",
             html: `
               <div class="html-book-page">
                 <h2>BAND 5 TO 9 ROADMAP (খাঁটি বাংলায়)</h2>
@@ -963,7 +1126,7 @@
           },
           {
             type: "html",
-            label: "Page 6 — IELTS Speaking Part 1 (All 156 Topics)",
+            label: "Page 7 — IELTS Speaking Part 1 (All 156 Topics)",
             html: `
               <div class="html-book-page">
                 <h2>PART 1 — ALL 156 TOPICS</h2>
@@ -979,7 +1142,7 @@
           },
           {
             type: "html",
-            label: "Page 7 — Part 2 Cue Cards (1–43) & 1-Min Prep Timeline",
+            label: "Page 8 — Part 2 Cue Cards (1–43) & 1-Min Prep Timeline",
             html: `
               <div class="html-book-page">
                 <h2>PART 2 CUE CARDS (1–43)</h2>
@@ -1046,7 +1209,7 @@
           },
           {
             type: "html",
-            label: "Page 8 — Part 2 Cue Cards (44–86) & Part 3 AREA Framework",
+            label: "Page 9 — Part 2 Cue Cards (44–86) & Part 3 AREA Framework",
             html: `
               <div class="html-book-page">
                 <h2>PART 2 (44–86) &amp; PART 3 AREA</h2>
@@ -1121,7 +1284,7 @@
           },
           {
             type: "html",
-            label: "Page 9 — British RP Phonetics & Pronunciation Lab (UK IPA)",
+            label: "Page 10 — British RP Phonetics & Pronunciation Lab (UK IPA)",
             html: `
               <div class="html-book-page">
                 <h2>BRITISH RP PHONETICS &amp; PRONUNCIATION</h2>
@@ -1146,7 +1309,7 @@
           },
           {
             type: "html",
-            label: "Page 10 — Essential IELTS Contractions (British RP)",
+            label: "Page 11 — Essential IELTS Contractions (British RP)",
             html: `
               <div class="html-book-page">
                 <h2>ESSENTIAL IELTS CONTRACTIONS (BrE)</h2>
@@ -1178,7 +1341,7 @@
           },
           {
             type: "html",
-            label: "Page 11 — Band 8+ Grammar & High-Band Vocabulary Upgrades",
+            label: "Page 12 — Band 8+ Grammar & High-Band Vocabulary Upgrades",
             html: `
               <div class="html-book-page">
                 <h2>BAND 8+ GRAMMAR &amp; VOCABULARY</h2>
@@ -1208,7 +1371,7 @@
           },
           {
             type: "html",
-            label: "Page 12 — 30-Day Intensive Speaking Plan & Self-Audit",
+            label: "Page 13 — 30-Day Intensive Speaking Plan & Wallet Rules",
             html: `
               <div class="html-book-page">
                 <h2>30-DAY SPEAKING MASTER PLAN</h2>
@@ -1636,14 +1799,15 @@
       { type: "triangle", notes: [783.99, 987.77, 1174.66, 1567.98], step: 0.05, dur: 0.3, gain: 0.19 },
     ];
 
-    function playMotivationalNextSound() {
+    function playMotivationalNextSound(pageIndex) {
       const ctx = getAudioCtx();
       if (!ctx) return;
 
-      let idx = Math.floor(Math.random() * MOTIVATION_SOUNDS.length);
-      if (idx === lastMotivationSoundIdx) {
-        idx = (idx + 1 + Math.floor(Math.random() * (MOTIVATION_SOUNDS.length - 1))) % MOTIVATION_SOUNDS.length;
-      }
+      // Guarantee each page has its own distinct motivational sound signature
+      const idx =
+        typeof pageIndex === "number"
+          ? pageIndex % MOTIVATION_SOUNDS.length
+          : (lastMotivationSoundIdx + 1) % MOTIVATION_SOUNDS.length;
       lastMotivationSoundIdx = idx;
       const m = MOTIVATION_SOUNDS[idx];
       const base = ctx.currentTime + 0.05; // starts just as the paper turn finishes
@@ -1745,7 +1909,7 @@
       }
     }
 
-    function triggerPaceAlert(kind) {
+    function triggerPaceAlert(kind, penaltyApplied = false) {
       const banner = document.getElementById("praiseBanner");
       const titleEl = banner ? banner.querySelector("strong") : null;
       const sub = document.getElementById("praiseSubtitle");
@@ -1754,7 +1918,11 @@
       if (kind === "fast") {
         banner.classList.add("pace-fast");
         if (titleEl) titleEl.textContent = "⚠️ YOU ARE NOT READING PERFECTLY!!!!!!!!!!!!!";
-        if (sub) sub.textContent = "Slow down and read each page carefully before flipping.";
+        if (sub) {
+          sub.textContent = penaltyApplied
+            ? "−0.0010 pts deducted from Wallet! Slow down and read carefully."
+            : "Slow down and read each page carefully before flipping.";
+        }
       } else {
         banner.classList.add("pace-slow");
         if (titleEl) titleEl.textContent = "⏱️ YOU SPEED IS VERY BAD GO FAST !!!";
@@ -1764,6 +1932,90 @@
       playWarningTone(kind);
       clearTimeout(praiseTimer);
       praiseTimer = setTimeout(() => banner.classList.add("hidden"), 5000);
+    }
+
+    // =========================================================================
+    // User Wallet & Points Engine (1 page = +0.0010 pts | 1000 pts = BDT 100 TK)
+    // =========================================================================
+    const WALLET_KEY = "ielts_portal_wallet_v1";
+    const POINTS_PER_PAGE = 0.001;
+    const BDT_PER_POINT = 0.1; // 1000 pts = BDT 100 TK
+
+    function loadWallet() {
+      try {
+        const raw = localStorage.getItem(WALLET_KEY);
+        if (raw) {
+          const w = JSON.parse(raw);
+          return {
+            points: Math.max(0, Number(w.points) || 0),
+            pagesEarned: Number(w.pagesEarned) || 0,
+            penalties: Number(w.penalties) || 0,
+          };
+        }
+      } catch {}
+      return { points: 0, pagesEarned: 0, penalties: 0 };
+    }
+
+    function saveWallet(w) {
+      w.points = Math.max(0, Number(w.points.toFixed(6)));
+      try {
+        localStorage.setItem(WALLET_KEY, JSON.stringify(w));
+      } catch {}
+      updateWalletUI(w);
+    }
+
+    function updateWalletUI(w = loadWallet()) {
+      const bdt = (w.points * BDT_PER_POINT).toFixed(2);
+      const ptsStr = w.points.toFixed(4);
+      const pillPts = document.getElementById("walletPtsText");
+      const pillBdt = document.getElementById("walletBdtText");
+      const mPts = document.getElementById("modalWalletPts");
+      const mBdt = document.getElementById("modalWalletBdt");
+      const mPages = document.getElementById("modalPagesEarned");
+      const mPen = document.getElementById("modalPenalties");
+      if (pillPts) pillPts.textContent = `${ptsStr} pts`;
+      if (pillBdt) pillBdt.textContent = `BDT ${bdt} TK`;
+      if (mPts) mPts.textContent = `${ptsStr} pts`;
+      if (mBdt) mBdt.textContent = `BDT ${bdt} TK`;
+      if (mPages) mPages.textContent = String(w.pagesEarned);
+      if (mPen) mPen.textContent = String(w.penalties);
+    }
+
+    function addPageReward() {
+      const w = loadWallet();
+      w.points += POINTS_PER_PAGE;
+      w.pagesEarned += 1;
+      saveWallet(w);
+    }
+
+    function deductFastPenalty() {
+      const w = loadWallet();
+      const hadPoints = w.points > 0;
+      w.points = Math.max(0, w.points - POINTS_PER_PAGE);
+      w.penalties += 1;
+      saveWallet(w);
+      return hadPoints;
+    }
+
+    window.IELTS_WALLET = { loadWallet, saveWallet, addPageReward, deductFastPenalty };
+    updateWalletUI();
+
+    const walletOverlay = document.getElementById("walletOverlay");
+    const walletBtn = document.getElementById("walletBtn");
+    const closeWalletBtn = document.getElementById("closeWalletBtn");
+    if (walletBtn && walletOverlay) {
+      walletBtn.addEventListener("click", () => {
+        updateWalletUI();
+        walletOverlay.classList.remove("hidden");
+      });
+    }
+    if (closeWalletBtn && walletOverlay) {
+      closeWalletBtn.addEventListener("click", () => walletOverlay.classList.add("hidden"));
+    }
+    if (walletOverlay) {
+      walletOverlay.addEventListener("click", (e) => {
+        if (e.target === walletOverlay) walletOverlay.classList.add("hidden");
+      });
     }
 
     function resetSlowReadTimer(pageObj) {
@@ -1798,10 +2050,14 @@
           timeSpentMs < MIN_READ_TIME_MS;
         if (isTooFast) {
           pagesReadStreak = 0;
-          setTimeout(() => triggerPaceAlert("fast"), 200);
+          const deducted = deductFastPenalty();
+          setTimeout(() => triggerPaceAlert("fast", deducted), 200);
         } else {
           if (currentIdx > prevIdx) {
-            playMotivationalNextSound();
+            playMotivationalNextSound(currentIdx);
+            if (prevPage && prevPage.type !== "cover" && prevPage.type !== "dedication") {
+              addPageReward();
+            }
           }
           pagesReadStreak += 1;
           if (pagesReadStreak > 0 && pagesReadStreak % 3 === 0) {
