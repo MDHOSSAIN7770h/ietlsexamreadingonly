@@ -1671,6 +1671,59 @@ Each object in the JSON array MUST have:
       });
     }
 
+    // Left Sidebar: Cambridge Series Test (Books 21 → 1, 4 sets each)
+    if ($("navCambridgeBtn")) {
+      $("navCambridgeBtn").addEventListener("click", () => {
+        renderCambridgeSeries("");
+        showView("viewCambridge");
+        setActiveSidebarCard("navCambridgeBtn");
+      });
+    }
+    if ($("backFromCambridgeBtn")) {
+      $("backFromCambridgeBtn").addEventListener("click", () => {
+        if (state.learner) {
+          renderCategories();
+          showView("viewCategories");
+        } else {
+          showView("viewRegister");
+        }
+      });
+    }
+    if ($("camSearchInput")) {
+      $("camSearchInput").addEventListener("input", (e) => renderCambridgeSeries(e.target.value));
+    }
+    if ($("closeCamModalBtn")) {
+      $("closeCamModalBtn").addEventListener("click", () => $("camModal").classList.add("hidden"));
+    }
+    if ($("camModal")) {
+      $("camModal").addEventListener("click", (e) => {
+        if (e.target === $("camModal")) $("camModal").classList.add("hidden");
+      });
+    }
+    if ($("cbtExitBtn")) {
+      $("cbtExitBtn").addEventListener("click", exitCambridgeCbt);
+    }
+    if ($("cbtGlossaryBtn")) {
+      $("cbtGlossaryBtn").addEventListener("click", () => {
+        if (activeCamTest) openCamGlossaryModal(activeCamTest);
+      });
+    }
+    if ($("cbtPrevBtn")) {
+      $("cbtPrevBtn").addEventListener("click", () => {
+        if (activeCamIndex > 0) jumpToCamQuestion(activeCamIndex - 1);
+      });
+    }
+    if ($("cbtNextBtn")) {
+      $("cbtNextBtn").addEventListener("click", () => {
+        if (activeCamTest && activeCamIndex < activeCamTest.questions.length - 1) {
+          jumpToCamQuestion(activeCamIndex + 1);
+        }
+      });
+    }
+    if ($("cbtHandInBtn")) {
+      $("cbtHandInBtn").addEventListener("click", () => handInCambridgeCbt(false));
+    }
+
     // Left Sidebar Innovative Button Card Navigation
     const openTrackFromSidebar = (catId, btnId) => {
       if (!state.learner) {
@@ -2292,6 +2345,329 @@ Each object in the JSON array MUST have:
   }
 
   document.addEventListener("DOMContentLoaded", init);
+
+  // ===========================================================================
+  // Cambridge Series Test Engine (Books 21 → 1, 4 CBT Sets Each = 84 Tests)
+  // ===========================================================================
+  let activeCamTest = null;
+  let activeCamAnswers = {};
+  let activeCamIndex = 0;
+  let camTimerInterval = null;
+  let camTimeLeftSec = 15 * 60;
+
+  function findCamTestById(id) {
+    const seriesList = window.CAMBRIDGE_SERIES || [];
+    for (const s of seriesList) {
+      const found = s.tests.find((t) => t.id === id);
+      if (found) return found;
+    }
+    return null;
+  }
+
+  function renderCambridgeSeries(query = "") {
+    const grid = $("camSeriesGrid");
+    const badge = $("camCountBadge");
+    if (!grid) return;
+    const all = window.CAMBRIDGE_SERIES || [];
+    const q = (query || "").trim().toLowerCase();
+
+    const filtered = all.filter((book) => {
+      if (!q) return true;
+      if (book.title.toLowerCase().includes(q) || String(book.number) === q) return true;
+      return book.tests.some((t) => `${t.topic} ${t.passageTitle}`.toLowerCase().includes(q));
+    });
+
+    const totalTests = filtered.reduce((s, b) => s + b.tests.length, 0);
+    if (badge) badge.textContent = `${filtered.length} Books • ${totalTests} Test Sets`;
+
+    grid.innerHTML = filtered
+      .map(
+        (book) => `
+          <div class="cam-book-card">
+            <div class="cam-book-header">
+              <strong style="font-size:19px;">${escapeHtml(book.title)}</strong>
+              <span class="badge ${book.number >= 16 ? "badge-success" : "badge-muted"}">${escapeHtml(book.badge)}</span>
+            </div>
+            <div class="cam-tests-list">
+              ${book.tests
+                .map(
+                  (t) => `
+                    <div class="cam-test-row">
+                      <div style="flex:1;min-width:120px;">
+                        <strong>Test ${t.testNumber}</strong>
+                        <div style="font-size:12px;color:var(--text-muted);">${escapeHtml(t.topic)}</div>
+                      </div>
+                      <div class="cam-test-actions">
+                        <button type="button" class="btn btn-primary btn-sm" style="padding:5px 10px;font-size:12px;" data-cam-start="${escapeHtml(t.id)}">Start CBT</button>
+                        <button type="button" class="btn btn-outline btn-sm" style="padding:5px 8px;font-size:12px;" data-cam-ans="${escapeHtml(t.id)}">Ans</button>
+                        <button type="button" class="btn btn-outline btn-sm" style="padding:5px 8px;font-size:12px;" data-cam-words="${escapeHtml(t.id)}">Words</button>
+                      </div>
+                    </div>
+                  `
+                )
+                .join("")}
+            </div>
+          </div>
+        `
+      )
+      .join("");
+
+    grid.querySelectorAll("[data-cam-start]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const test = findCamTestById(btn.getAttribute("data-cam-start"));
+        if (test) startCambridgeCbt(test);
+      });
+    });
+    grid.querySelectorAll("[data-cam-ans]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const test = findCamTestById(btn.getAttribute("data-cam-ans"));
+        if (test) openCamAnswerSheetModal(test, null);
+      });
+    });
+    grid.querySelectorAll("[data-cam-words]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const test = findCamTestById(btn.getAttribute("data-cam-words"));
+        if (test) openCamGlossaryModal(test);
+      });
+    });
+  }
+
+  function startCambridgeCbt(test) {
+    activeCamTest = test;
+    activeCamAnswers = {};
+    activeCamIndex = 0;
+    camTimeLeftSec = (test.timeMinutes || 15) * 60;
+
+    $("cbtTestTitle").textContent = `IELTS Reading · ${test.title}`;
+    $("cbtPartSubtitle").textContent = test.subtitle || "Read the text and answer questions 1–13.";
+    $("cbtPassageHeading").textContent = test.passageTitle;
+    $("cbtPassageContent").innerHTML = test.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+
+    renderCamQuestions(test);
+    renderCamNumberStrip(test);
+    updateCamTimerUI();
+
+    clearInterval(camTimerInterval);
+    camTimerInterval = setInterval(() => {
+      camTimeLeftSec -= 1;
+      updateCamTimerUI();
+      if (camTimeLeftSec <= 0) {
+        clearInterval(camTimerInterval);
+        handInCambridgeCbt(true);
+      }
+    }, 1000);
+
+    $("camCbtOverlay").classList.remove("hidden");
+    jumpToCamQuestion(0);
+  }
+
+  function updateCamTimerUI() {
+    const el = $("cbtTimerText");
+    if (!el) return;
+    const mins = Math.max(0, Math.floor(camTimeLeftSec / 60));
+    const secs = Math.max(0, camTimeLeftSec % 60);
+    el.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")} left`;
+  }
+
+  function exitCambridgeCbt() {
+    clearInterval(camTimerInterval);
+    $("camCbtOverlay").classList.add("hidden");
+    activeCamTest = null;
+  }
+
+  function renderCamQuestions(test) {
+    const box = $("cbtQuestionsContent");
+    const letters = ["A", "B", "C", "D"];
+    let html = "";
+
+    html += `<div class="cbt-section-header">Questions 1–7 (TRUE / FALSE / NOT GIVEN)</div>
+      <p style="font-size:15px;color:#475569;margin-bottom:12px;">Do the following statements agree with the information given in Reading Passage 1? Choose <strong>TRUE</strong>, <strong>FALSE</strong>, or <strong>NOT GIVEN</strong>.</p>`;
+
+    test.questions.forEach((q, idx) => {
+      if (q.num === 8) {
+        html += `<div class="cbt-section-header">Questions 8–10 (Multiple Choice)</div>`;
+      } else if (q.num === 11) {
+        html += `<div class="cbt-section-header">Questions 11–13 (Sentence Completion — ONE WORD ONLY)</div>`;
+      }
+
+      html += `<div class="cbt-q-block" id="cbt-q-${idx}">
+        <div class="cbt-q-title">${q.num}. ${escapeHtml(q.q)}</div>`;
+
+      if (q.type === "tfng") {
+        ["TRUE", "FALSE", "NOT GIVEN"].forEach((opt) => {
+          html += `<label class="cbt-radio-row">
+            <input type="radio" name="cbt_q_${q.num}" value="${opt}" data-cam-qnum="${q.num}" />
+            <span>${opt}</span>
+          </label>`;
+        });
+      } else if (q.type === "mcq") {
+        (q.options || []).forEach((opt, oIdx) => {
+          const ltr = letters[oIdx] || String(oIdx + 1);
+          html += `<label class="cbt-radio-row">
+            <input type="radio" name="cbt_q_${q.num}" value="${ltr}" data-cam-qnum="${q.num}" />
+            <span><strong>${ltr}.</strong> ${escapeHtml(opt)}</span>
+          </label>`;
+        });
+      } else {
+        html += `<input type="text" placeholder="Type ONE word from the passage…" data-cam-qnum="${q.num}" style="margin-top:6px;max-width:340px;" />`;
+      }
+
+      html += `</div>`;
+    });
+
+    box.innerHTML = html;
+
+    box.querySelectorAll("input").forEach((inp) => {
+      const evtName = inp.type === "text" ? "input" : "change";
+      inp.addEventListener(evtName, () => {
+        const qNum = Number(inp.getAttribute("data-cam-qnum"));
+        activeCamAnswers[qNum] = inp.value.trim();
+        renderCamNumberStrip(test);
+      });
+    });
+  }
+
+  function renderCamNumberStrip(test) {
+    const strip = $("cbtQuestionNums");
+    if (!strip) return;
+    strip.innerHTML = test.questions
+      .map((q, idx) => {
+        const answered = Boolean(activeCamAnswers[q.num]);
+        const active = idx === activeCamIndex;
+        return `<button type="button" class="cbt-num-btn ${answered ? "answered" : ""} ${active ? "active" : ""}" data-cam-jump="${idx}">${q.num}</button>`;
+      })
+      .join("");
+
+    strip.querySelectorAll("[data-cam-jump]").forEach((btn) => {
+      btn.addEventListener("click", () => jumpToCamQuestion(Number(btn.getAttribute("data-cam-jump"))));
+    });
+  }
+
+  function jumpToCamQuestion(idx) {
+    if (!activeCamTest) return;
+    activeCamIndex = idx;
+    document.querySelectorAll(".cbt-q-block").forEach((el) => el.classList.remove("cbt-q-active"));
+    const target = document.getElementById(`cbt-q-${idx}`);
+    if (target) {
+      target.classList.add("cbt-q-active");
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    renderCamNumberStrip(activeCamTest);
+  }
+
+  function handInCambridgeCbt(timedOut = false) {
+    const test = activeCamTest;
+    if (!test) return;
+    clearInterval(camTimerInterval);
+
+    let score = 0;
+    const total = test.questions.length;
+    test.questions.forEach((q) => {
+      const given = (activeCamAnswers[q.num] || "").trim().toLowerCase();
+      const expected = String(q.answer || "").trim().toLowerCase();
+      if (given && given === expected) score += 1;
+    });
+
+    const percent = Math.round((score / total) * 100);
+    const band = typeof estimateIeltsBand === "function" ? estimateIeltsBand(percent) : "6.0";
+    const userAnswersCopy = { ...activeCamAnswers };
+
+    // Close CBT overlay and show full Answer Sheet + Hard Words
+    $("camCbtOverlay").classList.add("hidden");
+    activeCamTest = null;
+
+    openCamAnswerSheetModal(test, { score, total, percent, band, timedOut, userAnswers: userAnswersCopy });
+    showToast(
+      timedOut ? `Time up! Handed in: ${score}/${total} (Band ${band})` : `Handed in! Score: ${score}/${total} (Band ${band})`,
+      percent >= 60 ? "success" : "info"
+    );
+  }
+
+  function openCamAnswerSheetModal(test, resultObj) {
+    $("camModalTitle").textContent = resultObj
+      ? `Answer Sheet — ${test.title}`
+      : `Official Answer Sheet — ${test.title}`;
+    $("camModalSubtitle").textContent = `${test.passageTitle} • ${test.questions.length} Questions`;
+
+    const summaryHtml = resultObj
+      ? `<div class="result-metrics result-metrics-4" style="margin-top:0;">
+          <div class="metric-box"><div class="metric-num">${resultObj.score}/${resultObj.total}</div><div class="metric-lbl">Score</div></div>
+          <div class="metric-box"><div class="metric-num">${resultObj.percent}%</div><div class="metric-lbl">Accuracy</div></div>
+          <div class="metric-box metric-band-box"><div class="metric-num">Band ${resultObj.band}</div><div class="metric-lbl">Estimated Band</div></div>
+          <div class="metric-box"><div class="metric-num">${resultObj.timedOut ? "AUTO" : "DONE"}</div><div class="metric-lbl">Submission</div></div>
+        </div>`
+      : "";
+
+    const rowsHtml = test.questions
+      .map((q) => {
+        const userAns = resultObj ? resultObj.userAnswers[q.num] || "—" : "Practice View";
+        const isCorrect =
+          resultObj && userAns !== "—" && userAns.trim().toLowerCase() === String(q.answer).trim().toLowerCase();
+        return `<tr>
+          <td><strong>${q.num}</strong></td>
+          <td>${escapeHtml(q.q)}</td>
+          ${resultObj ? `<td style="font-weight:700;color:${isCorrect ? "var(--success)" : "var(--danger)"};">${escapeHtml(userAns)}</td>` : ""}
+          <td><strong style="color:var(--primary);">${escapeHtml(String(q.answer).toUpperCase())}</strong></td>
+          <td style="font-size:13px;color:#475569;">${escapeHtml(q.exp || "")}</td>
+        </tr>`;
+      })
+      .join("");
+
+    const glossaryRows = (test.glossary || [])
+      .map(
+        (g) => `<tr>
+          <td><strong>${escapeHtml(g.word)}</strong></td>
+          <td>${escapeHtml(g.en)}</td>
+          <td>${escapeHtml(g.bn)}</td>
+          <td>${escapeHtml(g.syn)}</td>
+        </tr>`
+      )
+      .join("");
+
+    $("camModalBody").innerHTML = `
+      ${summaryHtml}
+      <h4 class="sub-heading">Answer Sheet</h4>
+      <div class="table-wrap" style="margin-bottom:20px;">
+        <table class="data-table">
+          <thead><tr><th>#</th><th>Question</th>${resultObj ? "<th>Your Answer</th>" : ""}<th>Correct Answer</th><th>Explanation</th></tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>
+      <h4 class="sub-heading">Hard Words Meaning (English &amp; Bangla)</h4>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Word</th><th>English Meaning</th><th>Bangla Meaning (বাংলা অর্থ)</th><th>Synonym</th></tr></thead>
+          <tbody>${glossaryRows}</tbody>
+        </table>
+      </div>
+    `;
+
+    $("camModal").classList.remove("hidden");
+  }
+
+  function openCamGlossaryModal(test) {
+    $("camModalTitle").textContent = `Hard Words Meaning — ${test.title}`;
+    $("camModalSubtitle").textContent = `${test.passageTitle} • Key Academic Vocabulary (English & Bangla)`;
+    const rows = (test.glossary || [])
+      .map(
+        (g) => `<tr>
+          <td><strong>${escapeHtml(g.word)}</strong></td>
+          <td>${escapeHtml(g.en)}</td>
+          <td>${escapeHtml(g.bn)}</td>
+          <td>${escapeHtml(g.syn)}</td>
+        </tr>`
+      )
+      .join("");
+    $("camModalBody").innerHTML = `
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Word</th><th>English Meaning</th><th>Bangla Meaning (বাংলা অর্থ)</th><th>Synonym</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    `;
+    $("camModal").classList.remove("hidden");
+  }
 
   // ===========================================================================
   // Anti-Copy, No Right-Click, No Inspect, Screenshot Deterrent & Anti-Bot

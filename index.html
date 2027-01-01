@@ -107,6 +107,15 @@
           </span>
           <span class="nbc-arrow">›</span>
         </button>
+
+        <button type="button" class="nav-btn-card nav-btn-cambridge" id="navCambridgeBtn">
+          <span class="nbc-icon nbc-teal">📖</span>
+          <span class="nbc-copy">
+            <strong>Cambridge Series</strong>
+            <small>Books 21→1 • 4 Sets Each</small>
+          </span>
+          <span class="nbc-arrow">›</span>
+        </button>
       </nav>
 
       <div class="sidebar-group-label" style="margin-top:14px;">App &amp; Management</div>
@@ -490,7 +499,86 @@
         <div id="verifyCertOutput" class="hidden" style="margin-top:20px;"></div>
       </div>
     </section>
+
+    <!-- 8. CAMBRIDGE SERIES BROWSER (21 → 1, 4 SETS EACH = 84 CBT PRACTICE TESTS) -->
+    <section id="viewCambridge" class="view">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Official CBT Practice Template</div>
+          <h2>Cambridge Series Test (Books 21 → 1)</h2>
+          <p class="section-sub">Each book includes <strong>4 practice test sets</strong> (84 total) with split-screen passages, Answer Sheets, and English + Bangla Hard Words meanings.</p>
+        </div>
+        <button id="backFromCambridgeBtn" class="btn btn-outline btn-sm">← Back</button>
+      </div>
+
+      <div class="cam-toolbar">
+        <input type="search" id="camSearchInput" placeholder="Search Cambridge book (e.g. 21, 17, 16, Arctic, Sleep)…" autocomplete="off" />
+        <span class="badge badge-primary" id="camCountBadge">21 Books • 84 Test Sets</span>
+      </div>
+      <div id="camSeriesGrid" class="cam-series-grid"></div>
+      <p class="form-note" style="margin-top:18px;">
+        Note: Passages and question sets use original Cambridge-style IELTS academic practice material matching the official CBT split-screen template.
+      </p>
+    </section>
   </main>
+
+  <!-- 9. FULL-SCREEN CBT SPLIT-SCREEN READING VIEW (EXACT TEMPLATE FROM SCREENSHOT) -->
+  <div id="camCbtOverlay" class="cbt-overlay hidden" role="dialog" aria-modal="true" aria-label="Cambridge Reading CBT">
+    <header class="cbt-topbar">
+      <div>
+        <div class="cbt-title-top">Reading</div>
+        <div class="cbt-subtitle-top" id="cbtTestTitle">IELTS Reading · Cambridge IELTS 16, Test 1</div>
+        <div class="cbt-timer-row">⏱ <span id="cbtTimerText">15:00 left</span></div>
+      </div>
+      <div class="cbt-top-actions">
+        <button type="button" id="cbtGlossaryBtn" class="btn btn-outline btn-sm">📘 Hard Words (EN/BN)</button>
+        <button type="button" id="cbtExitBtn" class="btn btn-outline btn-sm">✕ Exit</button>
+      </div>
+    </header>
+
+    <div class="cbt-part-bar">
+      <strong>Part 1</strong>
+      <span id="cbtPartSubtitle">Read the text and answer questions 1–13.</span>
+    </div>
+
+    <div class="cbt-split-body" id="cbtSplitBody">
+      <!-- Left Scrollable Passage Pane -->
+      <article class="cbt-pane cbt-passage-pane" id="cbtPassagePane">
+        <h2 id="cbtPassageHeading">Passage Title</h2>
+        <div id="cbtPassageContent"></div>
+      </article>
+
+      <!-- Right Scrollable Questions Pane -->
+      <section class="cbt-pane cbt-questions-pane" id="cbtQuestionsPane">
+        <div id="cbtQuestionsContent"></div>
+      </section>
+    </div>
+
+    <!-- Bottom Sticky Numbered Navigator & Hand In Bar -->
+    <footer class="cbt-bottom-bar">
+      <div class="cbt-part-label">Part 1</div>
+      <div class="cbt-q-nums" id="cbtQuestionNums"></div>
+      <div class="cbt-bottom-actions">
+        <button type="button" id="cbtPrevBtn" class="cbt-nav-arrow" aria-label="Previous question">‹</button>
+        <button type="button" id="cbtNextBtn" class="cbt-nav-arrow" aria-label="Next question">›</button>
+        <button type="button" id="cbtHandInBtn" class="btn btn-primary cbt-handin-btn">✓ Hand in Reading</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- CAMBRIDGE ANSWER SHEET & HARD WORDS MODAL -->
+  <div id="camModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-panel modal-panel-wide">
+      <div class="modal-header">
+        <div>
+          <h2 id="camModalTitle">Answer Sheet &amp; Hard Words</h2>
+          <p class="card-subtitle" id="camModalSubtitle"></p>
+        </div>
+        <button type="button" id="closeCamModalBtn" class="btn-icon" aria-label="Close">✕</button>
+      </div>
+      <div id="camModalBody"></div>
+    </div>
+  </div>
   </div>
 
   <!-- ADMIN LOGIN GATE MODAL -->
@@ -1033,6 +1121,7 @@
   </div>
 
   <script src="data.js"></script>
+  <script src="cambridge-data.js"></script>
   <script src="cloud-sync.js"></script>
   <script src="app.js"></script>
 </body>
