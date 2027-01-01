@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS SPEAKING by MD HOSSAIN — Interactive E-Book Reader</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #e9eef5;
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    /* Reader Control Bar (matches user screenshot template) */
+    .reader-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #ffffff;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    .reader-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.16s ease;
+    }
+
+    .reader-btn:hover:not(:disabled) {
+      background: #f1f5f9;
+      border-color: #64748b;
+    }
+
+    .reader-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .reader-btn-primary {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
+    }
+
+    .reader-btn-primary:hover:not(:disabled) {
+      background: #1e40af;
+      border-color: #1e40af;
+    }
+
+    .page-jump-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .page-jump-input {
+      width: 58px;
+      padding: 7px 8px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .zoom-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .zoom-btn {
+      width: 34px;
+      height: 32px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .zoom-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .zoom-label {
+      min-width: 48px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    /* Main Reader Stage */
+    .reader-stage {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 28px 18px 60px;
+      overflow-x: auto;
+    }
+
+    .book-sheet {
+      width: 100%;
+      max-width: 820px;
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow:
+        0 20px 50px rgba(15, 23, 42, 0.16),
+        -4px 0 12px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+      transform-origin: top center;
+      transition: transform 0.2s ease, max-width 0.2s ease;
+    }
+
+    .book-sheet img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #ffffff;
+    }
+
+    /* Cover Page Slide (Page 1) */
+    .cover-slide {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(251, 113, 133, 0.28), transparent 55%),
+        linear-gradient(160deg, #3b0a18 0%, #881337 52%, #240610 100%);
+      color: #ffffff;
+      padding: 56px 38px 46px;
+      text-align: center;
+      min-height: 760px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 6px double #fbbf24;
+    }
+
+    .cover-top {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      color: #fef3c7;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.45);
+      padding-bottom: 12px;
+    }
+
+    .cover-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(42px, 6vw, 66px);
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      margin: 14px 0 6px;
+      text-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .cover-avatar {
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      border: 6px solid #fbbf24;
+      background: #fff;
+      margin: 22px auto;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.48), 0 0 28px rgba(251, 191, 36, 0.35);
+      display: block;
+    }
+
+    .cover-author {
+      font-size: 14px;
+      letter-spacing: 0.18em;
+      color: #fde68a;
+      font-weight: 700;
+    }
+
+    .cover-author strong {
+      display: block;
+      font-size: 28px;
+      color: #fff;
+      letter-spacing: 0.1em;
+      margin-top: 4px;
+    }
+
+    .cover-footer {
+      border-top: 1px solid rgba(251, 191, 36, 0.45);
+      padding-top: 12px;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fef3c7;
+      font-weight: 700;
+    }
+
+    /* Contents Drawer */
+    .contents-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .contents-overlay.hidden { display: none; }
+
+    .contents-card {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 480px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .contents-card h3 {
+      margin-bottom: 12px;
+      font-size: 19px;
+    }
+
+    .toc-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      background: #f8fafc;
+      margin-bottom: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toc-item:hover {
+      background: #eff6ff;
+      border-color: #60a5fa;
+    }
+
+    .page-caption {
+      text-align: center;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      font-size: 13px;
+      font-weight: 600;
+      color: #475569;
+    }
+  </style>
+</head>
+<body oncontextmenu="return false;">
+  <header class="reader-bar">
+    <a href="./books.html" class="reader-btn">← Books</a>
+    <button type="button" id="prevPageBtn" class="reader-btn">‹ Back</button>
+
+    <div class="page-jump-group">
+      <input type="number" id="pageJumpInput" class="page-jump-input" min="1" value="1" aria-label="Page number" />
+      <span>of <strong id="totalPagesText">5</strong></span>
+      <button type="button" id="goPageBtn" class="reader-btn" style="padding:7px 14px;">Go</button>
+    </div>
+
+    <button type="button" id="contentsBtn" class="reader-btn">☰ Contents</button>
+
+    <div class="zoom-group" aria-label="Page size zoom controls">
+      <button type="button" id="zoomOutBtn" class="zoom-btn" title="Reduce page size">−</button>
+      <span class="zoom-label" id="zoomLabel">100%</span>
+      <button type="button" id="zoomInBtn" class="zoom-btn" title="Enlarge page size">+</button>
+    </div>
+
+    <button type="button" id="nextPageBtn" class="reader-btn reader-btn-primary">Next ›</button>
+  </header>
+
+  <main class="reader-stage">
+    <div class="book-sheet" id="bookSheet"></div>
+  </main>
+
+  <div id="contentsOverlay" class="contents-overlay hidden">
+    <div class="contents-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;">Table of Contents</h3>
+        <button type="button" id="closeContentsBtn" class="reader-btn" style="padding:5px 12px;">✕</button>
+      </div>
+      <div id="tocList"></div>
+    </div>
+  </div>
+
+  <script>
+    const PAGES = [
+      {
+        type: "cover",
+        label: "Cover Page — IELTS SPEAKING by MD HOSSAIN",
+      },
+      {
+        type: "image",
+        src: "./assets/speaking/page-1.png",
+        label: "Page 1 — Content & IELTS Speaking Part 1 (156 Topics)",
+      },
+      {
+        type: "image",
+        src: "./assets/speaking/page-2.png",
+        label: "Page 2 — Part 2 & 3 Cue Cards (1–37)",
+      },
+      {
+        type: "image",
+        src: "./assets/speaking/page-3.png",
+        label: "Page 3 — Part 2 & 3 Cue Cards (38–76)",
+      },
+      {
+        type: "image",
+        src: "./assets/speaking/page-4.png",
+        label: "Page 4 — Part 2 & 3 Cue Cards (77–86)",
+      },
+    ];
+
+    let currentIdx = 0;
+    let zoomPct = 100;
+
+    const sheet = document.getElementById("bookSheet");
+    const prevBtn = document.getElementById("prevPageBtn");
+    const nextBtn = document.getElementById("nextPageBtn");
+    const jumpInput = document.getElementById("pageJumpInput");
+    const totalText = document.getElementById("totalPagesText");
+    const zoomLabel = document.getElementById("zoomLabel");
+
+    totalText.textContent = String(PAGES.length);
+    jumpInput.max = String(PAGES.length);
+
+    function applyZoom() {
+      const baseWidth = 820;
+      sheet.style.maxWidth = `${Math.round((baseWidth * zoomPct) / 100)}px`;
+      zoomLabel.textContent = `${zoomPct}%`;
+    }
+
+    function renderPage(idx) {
+      currentIdx = Math.max(0, Math.min(PAGES.length - 1, idx));
+      const p = PAGES[currentIdx];
+
+      if (p.type === "cover") {
+        sheet.innerHTML = `
+          <div class="cover-slide">
+            <div class="cover-top">Official Master Series • Band 8.5+ Edition</div>
+            <div>
+              <div style="font-size:16px;letter-spacing:0.28em;color:#fbbf24;font-weight:800;">IELTS</div>
+              <div class="cover-title">SPEAKING</div>
+              <div style="font-size:16px;color:#fce7f3;letter-spacing:0.06em;">Part 1 (156 Topics) • Part 2 &amp; 3 Cue Cards (86 Sample Answers)</div>
+            </div>
+            <img src="./md-hossain.jpg" alt="MD HOSSAIN" class="cover-avatar" />
+            <div class="cover-author">
+              AUTHORED BY
+              <strong>MD HOSSAIN</strong>
+            </div>
+            <div class="cover-footer">Click "Next ›" Above to Start Reading</div>
+          </div>
+          <div class="page-caption">${p.label}</div>
+        `;
+      } else {
+        sheet.innerHTML = `
+          <img src="${p.src}" alt="${p.label}" />
+          <div class="page-caption">${p.label}</div>
+        `;
+      }
+
+      jumpInput.value = String(currentIdx + 1);
+      prevBtn.disabled = currentIdx === 0;
+      nextBtn.disabled = currentIdx === PAGES.length - 1;
+      applyZoom();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    prevBtn.addEventListener("click", () => renderPage(currentIdx - 1));
+    nextBtn.addEventListener("click", () => renderPage(currentIdx + 1));
+    document.getElementById("goPageBtn").addEventListener("click", () => {
+      const target = parseInt(jumpInput.value, 10);
+      if (!isNaN(target)) renderPage(target - 1);
+    });
+    jumpInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        const target = parseInt(jumpInput.value, 10);
+        if (!isNaN(target)) renderPage(target - 1);
+      }
+    });
+
+    document.getElementById("zoomOutBtn").addEventListener("click", () => {
+      zoomPct = Math.max(60, zoomPct - 15);
+      applyZoom();
+    });
+    document.getElementById("zoomInBtn").addEventListener("click", () => {
+      zoomPct = Math.min(200, zoomPct + 15);
+      applyZoom();
+    });
+
+    // Table of Contents Modal
+    const tocOverlay = document.getElementById("contentsOverlay");
+    const tocList = document.getElementById("tocList");
+    tocList.innerHTML = PAGES.map(
+      (p, i) => `<button type="button" class="toc-item" data-toc-idx="${i}"><span>${p.label}</span><span>→</span></button>`
+    ).join("");
+    tocList.querySelectorAll("[data-toc-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        renderPage(Number(btn.getAttribute("data-toc-idx")));
+        tocOverlay.classList.add("hidden");
+      });
+    });
+
+    document.getElementById("contentsBtn").addEventListener("click", () => tocOverlay.classList.remove("hidden"));
+    document.getElementById("closeContentsBtn").addEventListener("click", () => tocOverlay.classList.add("hidden"));
+    tocOverlay.addEventListener("click", (e) => {
+      if (e.target === tocOverlay) tocOverlay.classList.add("hidden");
+    });
+
+    // Keyboard navigation
+    document.addEventListener("keydown", (e) => {
+      if (document.activeElement === jumpInput) return;
+      if (e.key === "ArrowRight") renderPage(currentIdx + 1);
+      if (e.key === "ArrowLeft") renderPage(currentIdx - 1);
+    });
+
+    renderPage(0);
+  </script>
+</body>
+</html>
