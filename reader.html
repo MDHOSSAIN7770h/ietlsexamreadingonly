@@ -535,6 +535,57 @@
       font-weight: 800;
     }
 
+    /* Pro-Level SVG Infographic & Clickable TOC Styles */
+    .graphic-card {
+      margin: 18px 0 22px;
+      padding: 14px;
+      background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(30, 58, 138, 0.08);
+      text-align: center;
+    }
+
+    .graphic-card svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .graphic-caption {
+      font-family: "Inter", sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-top: 8px;
+      letter-spacing: 0.03em;
+    }
+
+    .toc-row-list li.toc-clickable {
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease, transform 0.12s ease;
+      padding: 8px 10px;
+      border-radius: 6px;
+    }
+
+    .toc-row-list li.toc-clickable:hover {
+      background: #eff6ff;
+      color: #1d4ed8;
+      transform: translateX(3px);
+    }
+
+    .page-num-badge {
+      display: inline-block;
+      margin-left: 10px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: #1e3a8a;
+      color: #fef3c7;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
     /* Dedication Page (immediately after Cover) */
     .dedication-page {
       min-height: 680px;
@@ -758,17 +809,17 @@
     const BOOKS = {
       speaking: {
         title: "SPEAKING",
-        subtitle: "Part 1 (156 Topics) • Part 2 & 3 Cue Cards (86 Sample Answers)",
+        subtitle: "Complete Pro Master Book • Pages 1–12 • British RP Edition",
         theme: "theme-speaking",
         pages: [
           {
             type: "cover",
-            label: "Cover Page — IELTS SPEAKING by MD HOSSAIN",
-            audioText: "IELTS Speaking by MD Hossain. Official Master Series, Band 8.5 plus edition. Part 1 with 156 topics, and Part 2 and 3 Cue Cards with 86 sample answers.",
+            label: "Page 1 — Cover Page • IELTS SPEAKING by MD HOSSAIN",
+            audioText: "Page 1. IELTS Speaking by MD Hossain. Complete Pro Master Book, Band 8.5 plus British RP edition.",
           },
           {
             type: "dedication",
-            label: "Dedication — MD HOSSAIN",
+            label: "Page 2 — Dedication • MD HOSSAIN",
             html: `
               <div class="dedication-page">
                 <div class="dedication-ornament">❦ &nbsp; ✦ &nbsp; ❦</div>
@@ -783,58 +834,164 @@
                 <div class="dedication-sign">.............. MDHOSSAIN</div>
               </div>
             `,
-            audioText: "Dedicated to: My late mother Most Shahanaz Begum, and my daughter: Mst Astha Hossain. MD Hossain.",
+            audioText: "Page 2. Dedicated to: My late mother Most Shahanaz Begum, and my daughter: Mst Astha Hossain. MD Hossain.",
           },
           {
             type: "html",
-            label: "Page 1 — Content & IELTS Speaking Part 1 (156 Topics)",
+            label: "Page 3 — Master Content Index (Serially Numbered 1–12)",
             html: `
               <div class="html-book-page">
-                <h2>CONTENT</h2>
+                <h2>CONTENT INDEX</h2>
+                <div class="book-callout">
+                  <strong>Tap any row below</strong> to jump straight to that exact page! Every page number is serially matched from <strong>Page 1</strong> to <strong>Page 12</strong>.
+                </div>
                 <ul class="toc-row-list">
-                  <li><span>1. Cover &amp; Dedication (MD HOSSAIN)</span><span>1</span></li>
-                  <li><span>2. How to Use This Book &amp; 30-Day Quick Start</span><span>2</span></li>
-                  <li><span>3. IELTS Speaking Test Format &amp; Timing (Parts 1, 2 &amp; 3)</span><span>3</span></li>
-                  <li><span>4. British RP Phonetics &amp; Pronunciation Essentials (IPA)</span><span>4</span></li>
-                  <li><span>5. Essential IELTS Contractions (British RP Spoken Guide)</span><span>5</span></li>
-                  <li><span>6. Assessment Criteria Overview (FC, LR, GRA, PR — 25% Each)</span><span>6</span></li>
-                  <li><span>I. IELTS Speaking Band 5 to 9 (খাঁটি বাংলায়)</span><span>7</span></li>
-                  <li><span>II. Speaking Part 1 Tips</span><span>10</span></li>
-                  <li><span>III. The List of Starters / Signposting Phrases</span><span>10</span></li>
-                  <li><span>IV. Gap Fillers in Speaking</span><span>12</span></li>
-                  <li><span>V. 50 Common Idiomatic Expressions for IELTS Speaking</span><span>14</span></li>
-                  <li><span>VI. IELTS Speaking Part 1 (156 Topics — Sample Answers)</span><span>17</span></li>
-                  <li><span>VII. Speaking Part 2 &amp; 3 Tips and Tricks</span><span>260</span></li>
-                  <li><span>VIII. How to Start Part 2 Answers (86 Examples)</span><span>260</span></li>
-                  <li><span>IX. IELTS Speaking Part 2 &amp; 3 (Cue Cards 86: Sample Answers)</span><span>267</span></li>
-                  <li><span>X. Official Band Descriptors (FC, LR, GRA, PR — Band 5–9)</span><span>410</span></li>
-                  <li><span>XI. British RP Pronunciation, Phonetics (IPA) &amp; Connected Speech</span><span>422</span></li>
-                  <li><span>XII. High-Band Topic Vocabulary &amp; Collocations (20 Themes)</span><span>436</span></li>
-                  <li><span>XIII. Band 8+ Grammar Structures (Conditionals, Cleft, Passive)</span><span>454</span></li>
-                  <li><span>XIV. Common Speaking Mistakes &amp; Bengali Learner Fixes</span><span>468</span></li>
-                  <li><span>XV. Part 3 Abstract Discussion &amp; Opinion-Balancing (AREA)</span><span>480</span></li>
-                  <li><span>XVI. 30-Day Intensive Speaking Plan &amp; Self-Audit Checklist</span><span>492</span></li>
-                  <li><span>XVII. 10 Full Mock Speaking Tests (Parts 1, 2 &amp; 3)</span><span>504</span></li>
-                  <li><span>XVIII. Essential IELTS Contractions (British RP Phonetics)</span><span>520</span></li>
+                  <li class="toc-clickable" data-goto-idx="0"><span>1. Cover Page — IELTS SPEAKING by MD HOSSAIN</span><span>1</span></li>
+                  <li class="toc-clickable" data-goto-idx="1"><span>2. Dedication (Late Mother &amp; Daughter)</span><span>2</span></li>
+                  <li class="toc-clickable" data-goto-idx="2"><span>3. Master Content Index (Serial Pages 1–12)</span><span>3</span></li>
+                  <li class="toc-clickable" data-goto-idx="3"><span>4. Test Format, Timing &amp; 4 Examiner Pillars (Graphic)</span><span>4</span></li>
+                  <li class="toc-clickable" data-goto-idx="4"><span>5. Band 5 to 9 Roadmap (খাঁটি বাংলায়), Starters &amp; Fillers</span><span>5</span></li>
+                  <li class="toc-clickable" data-goto-idx="5"><span>6. IELTS Speaking Part 1 — All 156 Topics</span><span>6</span></li>
+                  <li class="toc-clickable" data-goto-idx="6"><span>7. Part 2 Cue Cards (1–43) &amp; 1-Min Prep Timeline</span><span>7</span></li>
+                  <li class="toc-clickable" data-goto-idx="7"><span>8. Part 2 Cue Cards (44–86) &amp; Part 3 AREA Framework</span><span>8</span></li>
+                  <li class="toc-clickable" data-goto-idx="8"><span>9. British RP Phonetics &amp; Pronunciation Lab (UK IPA)</span><span>9</span></li>
+                  <li class="toc-clickable" data-goto-idx="9"><span>10. Essential IELTS Contractions (British RP + Rule)</span><span>10</span></li>
+                  <li class="toc-clickable" data-goto-idx="10"><span>11. Band 8+ Grammar &amp; 20-Theme Vocabulary Upgrades</span><span>11</span></li>
+                  <li class="toc-clickable" data-goto-idx="11"><span>12. 30-Day Intensive Speaking Plan &amp; Self-Audit</span><span>12</span></li>
                 </ul>
+              </div>
+            `,
+            audioText: "Page 3. Master Content Index, serially numbered from page 1 to page 12. Cover, Dedication, Content Index, Test Format and 4 Examiner Pillars, Band 5 to 9 Roadmap in Bangla, Part 1 156 Topics, Part 2 Cue Cards 1 to 43, Cue Cards 44 to 86 and AREA Framework, British RP Phonetics, Essential Contractions, Band 8 plus Grammar and Vocabulary, and the 30-Day Intensive Speaking Plan.",
+          },
+          {
+            type: "html",
+            label: "Page 4 — Test Format, Timing & 4 Examiner Pillars",
+            html: `
+              <div class="html-book-page">
+                <h2>TEST FORMAT &amp; SCORING PILLARS</h2>
+                <div class="graphic-card">
+                  <svg viewBox="0 0 760 190" role="img" aria-label="IELTS Speaking 3 Parts Timeline">
+                    <rect x="0" y="0" width="760" height="190" rx="10" fill="#f8fafc"/>
+                    <text x="380" y="28" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="800" fill="#0f172a">TOTAL INTERVIEW TIME: 11–14 MINUTES</text>
+                    <rect x="24" y="48" width="222" height="120" rx="12" fill="#1d4ed8"/>
+                    <text x="135" y="78" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" font-weight="800" fill="#fde68a">PART 1 • 4–5 MIN</text>
+                    <text x="135" y="106" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#fff">Intro &amp; Everyday Topics</text>
+                    <text x="135" y="128" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#dbeafe">Home, Work, Hobbies, Daily Life</text>
+                    <text x="135" y="150" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#fef08a">Answer in 2–3 natural sentences</text>
+                    <polygon points="252,108 266,99 266,117" fill="#94a3b8"/>
+                    <rect x="270" y="48" width="222" height="120" rx="12" fill="#881337"/>
+                    <text x="381" y="78" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" font-weight="800" fill="#fde68a">PART 2 • 3–4 MIN</text>
+                    <text x="381" y="106" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#fff">Long Turn (Cue Card)</text>
+                    <text x="381" y="128" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#ffe4e6">1 Min Prep + Up to 2 Min Talk</text>
+                    <text x="381" y="150" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#fef08a">Tell a vivid story with details</text>
+                    <polygon points="498,108 512,99 512,117" fill="#94a3b8"/>
+                    <rect x="516" y="48" width="220" height="120" rx="12" fill="#065f46"/>
+                    <text x="626" y="78" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" font-weight="800" fill="#fde68a">PART 3 • 4–5 MIN</text>
+                    <text x="626" y="106" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#fff">Abstract Discussion</text>
+                    <text x="626" y="128" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#d1fae5">Opinions, Trends, Society</text>
+                    <text x="626" y="150" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#fef08a">Use AREA (Answer-Reason-Ex-Alt)</text>
+                  </svg>
+                  <div class="graphic-caption">Figure 1: Complete IELTS Speaking Interview Structure (Parts 1, 2 &amp; 3)</div>
+                </div>
+                <div class="graphic-card">
+                  <svg viewBox="0 0 760 175" role="img" aria-label="4 Equal 25 Percent Assessment Criteria">
+                    <text x="380" y="24" text-anchor="middle" font-family="Inter,sans-serif" font-size="14.5" font-weight="800" fill="#0f172a">HOW EXAMINERS SCORE YOU (25% EACH)</text>
+                    <rect x="24" y="42" width="712" height="22" rx="11" fill="#e2e8f0"/>
+                    <rect x="24" y="42" width="178" height="22" rx="11" fill="#2563eb"/>
+                    <rect x="202" y="42" width="178" height="22" fill="#059669"/>
+                    <rect x="380" y="42" width="178" height="22" fill="#d97706"/>
+                    <rect x="558" y="42" width="178" height="22" rx="11" fill="#7c3aed"/>
+                    <text x="113" y="57" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="800" fill="#fff">FC • 25%</text>
+                    <text x="291" y="57" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="800" fill="#fff">LR • 25%</text>
+                    <text x="469" y="57" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="800" fill="#fff">GRA • 25%</text>
+                    <text x="647" y="57" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="800" fill="#fff">PR • 25%</text>
+                    <text x="36" y="92" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#1e40af">FC — Fluency &amp; Coherence</text>
+                    <text x="36" y="110" font-family="Inter,sans-serif" font-size="12" fill="#475569">Natural speed, rare pauses, smooth linkers.</text>
+                    <text x="396" y="92" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#047857">LR — Lexical Resource</text>
+                    <text x="396" y="110" font-family="Inter,sans-serif" font-size="12" fill="#475569">Collocations, paraphrasing, natural idioms.</text>
+                    <text x="36" y="138" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#b45309">GRA — Grammatical Range</text>
+                    <text x="36" y="156" font-family="Inter,sans-serif" font-size="12" fill="#475569">Mix of tenses, conditionals, accurate clauses.</text>
+                    <text x="396" y="138" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#6d28d9">PR — British RP Pronunciation</text>
+                    <text x="396" y="156" font-family="Inter,sans-serif" font-size="12" fill="#475569">Clear sounds, word stress, natural intonation.</text>
+                  </svg>
+                  <div class="graphic-caption">Figure 2: Four Equal Assessment Pillars in IELTS Speaking</div>
+                </div>
+              </div>
+            `,
+            audioText: "Page 4. Test Format and Scoring Pillars. Total interview time is 11 to 14 minutes across 3 parts. Part 1 is 4 to 5 minutes of everyday topics. Part 2 is a 3 to 4 minute cue card long turn with 1 minute prep and 2 minutes speaking. Part 3 is a 4 to 5 minute abstract discussion. Examiners score 25 percent each on Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy, and Pronunciation.",
+          },
+          {
+            type: "html",
+            label: "Page 5 — Band 5 to 9 Roadmap (খাঁটি বাংলায়), Starters & Fillers",
+            html: `
+              <div class="html-book-page">
+                <h2>BAND 5 TO 9 ROADMAP (খাঁটি বাংলায়)</h2>
+                <div class="graphic-card">
+                  <svg viewBox="0 0 760 150" role="img" aria-label="Band 5 to 9 Progression Chart">
+                    <text x="380" y="22" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#0f172a">YOUR SPEAKING BAND CLIMB</text>
+                    <rect x="44" y="96" width="110" height="36" rx="8" fill="#cbd5e1"/>
+                    <text x="99" y="119" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#0f172a">Band 5</text>
+                    <rect x="184" y="80" width="110" height="52" rx="8" fill="#60a5fa"/>
+                    <text x="239" y="111" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#fff">Band 6</text>
+                    <rect x="324" y="64" width="110" height="68" rx="8" fill="#2563eb"/>
+                    <text x="379" y="103" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#fff">Band 7</text>
+                    <rect x="464" y="48" width="110" height="84" rx="8" fill="#059669"/>
+                    <text x="519" y="95" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#fff">Band 8</text>
+                    <rect x="604" y="34" width="110" height="98" rx="8" fill="#b45309"/>
+                    <text x="659" y="88" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="900" fill="#fef08a">Band 9 ★</text>
+                  </svg>
+                  <div class="graphic-caption">Figure 3: Step-by-Step Progression from Band 5 to Band 9</div>
+                </div>
+                <div class="book-callout">
+                  <strong>মূল বাংলা নির্দেশনা:</strong> মুখস্থ উত্তর বলবেন না — পরীক্ষক সাথে সাথে বুঝতে পারেন! স্বাভাবিক গতিতে (British RP tone), ছোট ছোট বিরতিতে এবং <strong>contractions</strong> ব্যবহার করে কথা বলুন।
+                </div>
+                <table class="book-table">
+                  <thead><tr><th>Purpose</th><th>Natural High-Band Starters &amp; Gap Fillers</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Opening</strong></td><td><em>To be completely honest… • As a matter of fact… • Well, off the top of my head…</em></td></tr>
+                    <tr><td><strong>Buying Time</strong></td><td><em>That's a really thought-provoking question… • Let me think for a second…</em></td></tr>
+                    <tr><td><strong>Adding Depth</strong></td><td><em>What's more… • On top of that… • A prime example of this is…</em></td></tr>
+                    <tr><td><strong>Self-Repair</strong></td><td><em>Or rather… • What I meant to say was… • To put it more precisely…</em></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `,
+            audioText: "Page 5. Band 5 to 9 Roadmap in Bangla, plus natural starters and gap fillers. Never memorize answers. Speak naturally with contractions. Use openers like To be completely honest, or Well, off the top of my head, and natural gap fillers like That's a really thought-provoking question.",
+          },
+          {
+            type: "html",
+            label: "Page 6 — IELTS Speaking Part 1 (All 156 Topics)",
+            html: `
+              <div class="html-book-page">
+                <h2>PART 1 — ALL 156 TOPICS</h2>
+                <div class="book-callout">
+                  <strong>Part 1 Formula (2–3 Sentences):</strong> <em>Direct Answer → Short Reason → Quick Personal Detail.</em> Never give a one-word "Yes" or "No"!
+                </div>
                 <p class="topics-flow">
                   <strong>1.</strong> (a) Work/Study, (b) Work/Study &nbsp;<strong>2.</strong> Home/Accommodation &nbsp;<strong>3.</strong> Borrowing/Lending &nbsp;<strong>4.</strong> Artificial Intelligence &nbsp;<strong>5.</strong> Text Messages &nbsp;<strong>6.</strong> Being Busy &nbsp;<strong>7.</strong> Puzzles &nbsp;<strong>8.</strong> Courtesy &nbsp;<strong>9.</strong> Plans &nbsp;<strong>10.</strong> Spare Time &nbsp;<strong>11.</strong> Spending Time by Yourself &nbsp;<strong>12.</strong> Hat &nbsp;<strong>13.</strong> Hometown &nbsp;<strong>14.</strong> Teamwork &nbsp;<strong>15.</strong> Bus or Taxi &nbsp;<strong>16.</strong> Challenges &nbsp;<strong>17.</strong> Plants &nbsp;<strong>18.</strong> Morning Routine &nbsp;<strong>19.</strong> Science &nbsp;<strong>20.</strong> Holidays &nbsp;<strong>21.</strong> Language &nbsp;<strong>22.</strong> Stages of Life &nbsp;<strong>23.</strong> T-shirts &nbsp;<strong>24.</strong> Sunglasses &nbsp;<strong>25.</strong> Colors &nbsp;<strong>26.</strong> Crowded Place &nbsp;<strong>27.</strong> Chatting &nbsp;<strong>28.</strong> Musical Instruments &nbsp;<strong>29.</strong> Gifts &nbsp;<strong>30.</strong> Concentrate &nbsp;<strong>31.</strong> Friends &nbsp;<strong>32.</strong> Bags &nbsp;<strong>33.</strong> Technology &nbsp;<strong>34.</strong> Puzzles &nbsp;<strong>35.</strong> Housework and Cooking &nbsp;<strong>36.</strong> Watch &nbsp;<strong>37.</strong> Sport Programs &nbsp;<strong>38.</strong> Books &nbsp;<strong>39.</strong> Sports &nbsp;<strong>40.</strong> Mirrors &nbsp;<strong>41.</strong> Birthday &nbsp;<strong>42.</strong> Morning Time &nbsp;<strong>43.</strong> Names &nbsp;<strong>44.</strong> Singing &nbsp;<strong>45.</strong> Snacks &nbsp;<strong>46.</strong> Music &nbsp;<strong>47.</strong> School &nbsp;<strong>48.</strong> Day Off &nbsp;<strong>49.</strong> Rain &nbsp;<strong>50.</strong> Dream &nbsp;<strong>51.</strong> Health &nbsp;<strong>52.</strong> Ice Cream &nbsp;<strong>53.</strong> Films &nbsp;<strong>54.</strong> Robots &nbsp;<strong>55.</strong> Tea and Coffee &nbsp;<strong>56.</strong> Clothing &nbsp;<strong>57.</strong> Maps &nbsp;<strong>58.</strong> Running &nbsp;<strong>59.</strong> Advertisement &nbsp;<strong>60.</strong> Feeling Bored &nbsp;<strong>61.</strong> Losing Things &nbsp;<strong>62.</strong> Cake &nbsp;<strong>63.</strong> Video Games &nbsp;<strong>64.</strong> Breakfast &nbsp;<strong>65.</strong> Library &nbsp;<strong>66.</strong> Weather &nbsp;<strong>67.</strong> Pen or Pencil &nbsp;<strong>68.</strong> Happy Things &nbsp;<strong>69.</strong> Jewelry &nbsp;<strong>70.</strong> Small Business &nbsp;<strong>71.</strong> E-books and Paper Books &nbsp;<strong>72.</strong> News &nbsp;<strong>73.</strong> Numbers &nbsp;<strong>74.</strong> Keys &nbsp;<strong>75.</strong> Sharing &nbsp;<strong>76.</strong> Staying at Home &nbsp;<strong>77.</strong> Internet &nbsp;<strong>78.</strong> Childhood Memory &nbsp;<strong>79.</strong> Transport &nbsp;<strong>80.</strong> Bikes &nbsp;<strong>81.</strong> Roads and Streets &nbsp;<strong>82.</strong> Perfume &nbsp;<strong>83.</strong> Laughing &nbsp;<strong>84.</strong> Good View &nbsp;<strong>85.</strong> Making Friends &nbsp;<strong>86.</strong> Fishing &nbsp;<strong>87.</strong> Teachers &nbsp;<strong>88.</strong> Exciting Activities &nbsp;<strong>89.</strong> Asking for Help &nbsp;<strong>90.</strong> Art &nbsp;<strong>91.</strong> Outer Space and Stars &nbsp;<strong>92.</strong> Staying Up &nbsp;<strong>93.</strong> Chocolate &nbsp;<strong>94.</strong> Writing &nbsp;<strong>95.</strong> Weekends &nbsp;<strong>96.</strong> Social Media &nbsp;<strong>97.</strong> Memory &nbsp;<strong>98.</strong> Celebrity &nbsp;<strong>99.</strong> Helping Others &nbsp;<strong>100.</strong> Noise &nbsp;<strong>101.</strong> Geography &nbsp;<strong>102.</strong> Fixing Things &nbsp;<strong>103.</strong> Favorite Day &nbsp;<strong>104.</strong> Wild Animals &nbsp;<strong>105.</strong> Public Transportation &nbsp;<strong>106.</strong> Talent &nbsp;<strong>107.</strong> Sitting Down &nbsp;<strong>108.</strong> Meeting Places &nbsp;<strong>109.</strong> Computers &nbsp;<strong>110.</strong> Boring Things &nbsp;<strong>111.</strong> Films/Cinema &nbsp;<strong>112.</strong> Pets and Animals &nbsp;<strong>113.</strong> Shoes &nbsp;<strong>114.</strong> Apps &nbsp;<strong>115.</strong> Getting Lost &nbsp;<strong>116.</strong> Flowers &nbsp;<strong>117.</strong> Special Costumes &nbsp;<strong>118.</strong> Car Trip &nbsp;<strong>119.</strong> Primary School &nbsp;<strong>120.</strong> New Year &nbsp;<strong>121.</strong> Trees &nbsp;<strong>122.</strong> Farming &nbsp;<strong>123.</strong> Home Country &nbsp;<strong>124.</strong> Reading &nbsp;<strong>125.</strong> New Activities &nbsp;<strong>126.</strong> Text Messaging &nbsp;<strong>127.</strong> Picnic &nbsp;<strong>128.</strong> Meeting New People &nbsp;<strong>129.</strong> Tidiness &nbsp;<strong>130.</strong> Shopping &nbsp;<strong>131.</strong> Newspaper &amp; Magazine &nbsp;<strong>132.</strong> Jokes and Comedies &nbsp;<strong>133.</strong> List &nbsp;<strong>134.</strong> Recycle &nbsp;<strong>135.</strong> Clothes and Fashion &nbsp;<strong>136.</strong> Getting Up Early &nbsp;<strong>137.</strong> Window View &nbsp;<strong>138.</strong> Taking Rest &nbsp;<strong>139.</strong> Furniture &nbsp;<strong>140.</strong> Decoration &nbsp;<strong>141.</strong> Feel Happy &nbsp;<strong>142.</strong> Environmental Protection &nbsp;<strong>143.</strong> Wallet &nbsp;<strong>144.</strong> Relax &nbsp;<strong>145.</strong> Barbecue &nbsp;<strong>146.</strong> Concentration &nbsp;<strong>147.</strong> Public Gardens and Parks &nbsp;<strong>148.</strong> Headphones &nbsp;<strong>149.</strong> Spending Time with Others &nbsp;<strong>150.</strong> Collecting Things &nbsp;<strong>151.</strong> Evening Time &nbsp;<strong>152.</strong> Old Buildings &nbsp;<strong>153.</strong> Age &nbsp;<strong>154.</strong> Water Sports &nbsp;<strong>155.</strong> Break &nbsp;<strong>156.</strong> Smile.
                 </p>
               </div>
             `,
-            audioText: "IELTS Speaking Content. Part 1 has 156 topics with sample answers including Work or Study, Home, Artificial Intelligence, Text Messages, Puzzles, Hometown, Challenges, Morning Routine, Holidays, Language, Technology, Sports, Music, Reading, Social Media, and Smile.",
+            audioText: "Page 6. IELTS Speaking Part 1, all 156 topics. Use the formula: Direct Answer, Short Reason, Quick Personal Detail.",
           },
           {
             type: "html",
-            label: "Page 2 — Part 2 & 3 Cue Cards (1–37)",
+            label: "Page 7 — Part 2 Cue Cards (1–43) & 1-Min Prep Timeline",
             html: `
               <div class="html-book-page">
-                <h2>PART 2 &amp; 3 CUE CARDS (1–37)</h2>
-                <ul class="toc-row-list">
-                  <li><span>VII. Speaking Part 2 &amp; 3 Tips and Tricks</span><span>260</span></li>
-                  <li><span>VIII. How to Start Part 2 Answers (86 Examples)</span><span>260</span></li>
-                  <li><span>IX. IELTS Speaking Part 2 &amp; 3 (Cue Cards 86: Sample Answers)</span><span>267</span></li>
-                </ul>
+                <h2>PART 2 CUE CARDS (1–43)</h2>
+                <div class="graphic-card">
+                  <svg viewBox="0 0 760 94" role="img" aria-label="Part 2 1 Minute Prep and 2 Minute Talk">
+                    <rect x="20" y="18" width="220" height="58" rx="10" fill="#d97706"/>
+                    <text x="130" y="42" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#fff">⏱ 1 MIN PREP</text>
+                    <text x="130" y="61" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#fef3c7">Jot 6–8 Keywords Only</text>
+                    <polygon points="246,47 262,38 262,56" fill="#64748b"/>
+                    <rect x="268" y="18" width="472" height="58" rx="10" fill="#881337"/>
+                    <text x="504" y="42" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#fff">🎙 2 MIN CONTINUOUS TALK</text>
+                    <text x="504" y="61" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#ffe4e6">Who/What (20s) • Setting (25s) • Story (50s) • Feeling/Why (25s)</text>
+                  </svg>
+                  <div class="graphic-caption">Figure 4: Winning Part 2 Time-Split Blueprint</div>
+                </div>
                 <ol class="cue-card-list">
                   <li><strong>1.</strong> Describe a time when someone gave you something that you really wanted.</li>
                   <li><strong>2.</strong> Describe a famous person you would like to meet.</li>
@@ -873,24 +1030,44 @@
                   <li><strong>35.</strong> Describe an interesting neighbor.</li>
                   <li><strong>36.</strong> Describe an important event you celebrated.</li>
                   <li><strong>37.</strong> Describe an ambition that you haven't achieved.</li>
-                </ol>
-              </div>
-            `,
-            audioText: "Speaking Part 2 and 3 Cue Cards 1 to 37. Including describing a gift, a famous person, an intelligent person, a health article, a beautiful sky, a group plan, a proud photo, a childhood friend, an inspiring person, a skill you can teach, a goal, a quiet place, and an ambition you haven't achieved.",
-          },
-          {
-            type: "html",
-            label: "Page 3 — Part 2 & 3 Cue Cards (38–76)",
-            html: `
-              <div class="html-book-page">
-                <h2>PART 2 &amp; 3 CUE CARDS (38–76)</h2>
-                <ol class="cue-card-list">
                   <li><strong>38.</strong> Describe a time when you organized a happy event successfully.</li>
                   <li><strong>39.</strong> Describe something you do that can help you concentrate on work/study.</li>
                   <li><strong>40.</strong> Describe a traditional product in your country (Bangladesh).</li>
                   <li><strong>41.</strong> Describe an invention that has changed the world in a positive way.</li>
                   <li><strong>42.</strong> Describe a time when you were busy.</li>
                   <li><strong>43.</strong> Describe an interesting discussion you had with your friend.</li>
+                </ol>
+              </div>
+            `,
+            audioText: "Page 7. Part 2 Cue Cards 1 to 43, with the 1 minute preparation and 2 minute speaking blueprint.",
+          },
+          {
+            type: "html",
+            label: "Page 8 — Part 2 Cue Cards (44–86) & Part 3 AREA Framework",
+            html: `
+              <div class="html-book-page">
+                <h2>PART 2 (44–86) &amp; PART 3 AREA</h2>
+                <div class="graphic-card">
+                  <svg viewBox="0 0 760 100" role="img" aria-label="Part 3 AREA Framework Flowchart">
+                    <rect x="20" y="18" width="166" height="64" rx="10" fill="#1d4ed8"/>
+                    <text x="103" y="44" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="900" fill="#fde68a">A — ANSWER</text>
+                    <text x="103" y="65" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#fff">Direct position</text>
+                    <polygon points="190,50 202,42 202,58" fill="#64748b"/>
+                    <rect x="206" y="18" width="166" height="64" rx="10" fill="#059669"/>
+                    <text x="289" y="44" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="900" fill="#fde68a">R — REASON</text>
+                    <text x="289" y="65" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#fff">Explain why</text>
+                    <polygon points="376,50 388,42 388,58" fill="#64748b"/>
+                    <rect x="392" y="18" width="166" height="64" rx="10" fill="#d97706"/>
+                    <text x="475" y="44" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="900" fill="#fff">E — EXAMPLE</text>
+                    <text x="475" y="65" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#fef3c7">Real-world proof</text>
+                    <polygon points="562,50 574,42 574,58" fill="#64748b"/>
+                    <rect x="578" y="18" width="162" height="64" rx="10" fill="#7c3aed"/>
+                    <text x="659" y="44" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="900" fill="#fde68a">A — ALTERNATIVE</text>
+                    <text x="659" y="65" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#fff">Contrast / balance</text>
+                  </svg>
+                  <div class="graphic-caption">Figure 5: Band 8.5+ AREA Method for Part 3 Abstract Questions</div>
+                </div>
+                <ol class="cue-card-list">
                   <li><strong>44.</strong> Describe a thing you did to learn another language.</li>
                   <li><strong>45.</strong> Describe an interesting song that you like.</li>
                   <li><strong>46.</strong> Describe a special cake you received from others.</li>
@@ -905,11 +1082,11 @@
                   <li><strong>55.</strong> Describe an online video in which you learned something new.</li>
                   <li><strong>56.</strong> Describe a prize you have received recently (e.g., money, something valuable, a medal).</li>
                   <li><strong>57.</strong> Describe a challenge you faced that you thought was rather difficult.</li>
-                  <li><strong>58.</strong> Describe an ideal and perfect place where you would like to stay (e.g., a house, an apartment).</li>
+                  <li><strong>58.</strong> Describe an ideal and perfect place where you would like to stay.</li>
                   <li><strong>59.</strong> Describe a crowded place you have visited.</li>
                   <li><strong>60.</strong> Describe a person who has strong opinions.</li>
                   <li><strong>61.</strong> Describe a time that you showed something new to others.</li>
-                  <li><strong>62.</strong> Describe an occasion when you helped a family member/relative with something.</li>
+                  <li><strong>62.</strong> Describe an occasion when you helped a family member/relative.</li>
                   <li><strong>63.</strong> Describe a toy you liked in your childhood.</li>
                   <li><strong>64.</strong> Describe a story someone told you and you remember.</li>
                   <li><strong>65.</strong> Describe a city that you think is very interesting or famous.</li>
@@ -923,64 +1100,25 @@
                   <li><strong>73.</strong> Describe a time when you received good service in a shop/store.</li>
                   <li><strong>74.</strong> Describe a public park or garden.</li>
                   <li><strong>75.</strong> Describe someone else's room you enjoy spending time in.</li>
-                  <li><strong>76.</strong> Describe a place in your city you have been to where you can see wildlife (e.g., animals, birds, insects, plants).</li>
-                </ol>
-              </div>
-            `,
-            audioText: "Speaking Part 2 and 3 Cue Cards 38 to 76. Including organizing a happy event, concentrating, a traditional product in Bangladesh, a positive invention, learning another language, a course that impressed you, a prize, a crowded place, an important river or lake, good service in a shop, and a wildlife spot in your city.",
-          },
-          {
-            type: "html",
-            label: "Page 4 — Part 2 & 3 Cue Cards (77–86)",
-            html: `
-              <div class="html-book-page">
-                <h2>PART 2 &amp; 3 CUE CARDS (77–86)</h2>
-                <ol class="cue-card-list">
-                  <li><strong>77.</strong> Describe a new development in your country or the area where you live (e.g., shopping center, park, etc.).</li>
-                  <li><strong>78.</strong> Describe a place in your hometown/city that is different from other places and that you enjoy visiting with your parents/friends.</li>
-                  <li><strong>79.</strong> Describe a place that you would like to learn the culture there (e.g., a library, museum, theatre).</li>
+                  <li><strong>76.</strong> Describe a place in your city where you can see wildlife.</li>
+                  <li><strong>77.</strong> Describe a new development in your country or area.</li>
+                  <li><strong>78.</strong> Describe a unique place in your hometown you enjoy with family/friends.</li>
+                  <li><strong>79.</strong> Describe a place to learn about culture (library, museum, theatre).</li>
                   <li><strong>80.</strong> Describe a party that you enjoyed.</li>
                   <li><strong>81.</strong> Describe a person who likes to read a lot.</li>
                   <li><strong>82.</strong> Describe a time when someone asked for your opinion.</li>
                   <li><strong>83.</strong> Describe an old person you know who has had an interesting life.</li>
-                  <li><strong>84.</strong> Describe a positive change that you have made recently in your daily routine.</li>
-                  <li><strong>85.</strong> Describe a person you know who has chosen a career in the medical field (e.g., a doctor, a nurse).</li>
+                  <li><strong>84.</strong> Describe a positive change in your daily routine.</li>
+                  <li><strong>85.</strong> Describe someone who has chosen a career in the medical field.</li>
                   <li><strong>86.</strong> Describe a time when you lost an important and valuable item.</li>
                 </ol>
               </div>
             `,
-            audioText: "Speaking Part 2 and 3 Cue Cards 77 to 86. New development, unique hometown place, cultural place, enjoyable party, avid reader, opinion request, interesting older person, positive daily routine change, medical career, and losing a valuable item.",
+            audioText: "Page 8. Part 2 Cue Cards 44 to 86 and the Part 3 AREA Framework: Answer, Reason, Example, and Alternative.",
           },
           {
             type: "html",
-            label: "Page 5 — Robust Speaking Mastery Index (Sections X–XVII)",
-            html: `
-              <div class="html-book-page">
-                <h2>BAND 8.5–9.0 SPEAKING MASTERY INDEX</h2>
-                <div class="book-callout">
-                  <strong>Why These Sections Matter:</strong> Cue cards alone build ideas — to reach <strong>Band 8.0–9.0</strong>, examiners score four equal pillars (25% each): <em>Fluency &amp; Coherence</em>, <em>Lexical Resource</em>, <em>Grammatical Range &amp; Accuracy</em>, and <em>Pronunciation</em>.
-                </div>
-                <table class="book-table">
-                  <thead><tr><th>Section</th><th>Core Focus for Robust Preparation</th><th>Page</th></tr></thead>
-                  <tbody>
-                    <tr><td><strong>X. Official Band Descriptors</strong></td><td>Exact examiner rubric for FC, LR, GRA &amp; PR (Bands 5 to 9)</td><td>410</td></tr>
-                    <tr><td><strong>XI. British RP Phonetics &amp; Speech</strong></td><td>British RP IPA, non-rhotic /r/, weak forms, schwa (/ə/) &amp; intonation</td><td>422</td></tr>
-                    <tr><td><strong>XII. 20-Theme Vocabulary Bank</strong></td><td>Collocations, phrasal verbs &amp; topic idioms (AI, Climate, Health, Tech)</td><td>436</td></tr>
-                    <tr><td><strong>XIII. Band 8+ Grammar Toolkit</strong></td><td>Mixed conditionals, cleft sentences, inversion, passive &amp; hedging</td><td>454</td></tr>
-                    <tr><td><strong>XIV. Bengali Learner Error Fixes</strong></td><td>Fixing /p/–/f/, /v/–/w/, articles, tense slips &amp; memorized tone</td><td>468</td></tr>
-                    <tr><td><strong>XV. Part 3 AREA Framework</strong></td><td>Answer → Reason → Example → Alternative for abstract questions</td><td>480</td></tr>
-                    <tr><td><strong>XVI. 30-Day Practice Roadmap</strong></td><td>Daily shadowing, voice-recording review &amp; 2-minute timer drills</td><td>492</td></tr>
-                    <tr><td><strong>XVII. 10 Full Mock Speaking Tests</strong></td><td>Complete timed simulations (Parts 1, 2 &amp; 3) with Band 8.5 models</td><td>504</td></tr>
-                    <tr><td><strong>XVIII. IELTS Contractions (British RP)</strong></td><td>30+ essential spoken contractions with UK IPA &amp; Writing rule</td><td>520</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            `,
-            audioText: "Band 8.5 to 9.0 Speaking Mastery Index. Section X Official Band Descriptors. Section XI British RP Phonetics and Connected Speech. Section XII 20-Theme Vocabulary Bank. Section XIII Band 8 plus Grammar Toolkit. Section XIV Bengali Learner Error Fixes. Section XV Part 3 AREA Framework. Section XVI 30-Day Practice Roadmap. Section XVII 10 Full Mock Speaking Tests. Section XVIII Essential IELTS Contractions with British RP Phonetics.",
-          },
-          {
-            type: "html",
-            label: "Page 6 — British RP Phonetics & Pronunciation Guide",
+            label: "Page 9 — British RP Phonetics & Pronunciation Lab (UK IPA)",
             html: `
               <div class="html-book-page">
                 <h2>BRITISH RP PHONETICS &amp; PRONUNCIATION</h2>
@@ -1001,11 +1139,11 @@
                 </table>
               </div>
             `,
-            audioText: "British RP Phonetics and Pronunciation Guide. All phonetics follow British Received Pronunciation. Non-rhotic r as in car and water. Long ah as in can't, bath, ask, fast. Diphthong oh as in go, home, don't, won't. Short o as in hot, stop, coffee. Long aw as in law, thought, more, four. And the schwa weak form in about and today.",
+            audioText: "Page 9. British RP Phonetics and Pronunciation Lab. Non-rhotic r, long ah as in can't and bath, diphthong oh as in go and home, short o as in hot and stop, long aw as in law and thought, schwa weak form, and clear p, f, v, w sounds.",
           },
           {
             type: "html",
-            label: "Page 7 — Essential IELTS Contractions (British RP)",
+            label: "Page 10 — Essential IELTS Contractions (British RP)",
             html: `
               <div class="html-book-page">
                 <h2>ESSENTIAL IELTS CONTRACTIONS (BrE)</h2>
@@ -1033,7 +1171,77 @@
                 </table>
               </div>
             `,
-            audioText: "Essential IELTS Contractions in British pronunciation. Use contractions in Speaking, not in Academic Writing. I'm, you're, he's, she's, it's, we're, they're. I've, we've, I'd, I'll. Don't, doesn't, didn't. Can't, won't, isn't, aren't, wasn't, weren't. Haven't, hasn't, hadn't. Couldn't, wouldn't, shouldn't, mustn't, let's, that's, there's, what's, and who's.",
+            audioText: "Page 10. Essential IELTS Contractions in British pronunciation. Use contractions naturally in Speaking, never in Academic Writing.",
+          },
+          {
+            type: "html",
+            label: "Page 11 — Band 8+ Grammar & High-Band Vocabulary Upgrades",
+            html: `
+              <div class="html-book-page">
+                <h2>BAND 8+ GRAMMAR &amp; VOCABULARY</h2>
+                <table class="book-table">
+                  <thead><tr><th>Grammar Structure</th><th>Band 8+ Speaking Model</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>2nd Conditional</strong></td><td><em>If I had more free time, I'd learn classical guitar.</em></td></tr>
+                    <tr><td><strong>Cleft Sentence</strong></td><td><em>What impressed me most was her remarkable patience.</em></td></tr>
+                    <tr><td><strong>Modal Speculation</strong></td><td><em>It must have been challenging to relocate overnight.</em></td></tr>
+                    <tr><td><strong>Used to / Would</strong></td><td><em>We used to cycle along the river every Friday morning.</em></td></tr>
+                    <tr><td><strong>Present Perfect Cont.</strong></td><td><em>I've been practising British RP phonetics for six months.</em></td></tr>
+                  </tbody>
+                </table>
+                <table class="book-table">
+                  <thead><tr><th>Basic Word (Band 5–6)</th><th>High-Band Upgrade (Band 8+)</th></tr></thead>
+                  <tbody>
+                    <tr><td>very good</td><td><strong>remarkable, rewarding, top-notch</strong></td></tr>
+                    <tr><td>very important</td><td><strong>crucial, indispensable, vital</strong></td></tr>
+                    <tr><td>very busy</td><td><strong>swamped, snowed under, hectic</strong></td></tr>
+                    <tr><td>big problem</td><td><strong>pressing issue, formidable challenge</strong></td></tr>
+                    <tr><td>I think</td><td><strong>I'm firmly convinced, from my perspective</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `,
+            audioText: "Page 11. Band 8 plus Grammar and Vocabulary Upgrades. Practice conditionals, cleft sentences, modal speculation, and replace basic words like very good with remarkable or rewarding.",
+          },
+          {
+            type: "html",
+            label: "Page 12 — 30-Day Intensive Speaking Plan & Self-Audit",
+            html: `
+              <div class="html-book-page">
+                <h2>30-DAY SPEAKING MASTER PLAN</h2>
+                <div class="graphic-card">
+                  <svg viewBox="0 0 760 118" role="img" aria-label="4 Week Speaking Practice Roadmap">
+                    <rect x="20" y="20" width="166" height="76" rx="10" fill="#0c4a6e"/>
+                    <text x="103" y="48" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#fde68a">WEEK 1</text>
+                    <text x="103" y="70" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#fff">British RP Sounds +</text>
+                    <text x="103" y="86" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#bae6fd">Contractions &amp; Part 1</text>
+                    <rect x="204" y="20" width="166" height="76" rx="10" fill="#065f46"/>
+                    <text x="287" y="48" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#fde68a">WEEK 2</text>
+                    <text x="287" y="70" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#fff">Cue Cards 1–43 +</text>
+                    <text x="287" y="86" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#a7f3d0">2-Minute Timer Drills</text>
+                    <rect x="388" y="20" width="166" height="76" rx="10" fill="#881337"/>
+                    <text x="471" y="48" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#fde68a">WEEK 3</text>
+                    <text x="471" y="70" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#fff">Cue Cards 44–86 +</text>
+                    <text x="471" y="86" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#fecdd3">Part 3 AREA Answers</text>
+                    <rect x="572" y="20" width="168" height="76" rx="10" fill="#b45309"/>
+                    <text x="656" y="48" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#fef08a">WEEK 4 ★</text>
+                    <text x="656" y="70" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#fff">Full Mock Tests +</text>
+                    <text x="656" y="86" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#fef3c7">Voice Recording Audit</text>
+                  </svg>
+                  <div class="graphic-caption">Figure 6: 30-Day Intensive IELTS Speaking Transformation Roadmap</div>
+                </div>
+                <ol class="cue-card-list">
+                  <li><strong>Daily 15 min Shadowing:</strong> Listen to British BBC / IELTS Band 9 samples and repeat with matching rhythm.</li>
+                  <li><strong>Daily 10 min Voice Recording:</strong> Record 1 Part 2 cue card, replay, and spot grammar or pronunciation slips.</li>
+                  <li><strong>Daily 5 min Contractions Drill:</strong> Read Page 10 aloud using <strong>🔊 Listen (3×)</strong>.</li>
+                </ol>
+                <div class="book-callout" style="text-align:center;margin-top:24px;">
+                  <strong>BEST WISHES FOR BAND 8.5–9.0!</strong><br />
+                  — <em>MD HOSSAIN</em> &nbsp;•&nbsp; IELTS Reading, Writing, Speaking &amp; Listening Master Series
+                </div>
+              </div>
+            `,
+            audioText: "Page 12. 30-Day Intensive Speaking Master Plan. Week 1 British RP sounds, contractions, and Part 1. Week 2 Cue cards 1 to 43. Week 3 Cue cards 44 to 86 and Part 3 AREA framework. Week 4 full mock tests and voice recording audit. Best wishes for Band 8.5 to 9.0, from MD Hossain.",
           },
         ],
       },
@@ -1621,7 +1829,13 @@
           <div class="page-caption">${p.label}</div>
         `;
       } else if (p.type === "html" || p.type === "dedication") {
-        sheet.innerHTML = `${p.html}<div class="page-caption">${p.label}</div>`;
+        sheet.innerHTML = `${p.html}<div class="page-caption">${p.label}<span class="page-num-badge">${currentIdx + 1} / ${PAGES.length}</span></div>`;
+        // Wire clickable TOC rows inside the book index
+        sheet.querySelectorAll("[data-goto-idx]").forEach((row) => {
+          row.addEventListener("click", () => {
+            renderPage(Number(row.getAttribute("data-goto-idx")), true);
+          });
+        });
       } else {
         sheet.innerHTML = `
           <img src="${p.src}" alt="${p.label}" />
