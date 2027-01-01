@@ -36,6 +36,7 @@ const EXAM_RULES = {
   examTimeSeconds: 5 * 60,
   passPercentage: 80, // 4 out of 5 correct
   lockoutHours: 3,    // 3 hours block after a failure
+  autoPassAfterConsecutiveFails: 5, // Auto-pass & report to Admin after 5 consecutive fails on an exam
   defaultValidityDays: 90, // 90 days learner usage validity
   targetBankSize: 50, // Generate 50 MCQs per lecture
   failMessage: "you have failed pls learn more and then sit for exam",

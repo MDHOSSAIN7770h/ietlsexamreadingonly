@@ -423,6 +423,15 @@
         <div class="result-icon" id="resultIcon">✓</div>
         <h2 id="resultHeading">Congratulations! You Passed!</h2>
         <p class="result-message" id="resultMessage"></p>
+        <div id="resultAutoPassBox" class="auto-pass-box hidden">
+          <div class="auto-pass-title">AUTO PASS GRANTED (5 Consecutive Attempts Rule)</div>
+          <p class="auto-pass-text">
+            You attempted this exam 5 consecutive times without reaching 80%. You are granted <strong>AUTO PASS</strong> to proceed to the next exam module. This event has been reported to the Admin.
+          </p>
+          <p class="auto-pass-text" style="margin-top:6px;">
+            টানা ৫ বার চেষ্টা করেও পাস না হওয়ায় আপনাকে <strong>AUTO PASS</strong> দেওয়া হয়েছে এবং পরবর্তী পরীক্ষায় যাওয়ার অনুমতি দেওয়া হলো। বিষয়টি অ্যাডমিনকে রিপোর্ট করা হয়েছে।
+          </p>
+        </div>
         <div id="resultLockoutBox" class="lockout-box hidden">
           <div class="lockout-title">PLEASE READ AND COME AFTER 3 HOURS</div>
           <div class="lockout-title" style="margin-top:4px;">অনুগ্রহ করে ভালোভাবে পড়ুন এবং ৩ ঘণ্টা পর আবার আসুন</div>
@@ -702,6 +711,7 @@
           <select id="reportStatusFilter">
             <option value="all">All Statuses</option>
             <option value="passed">PASSED Only</option>
+            <option value="autopass">AUTO PASS (5 Fails) Only</option>
             <option value="failed">FAILED Only</option>
             <option value="timeout">Auto-Submitted (Timeout)</option>
           </select>

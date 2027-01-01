@@ -696,19 +696,33 @@
     });
 
     const percent = Math.round((score / total) * 100);
-    const passed = percent >= EXAM_RULES.passPercentage;
+    const rawPassed = percent >= EXAM_RULES.passPercentage;
+    const autoPassThreshold = EXAM_RULES.autoPassAfterConsecutiveFails || 5;
 
-    // Record progress
+    // Record progress & track consecutive fails per (learner, lecture)
     const key = getLearnerKey();
     if (!state.progress[key]) state.progress[key] = {};
-    const prev = state.progress[key][quiz.lecture.id] || { passed: false, bestScore: 0 };
+    const prev = state.progress[key][quiz.lecture.id] || { passed: false, bestScore: 0, consecutiveFails: 0, autoPassed: false };
+
+    let consecutiveFails = rawPassed ? 0 : (prev.consecutiveFails || 0) + 1;
+    let autoPassed = false;
+    let passed = rawPassed;
+
+    if (!rawPassed && consecutiveFails >= autoPassThreshold) {
+      passed = true;
+      autoPassed = true;
+      consecutiveFails = 0;
+    }
+
     state.progress[key][quiz.lecture.id] = {
       passed: prev.passed || passed,
       bestScore: Math.max(prev.bestScore, score),
+      consecutiveFails,
+      autoPassed: prev.autoPassed || autoPassed,
     };
     writeStorage(STORAGE_KEYS.PROGRESS, state.progress);
 
-    // Record history (with estimated IELTS Band Score)
+    // Record history (with estimated IELTS Band Score & Auto-Pass flag)
     const band = typeof estimateIeltsBand === "function" ? estimateIeltsBand(percent) : "6.0";
     const attemptRecord = {
       learnerKey: key,
@@ -722,6 +736,8 @@
       percent,
       band,
       passed,
+      autoPassed,
+      consecutiveFails: autoPassed ? autoPassThreshold : consecutiveFails,
       timedOut,
       elapsedSec,
       timestamp: Date.now(),
@@ -733,13 +749,19 @@
       window.CloudSync.syncAll("attempt", state, { learnerKey: key, attempt: attemptRecord });
     }
 
-    // Apply 3-hour lockout if failed
+    // Apply 3-hour lockout ONLY on regular fail (not on 5th-attempt Auto Pass)
     if (!passed) {
       applyThreeHourLockout(quiz.lecture.title);
+    } else if (autoPassed && state.lockouts[key]) {
+      // Clear any previous lockout so learner can advance immediately
+      delete state.lockouts[key];
+      writeStorage(STORAGE_KEYS.LOCKOUTS, state.lockouts);
+      updateLockoutUI();
+      showToast("5 consecutive fails reached — AUTO PASS granted & reported to Admin!", "success");
     }
 
     // Prepare full result view in advance, then show SUBMITTED → VIEW RESULT step first
-    renderResultScreen(quiz, score, total, percent, passed, timedOut, elapsedSec);
+    renderResultScreen(quiz, score, total, percent, passed, timedOut, elapsedSec, autoPassed, consecutiveFails);
     $("submittedHeading").textContent = timedOut
       ? "Time's Up — Exam Submitted!"
       : "Exam Submitted Successfully!";
@@ -749,26 +771,36 @@
     showView("viewSubmitted");
   }
 
-  function renderResultScreen(quiz, score, total, percent, passed, timedOut = false, elapsedSec = 0) {
+  function renderResultScreen(quiz, score, total, percent, passed, timedOut = false, elapsedSec = 0, autoPassed = false, consecutiveFails = 0) {
     const card = $("resultCard");
     card.className = `card result-card ${passed ? "passed" : "failed"}`;
-    $("resultIcon").textContent = passed ? "✓" : "✕";
-    $("resultHeading").textContent = passed
+    $("resultIcon").textContent = autoPassed ? "★" : passed ? "✓" : "✕";
+    $("resultHeading").textContent = autoPassed
+      ? "AUTO PASS — Proceed to Next Exam"
+      : passed
       ? "Congratulations! You Passed This Exam!"
       : timedOut
       ? "Time's Up! Exam Auto-Submitted"
       : "Exam Not Passed";
     const timeNote = ` (Time taken: ${formatQuizTimer(elapsedSec)} / ${EXAM_RULES.examTimeMinutes}:00)`;
-    $("resultMessage").textContent = passed
+    const failLimit = EXAM_RULES.autoPassAfterConsecutiveFails || 5;
+    $("resultMessage").textContent = autoPassed
+      ? `You scored ${percent}% on attempt #${failLimit}. AUTO PASS has been granted so you can move to the next exam module.${timeNote}`
+      : passed
       ? `Great work, ${state.learner.name}! You scored ${percent}% (required: 80%).${timeNote} The next exam is now unlocked.`
-      : `${EXAM_RULES.failMessage}${timedOut ? " — 5-minute time limit ended." : ""}${timeNote}`;
+      : `${EXAM_RULES.failMessage}${timedOut ? " — 5-minute time limit ended." : ""}${timeNote} • Consecutive Fails: ${consecutiveFails} / ${failLimit}`;
 
     const band = typeof estimateIeltsBand === "function" ? estimateIeltsBand(percent) : "6.0";
     $("resultScoreText").textContent = `${score} / ${total}`;
     $("resultPercentText").textContent = `${percent}%`;
     if ($("resultBandText")) $("resultBandText").textContent = `Band ${band}`;
-    $("resultStatusText").textContent = passed ? "PASSED" : "FAILED";
-    $("resultStatusText").style.color = passed ? "var(--success)" : "var(--danger)";
+    $("resultStatusText").textContent = autoPassed ? "AUTO PASS" : passed ? "PASSED" : "FAILED";
+    $("resultStatusText").style.color = autoPassed ? "var(--warning)" : passed ? "var(--success)" : "var(--danger)";
+
+    const autoPassBox = $("resultAutoPassBox");
+    if (autoPassBox) {
+      autoPassBox.classList.toggle("hidden", !autoPassed);
+    }
 
     const lockoutBox = $("resultLockoutBox");
     const nextExamBtn = $("nextExamBtn");
@@ -1069,7 +1101,8 @@
     const catFilter = $("reportCategoryFilter")?.value || "all";
 
     return state.history.filter((h) => {
-      if (statusFilter === "passed" && !h.passed) return false;
+      if (statusFilter === "passed" && (!h.passed || h.autoPassed)) return false;
+      if (statusFilter === "autopass" && !h.autoPassed) return false;
       if (statusFilter === "failed" && h.passed) return false;
       if (statusFilter === "timeout" && !h.timedOut) return false;
 
@@ -1226,7 +1259,7 @@
                 <td>${escapeHtml(h.lectureTitle || "")}</td>
                 <td><strong>${h.score}/${h.total}</strong> (${h.percent}%)</td>
                 <td style="white-space:nowrap;">${escapeHtml(used)}${h.timedOut ? ` <span class="badge badge-warning">Timeout</span>` : ""}</td>
-                <td><span class="badge ${h.passed ? "badge-success" : "badge-danger"}">${h.passed ? "PASSED" : "FAILED"}</span></td>
+                <td><span class="badge ${h.autoPassed ? "badge-warning" : h.passed ? "badge-success" : "badge-danger"}">${h.autoPassed ? "AUTO PASS (5 FAILS)" : h.passed ? "PASSED" : "FAILED"}</span></td>
               </tr>
             `;
           })
@@ -1255,7 +1288,7 @@
           h.score,
           h.total,
           h.percent,
-          h.passed ? "PASSED" : "FAILED",
+          h.autoPassed ? "AUTO PASS (5 FAILS)" : h.passed ? "PASSED" : "FAILED",
           h.elapsedSec ?? "",
           h.timedOut ? "YES" : "NO",
         ]

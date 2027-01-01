@@ -1730,11 +1730,37 @@ textarea {
 }
 
 .result-message {
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 600;
   color: #334155;
   margin: 8px auto 18px;
-  max-width: 560px;
+  max-width: 680px;
+  line-height: 1.55;
+}
+
+.auto-pass-box {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border: 2px solid #f59e0b;
+  border-radius: var(--radius-sm);
+  padding: 18px 22px;
+  margin: 14px auto 18px;
+  text-align: center;
+  max-width: 700px;
+  box-shadow: 0 8px 22px rgba(245, 158, 11, 0.18);
+}
+
+.auto-pass-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #92400e;
+  margin-bottom: 6px;
+}
+
+.auto-pass-text {
+  font-size: 20px;
+  font-weight: 600;
+  color: #78350f;
+  line-height: 1.55;
 }
 
 .result-metrics {
