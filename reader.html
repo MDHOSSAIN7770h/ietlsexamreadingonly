@@ -252,26 +252,98 @@
       background: #ffffff;
     }
 
-    /* Razor-Sharp Typeset HTML Book Page */
+    /* Razor-Sharp Typeset HTML Book Page — Luxury Off-White 25px Edition */
     .html-book-page {
-      padding: 48px 54px 40px;
-      background: #ffffff;
-      color: #0f172a;
+      padding: 46px 50px 42px;
+      background: #faf7f0;
+      color: #1e293b;
       font-family: "Georgia", "Times New Roman", serif;
-      font-size: 20px;
-      line-height: 1.75;
+      font-size: 25px;
+      line-height: 1.72;
     }
 
     .html-book-page h2 {
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 32px;
+      font-size: 36px;
       text-align: center;
-      letter-spacing: 0.08em;
-      color: #0f172a;
+      letter-spacing: 0.06em;
+      color: #1e3a8a;
       margin-bottom: 22px;
       padding-bottom: 12px;
-      border-bottom: 2px solid #cbd5e1;
+      border-bottom: 3px solid #d4a017;
     }
+
+    /* Multicolor Academic Highlight Utilities */
+    .mc-navy { color: #1e3a8a; font-weight: 700; }
+    .mc-crimson { color: #9f1239; font-weight: 700; }
+    .mc-emerald { color: #065f46; font-weight: 700; }
+    .mc-amber { color: #b45309; font-weight: 700; }
+    .mc-violet { color: #6d28d9; font-weight: 700; }
+
+    .vocab-gloss-box {
+      margin: 22px 0;
+      padding: 18px 22px;
+      border-radius: 12px;
+      background: #fffdf5;
+      border: 1.5px solid #d97706;
+      border-left: 6px solid #9f1239;
+      font-family: "Inter", sans-serif;
+      font-size: 20px;
+      line-height: 1.7;
+      color: #1e293b;
+    }
+
+    .vocab-gloss-box strong.gloss-title {
+      display: block;
+      color: #9f1239;
+      font-size: 21px;
+      margin-bottom: 8px;
+    }
+
+    .chapter-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+      justify-content: center;
+    }
+
+    .chapter-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: none;
+      font-family: "Inter", sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
+      transition: transform 0.15s ease;
+    }
+
+    .chapter-action-btn:hover { transform: translateY(-2px); }
+    .cab-blue { background: linear-gradient(90deg, #1d4ed8, #2563eb); }
+    .cab-emerald { background: linear-gradient(90deg, #059669, #10b981); }
+    .cab-crimson { background: linear-gradient(90deg, #9f1239, #e11d48); }
+    .cab-amber { background: linear-gradient(90deg, #d97706, #f59e0b); color: #0f172a; }
+
+    .level-badge {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-family: "Inter", sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .lb-basic { background: #dbeafe; color: #1e40af; }
+    .lb-inter { background: #d1fae5; color: #065f46; }
+    .lb-adv { background: #fce7f3; color: #9d174d; }
 
     .toc-row-list {
       list-style: none;
@@ -999,102 +1071,123 @@
           },
           {
             type: "html",
-            label: "Page 4 — How to Use This Book & 30-Day Quick Start (EN + বাংলা)",
+            label: "Page 4 — How to Use This Book & 30-Day Quick Start (Pro Edition)",
             html: `
               <div class="html-book-page">
-                <h2>HOW TO USE THIS BOOK &amp; 30-DAY QUICK START</h2>
+                <h2>4. HOW TO USE THIS BOOK &amp; 30-DAY QUICK START</h2>
                 <div class="bn-script">
-                  <strong>বাংলা ভূমিকা (Welcome Note):</strong> এই বইটি এমনভাবে তৈরি করা হয়েছে যাতে একজন <strong>শিক্ষার্থী নিজে নিজেই (Self-Study)</strong> পড়তে পারে এবং একজন <strong>শিক্ষক (Tutor) সরাসরি ক্লাসে</strong> এই বই থেকেই IELTS Speaking শেখাতে পারেন। প্রতিটি পেজ ধীরে ও মনোযোগ সহকারে পড়লে আপনার <strong>Wallet-এ +0.0010 Points</strong> যোগ হবে (<strong>1,000 Points = BDT 100 TK</strong>)।
+                  <span class="level-badge lb-basic">BASIC → ADVANCED • EN + বাংলা</span><br />
+                  এই বইটি একজন <span class="mc-navy">অভিজ্ঞ IELTS Examiner</span>-এর দৃষ্টিভঙ্গি থেকে লেখা হয়েছে। আপনি যদি <span class="mc-emerald">একদম শূন্য (Basic)</span> থেকে শুরু করেন অথবা <span class="mc-crimson">Band 8.5–9.0 (Advanced)</span> লক্ষ্য করেন — এই বইয়ের প্রতিটি অধ্যায় আপনাকে ধাপে ধাপে এগিয়ে নেবে এবং শিক্ষক (Tutor) সরাসরি ক্লাসে পড়াতে পারবেন।
                 </div>
+
+                <p style="margin:18px 0;">
+                  <span class="level-badge lb-basic">LEVEL 1 • BASIC (Band 5.0 → 6.0)</span><br />
+                  Start by building <span class="mc-navy">confidence</span> and clear sentence rhythm. Never give one-word answers. Every response should contain at least <span class="mc-emerald">2–3 connected sentences</span> using simple <span class="mc-amber">British RP contractions</span> (<em>I'm, don't, it's</em>).
+                </p>
+
+                <p style="margin:18px 0;">
+                  <span class="level-badge lb-inter">LEVEL 2 • INTERMEDIATE (Band 6.5 → 7.5)</span><br />
+                  Master <span class="mc-violet">coherence</span> and storytelling. Record one Cue Card daily with a strict <span class="mc-crimson">1-minute prep + 2-minute continuous talk</span>. Replace basic words like <em>good, bad, big</em> with precise academic collocations.
+                </p>
+
+                <p style="margin:18px 0;">
+                  <span class="level-badge lb-adv">LEVEL 3 • ADVANCED (Band 8.0 → 9.0)</span><br />
+                  Develop <span class="mc-emerald">nuanced opinions</span>, <span class="mc-navy">hedging</span> (<em>it could be argued that…</em>), natural self-correction, and effortless <span class="mc-amber">British RP intonation</span>.
+                </p>
+
                 <div class="tutor-box">
-                  <strong>👨‍🏫 Tutor Teaching Script (ক্লাসে পড়ানোর নিয়ম):</strong><br />
-                  1. <strong>Warm-up (5 min):</strong> Ask 3 Part-1 questions aloud from Page 7.<br />
-                  2. <strong>Phonetics Drill (5 min):</strong> Read 5 contractions from Page 11 in <em>British RP</em> using <strong>🔊 Listen (3×)</strong>.<br />
-                  3. <strong>Main Practice (15 min):</strong> Assign 1 Cue Card (Page 8–9) with strict <strong>1-minute prep + 2-minute talk</strong>.<br />
-                  4. <strong>Feedback &amp; Upgrade (5 min):</strong> Fix 2 pronunciation/grammar slips and upgrade 3 words using Page 12.
+                  <strong>👨‍🏫 Tutor Classroom Blueprint (30 Min Lesson):</strong><br />
+                  <span class="mc-navy">1. Warm-Up (5m):</span> Ask 3 Part-1 questions from Page 7.<br />
+                  <span class="mc-crimson">2. RP Phonetics Drill (5m):</span> Play <strong>🔊 Listen (3×)</strong> on Page 11 contractions.<br />
+                  <span class="mc-emerald">3. Live Cue Card (15m):</span> Student speaks 2 full minutes without pausing.<br />
+                  <span class="mc-amber">4. Upgrade &amp; Score (5m):</span> Correct 2 slips &amp; teach 3 Band-8 collocations.
                 </div>
-                <table class="book-table">
-                  <thead><tr><th>Daily Step</th><th>Time</th><th>English + বাংলা Action</th></tr></thead>
-                  <tbody>
-                    <tr><td><strong>Step 1: Listen &amp; Shadow</strong></td><td>10 min</td><td>Play <strong>🔊 Listen (3×)</strong> and repeat aloud — <em>ব্রিটিশ উচ্চারণে জোরে জোরে অনুশীলন করুন।</em></td></tr>
-                    <tr><td><strong>Step 2: Read Slowly</strong></td><td>15 min</td><td>Never rush! Stay ≥ 4s per page — <em>তাড়াহুড়া করলে Wallet থেকে পয়েন্ট কাটা যাবে!</em></td></tr>
-                    <tr><td><strong>Step 3: Record Voice</strong></td><td>10 min</td><td>Record 1 Cue Card on phone — <em>নিজের রেকর্ড শুনে ভুলগুলো নিজেই ধরুন।</em></td></tr>
-                    <tr><td><strong>Step 4: Practice Exam</strong></td><td>15 min</td><td>Sit for portal quizzes — <em>পরীক্ষায় পাস করে অতিরিক্ত Wallet পয়েন্ট জিতুন।</em></td></tr>
-                  </tbody>
-                </table>
-                <div class="book-callout">
-                  <strong>30-Day Quick Start Formula:</strong> Week 1 → Sounds &amp; Part 1 | Week 2 → Cue Cards 1–43 | Week 3 → Cue Cards 44–86 &amp; Part 3 | Week 4 → Full Timed Mock Tests. <em>(প্রতিদিন মাত্র ৫০ মিনিট নিয়মিত চর্চা করলেই Band 7.5–8.5+ সম্ভব!)</em>
+
+                <div class="vocab-gloss-box">
+                  <strong class="gloss-title">📘 Hard Words with Bangla Meaning (কঠিন শব্দের বাংলা অর্থ):</strong>
+                  • <span class="mc-navy">Coherence</span> — বক্তব্যের ধারাবাহিকতা ও যুক্তি<br />
+                  • <span class="mc-crimson">Nuanced</span> — সূক্ষ্ম ও ভারসাম্যপূর্ণ ভাবার্থযুক্ত<br />
+                  • <span class="mc-emerald">Collocation</span> — পাশাপাশি মানানসই শব্দজোড়া<br />
+                  • <span class="mc-amber">Hedging</span> — কৌশলী ও নম্রভাবে মতামত প্রকাশ<br />
+                  • <span class="mc-violet">Intonation</span> — কথা বলার সুর ও ওঠানামা
+                </div>
+
+                <div class="chapter-btn-row">
+                  <button type="button" class="chapter-action-btn cab-blue" data-goto-idx="4">Next: Test Format →</button>
+                  <button type="button" class="chapter-action-btn cab-crimson" data-goto-idx="9">British RP Lab →</button>
+                  <button type="button" class="chapter-action-btn cab-amber" data-goto-idx="10">Contractions →</button>
                 </div>
               </div>
             `,
-            audioText: "Page 4. How to use this book and 30-day quick start. This book is written in English and Bangla so both students and tutors can use it directly. Read every page steadily to earn 0.0010 points in your wallet.",
+            audioText: "Page 4. How to use this book and 30-day quick start. Level 1 Basic builds confidence and 2 to 3 sentence answers. Level 2 Intermediate builds coherence and storytelling. Level 3 Advanced develops nuanced opinions, hedging, and British RP intonation.",
           },
           {
             type: "html",
             label: "Page 5 — IELTS Speaking Test Format & Timing (Full Tutor Guide)",
             html: `
               <div class="html-book-page">
-                <h2>TEST FORMAT &amp; SCORING PILLARS</h2>
+                <h2>5. TEST FORMAT, TIMING &amp; SCORING PILLARS</h2>
+                <div class="bn-script">
+                  IELTS Speaking পরীক্ষা একজন প্রশিক্ষিত <span class="mc-crimson">Examiner</span>-এর সাথে মোট <span class="mc-navy">১১–১৪ মিনিটের</span> একটি স্বাভাবিক কথোপকথন। এটি মুখস্থ পরীক্ষা নয় — বরং আপনার <span class="mc-emerald">বাস্তব ইংরেজি দক্ষতার</span> প্রমাণ।
+                </div>
                 <div class="graphic-card">
                   <svg viewBox="0 0 760 190" role="img" aria-label="IELTS Speaking 3 Parts Timeline">
-                    <rect x="0" y="0" width="760" height="190" rx="10" fill="#f8fafc"/>
-                    <text x="380" y="28" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="800" fill="#0f172a">TOTAL INTERVIEW TIME: 11–14 MINUTES</text>
+                    <rect x="0" y="0" width="760" height="190" rx="10" fill="#fffdf5"/>
+                    <text x="380" y="28" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="800" fill="#1e3a8a">TOTAL INTERVIEW TIME: 11–14 MINUTES</text>
                     <rect x="24" y="48" width="222" height="120" rx="12" fill="#1d4ed8"/>
                     <text x="135" y="78" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" font-weight="800" fill="#fde68a">PART 1 • 4–5 MIN</text>
                     <text x="135" y="106" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#fff">Intro &amp; Everyday Topics</text>
-                    <text x="135" y="128" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#dbeafe">Home, Work, Hobbies, Daily Life</text>
-                    <text x="135" y="150" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#fef08a">Answer in 2–3 natural sentences</text>
+                    <text x="135" y="128" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#dbeafe">Home, Work, Hobbies</text>
+                    <text x="135" y="150" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#fef08a">2–3 Natural Sentences</text>
                     <polygon points="252,108 266,99 266,117" fill="#94a3b8"/>
                     <rect x="270" y="48" width="222" height="120" rx="12" fill="#881337"/>
                     <text x="381" y="78" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" font-weight="800" fill="#fde68a">PART 2 • 3–4 MIN</text>
                     <text x="381" y="106" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#fff">Long Turn (Cue Card)</text>
-                    <text x="381" y="128" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#ffe4e6">1 Min Prep + Up to 2 Min Talk</text>
-                    <text x="381" y="150" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#fef08a">Tell a vivid story with details</text>
+                    <text x="381" y="128" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#ffe4e6">1m Prep + 2m Talk</text>
+                    <text x="381" y="150" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#fef08a">Vivid Personal Story</text>
                     <polygon points="498,108 512,99 512,117" fill="#94a3b8"/>
                     <rect x="516" y="48" width="220" height="120" rx="12" fill="#065f46"/>
                     <text x="626" y="78" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" font-weight="800" fill="#fde68a">PART 3 • 4–5 MIN</text>
                     <text x="626" y="106" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#fff">Abstract Discussion</text>
-                    <text x="626" y="128" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#d1fae5">Opinions, Trends, Society</text>
-                    <text x="626" y="150" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#fef08a">Use AREA (Answer-Reason-Ex-Alt)</text>
+                    <text x="626" y="128" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#d1fae5">Opinions &amp; Society</text>
+                    <text x="626" y="150" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#fef08a">Use AREA Method</text>
                   </svg>
                   <div class="graphic-caption">Figure 1: Complete IELTS Speaking Interview Structure (Parts 1, 2 &amp; 3)</div>
                 </div>
-                <div class="graphic-card">
-                  <svg viewBox="0 0 760 175" role="img" aria-label="4 Equal 25 Percent Assessment Criteria">
-                    <text x="380" y="24" text-anchor="middle" font-family="Inter,sans-serif" font-size="14.5" font-weight="800" fill="#0f172a">HOW EXAMINERS SCORE YOU (25% EACH)</text>
-                    <rect x="24" y="42" width="712" height="22" rx="11" fill="#e2e8f0"/>
-                    <rect x="24" y="42" width="178" height="22" rx="11" fill="#2563eb"/>
-                    <rect x="202" y="42" width="178" height="22" fill="#059669"/>
-                    <rect x="380" y="42" width="178" height="22" fill="#d97706"/>
-                    <rect x="558" y="42" width="178" height="22" rx="11" fill="#7c3aed"/>
-                    <text x="113" y="57" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="800" fill="#fff">FC • 25%</text>
-                    <text x="291" y="57" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="800" fill="#fff">LR • 25%</text>
-                    <text x="469" y="57" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="800" fill="#fff">GRA • 25%</text>
-                    <text x="647" y="57" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="800" fill="#fff">PR • 25%</text>
-                    <text x="36" y="92" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#1e40af">FC — Fluency &amp; Coherence</text>
-                    <text x="36" y="110" font-family="Inter,sans-serif" font-size="12" fill="#475569">Natural speed, rare pauses, smooth linkers.</text>
-                    <text x="396" y="92" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#047857">LR — Lexical Resource</text>
-                    <text x="396" y="110" font-family="Inter,sans-serif" font-size="12" fill="#475569">Collocations, paraphrasing, natural idioms.</text>
-                    <text x="36" y="138" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#b45309">GRA — Grammatical Range</text>
-                    <text x="36" y="156" font-family="Inter,sans-serif" font-size="12" fill="#475569">Mix of tenses, conditionals, accurate clauses.</text>
-                    <text x="396" y="138" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#6d28d9">PR — British RP Pronunciation</text>
-                    <text x="396" y="156" font-family="Inter,sans-serif" font-size="12" fill="#475569">Clear sounds, word stress, natural intonation.</text>
-                  </svg>
-                  <div class="graphic-caption">Figure 2: Four Equal Assessment Pillars in IELTS Speaking</div>
+
+                <div class="tutor-box">
+                  <strong>🎓 Basic vs Band 8+ Live Comparison (সরাসরি তুলনা):</strong><br />
+                  <span class="mc-crimson">Q: "Do you enjoy reading books?"</span><br />
+                  • <span class="mc-amber">Basic (Band 5):</span> <em>"Yes, I like reading. It is good."</em><br />
+                  • <span class="mc-emerald">Advanced (Band 8.5):</span> <em>"Definitely! I'm an <span class="mc-navy">avid reader</span> — reading helps me <span class="mc-violet">unwind</span> after a hectic day and broadens my <span class="mc-crimson">perspective</span> on world history."</em>
+                </div>
+
+                <div class="vocab-gloss-box">
+                  <strong class="gloss-title">📘 Hard Words with Bangla Meaning (কঠিন শব্দের বাংলা অর্থ):</strong>
+                  • <span class="mc-navy">Avid reader</span> — প্রচণ্ড বইপ্রেমী / নিয়মিত পাঠক<br />
+                  • <span class="mc-violet">Unwind</span> — ক্লান্তি দূর করে মানসিকভাবে বিশ্রাম নেওয়া<br />
+                  • <span class="mc-crimson">Perspective</span> — দৃষ্টিভঙ্গি / দেখার ধরন<br />
+                  • <span class="mc-emerald">Abstract</span> — বিমূর্ত / সাধারণ ধারণামূলক প্রশ্ন<br />
+                  • <span class="mc-amber">Articulate</span> — স্পষ্ট ও সাবলীলভাবে মত প্রকাশ করা
+                </div>
+
+                <div class="chapter-btn-row">
+                  <button type="button" class="chapter-action-btn cab-emerald" data-goto-idx="5">Next: Band 5→9 Roadmap →</button>
+                  <button type="button" class="chapter-action-btn cab-blue" data-goto-idx="6">156 Part 1 Topics →</button>
                 </div>
               </div>
             `,
-            audioText: "Page 4. Test Format and Scoring Pillars. Total interview time is 11 to 14 minutes across 3 parts. Part 1 is 4 to 5 minutes of everyday topics. Part 2 is a 3 to 4 minute cue card long turn with 1 minute prep and 2 minutes speaking. Part 3 is a 4 to 5 minute abstract discussion. Examiners score 25 percent each on Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy, and Pronunciation.",
+            audioText: "Page 5. IELTS Speaking Test Format and Timing. Eleven to fourteen minutes total across Part 1 everyday topics, Part 2 long turn cue card, and Part 3 abstract discussion. Compare Basic answers with Band 8.5 answers using words like avid reader, unwind, and perspective.",
           },
           {
             type: "html",
             label: "Page 6 — Band 5 to 9 Roadmap (খাঁটি বাংলায়), Starters & Fillers",
             html: `
               <div class="html-book-page">
-                <h2>BAND 5 TO 9 ROADMAP (খাঁটি বাংলায়)</h2>
+                <h2>6. BAND 5 TO 9 ROADMAP (খাঁটি বাংলায়)</h2>
                 <div class="graphic-card">
                   <svg viewBox="0 0 760 150" role="img" aria-label="Band 5 to 9 Progression Chart">
-                    <text x="380" y="22" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#0f172a">YOUR SPEAKING BAND CLIMB</text>
+                    <text x="380" y="22" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1e3a8a">YOUR SPEAKING BAND CLIMB (5 → 9)</text>
                     <rect x="44" y="96" width="110" height="36" rx="8" fill="#cbd5e1"/>
                     <text x="99" y="119" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#0f172a">Band 5</text>
                     <rect x="184" y="80" width="110" height="52" rx="8" fill="#60a5fa"/>
@@ -1106,23 +1199,42 @@
                     <rect x="604" y="34" width="110" height="98" rx="8" fill="#b45309"/>
                     <text x="659" y="88" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="900" fill="#fef08a">Band 9 ★</text>
                   </svg>
-                  <div class="graphic-caption">Figure 3: Step-by-Step Progression from Band 5 to Band 9</div>
+                  <div class="graphic-caption">Figure 3: Band 5 to Band 9 Mastery Progression</div>
                 </div>
-                <div class="book-callout">
-                  <strong>মূল বাংলা নির্দেশনা:</strong> মুখস্থ উত্তর বলবেন না — পরীক্ষক সাথে সাথে বুঝতে পারেন! স্বাভাবিক গতিতে (British RP tone), ছোট ছোট বিরতিতে এবং <strong>contractions</strong> ব্যবহার করে কথা বলুন।
+
+                <div class="bn-script">
+                  • <span class="mc-amber">Band 5 (Modest):</span> বারবার আটকে যায়, ছোট বাক্য, সীমিত শব্দভান্ডার।<br />
+                  • <span class="mc-navy">Band 6 (Competent):</span> মোটামুটি কথা বলতে পারে, কিন্তু মাঝে মাঝে ব্যাকরণ ভুল ও পুনরাবৃত্তি হয়।<br />
+                  • <span class="mc-emerald">Band 7 (Good):</span> সাবলীল, সুন্দর linkers ব্যবহার করে ও ভুল খুব কম।<br />
+                  • <span class="mc-crimson">Band 8–9 (Expert):</span> স্বাভাবিক <span class="mc-violet">British RP</span> গতি, শক্তিশালী collocations, কোনো দ্বিধা ছাড়াই গভীর মতামত প্রকাশ।
                 </div>
+
                 <table class="book-table">
-                  <thead><tr><th>Purpose</th><th>Natural High-Band Starters &amp; Gap Fillers</th></tr></thead>
+                  <thead><tr><th>Purpose</th><th>Band 8+ Starters &amp; Natural Gap Fillers</th></tr></thead>
                   <tbody>
-                    <tr><td><strong>Opening</strong></td><td><em>To be completely honest… • As a matter of fact… • Well, off the top of my head…</em></td></tr>
-                    <tr><td><strong>Buying Time</strong></td><td><em>That's a really thought-provoking question… • Let me think for a second…</em></td></tr>
-                    <tr><td><strong>Adding Depth</strong></td><td><em>What's more… • On top of that… • A prime example of this is…</em></td></tr>
-                    <tr><td><strong>Self-Repair</strong></td><td><em>Or rather… • What I meant to say was… • To put it more precisely…</em></td></tr>
+                    <tr><td><strong class="mc-navy">Opening</strong></td><td><em>To be completely honest… • As a matter of fact… • Off the top of my head…</em></td></tr>
+                    <tr><td><strong class="mc-emerald">Buying Time</strong></td><td><em>That's a really <span class="mc-crimson">thought-provoking</span> question… • Let me think for a moment…</em></td></tr>
+                    <tr><td><strong class="mc-amber">Adding Depth</strong></td><td><em>What's more… • On top of that… • A <span class="mc-violet">compelling</span> example is…</em></td></tr>
+                    <tr><td><strong class="mc-crimson">Self-Repair</strong></td><td><em>Or rather… • What I meant to say was… • To put it more precisely…</em></td></tr>
                   </tbody>
                 </table>
+
+                <div class="vocab-gloss-box">
+                  <strong class="gloss-title">📘 Hard Words with Bangla Meaning (কঠিন শব্দের বাংলা অর্থ):</strong>
+                  • <span class="mc-crimson">Thought-provoking</span> — চিন্তা-উদ্দীপক / ভাবিয়ে তোলে এমন<br />
+                  • <span class="mc-violet">Compelling</span> — অত্যন্ত জোরালো ও বিশ্বাসযোগ্য<br />
+                  • <span class="mc-navy">Competent</span> — দক্ষ ও যোগ্য<br />
+                  • <span class="mc-emerald">Spontaneous</span> — স্বতঃস্ফূর্ত / মুখস্থ নয় এমন<br />
+                  • <span class="mc-amber">Hesitation</span> — কথা বলার সময় দ্বিধা বা থেমে যাওয়া
+                </div>
+
+                <div class="chapter-btn-row">
+                  <button type="button" class="chapter-action-btn cab-blue" data-goto-idx="6">Start 156 Part 1 Topics →</button>
+                  <button type="button" class="chapter-action-btn cab-crimson" data-goto-idx="7">Cue Cards 1–43 →</button>
+                </div>
               </div>
             `,
-            audioText: "Page 5. Band 5 to 9 Roadmap in Bangla, plus natural starters and gap fillers. Never memorize answers. Speak naturally with contractions. Use openers like To be completely honest, or Well, off the top of my head, and natural gap fillers like That's a really thought-provoking question.",
+            audioText: "Page 6. Band 5 to 9 Roadmap in Bangla, plus high-band starters and gap fillers. Avoid hesitation and speak spontaneously using natural starters like to be completely honest, or that's a really thought-provoking question.",
           },
           {
             type: "html",
