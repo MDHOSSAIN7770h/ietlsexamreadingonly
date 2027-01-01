@@ -2395,7 +2395,7 @@ Each object in the JSON array MUST have:
                     <div class="cam-test-row">
                       <div style="flex:1;min-width:120px;">
                         <strong>Test ${t.testNumber}</strong>
-                        <div style="font-size:12px;color:var(--text-muted);">${escapeHtml(t.topic)}</div>
+                        <div style="font-size:15px;color:var(--text-muted);line-height:1.35;">${escapeHtml(t.topic)}</div>
                       </div>
                       <div class="cam-test-actions">
                         <button type="button" class="btn btn-primary btn-sm" style="padding:5px 10px;font-size:12px;" data-cam-start="${escapeHtml(t.id)}">Start CBT</button>
