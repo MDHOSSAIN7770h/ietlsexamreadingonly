@@ -64,7 +64,7 @@ body {
   background-attachment: fixed;
   color: var(--text);
   min-height: 100vh;
-  font-size: 22px;
+  font-size: 20px;
   line-height: 1.55;
 }
 
@@ -870,7 +870,7 @@ h3 {
 }
 
 .hero-lead {
-  font-size: 22px;
+  font-size: 20px;
   color: #334155;
   margin-bottom: 24px;
   max-width: 680px;
@@ -878,7 +878,7 @@ h3 {
 
 .card-subtitle, .section-sub {
   color: var(--text-muted);
-  font-size: 22px;
+  font-size: 20px;
   margin-top: 4px;
 }
 
@@ -1003,7 +1003,7 @@ h3 {
 
 .home-bottom-banner span {
   display: block;
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 700;
   color: #ffffff;
 }
@@ -1040,7 +1040,7 @@ h3 {
   padding: 16px 20px;
   margin-bottom: 18px;
   color: #78350f;
-  font-size: 22px;
+  font-size: 20px;
   line-height: 1.65;
   box-shadow: var(--shadow-sm);
 }
@@ -1064,7 +1064,7 @@ h3 {
   list-style: none;
   display: grid;
   gap: 10px;
-  font-size: 22px;
+  font-size: 20px;
   color: #334155;
 }
 
@@ -1360,7 +1360,7 @@ textarea {
 }
 
 .category-card p {
-  font-size: 22px;
+  font-size: 20px;
   color: #334155;
   flex: 1;
   line-height: 1.5;
@@ -1491,7 +1491,7 @@ textarea {
 }
 
 .briefing-summary {
-  font-size: 22px;
+  font-size: 20px;
   color: #334155;
   margin-bottom: 18px;
 }
