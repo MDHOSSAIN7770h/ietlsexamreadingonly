@@ -432,6 +432,82 @@
       font-weight: 800;
     }
 
+    /* Dedication Page (immediately after Cover) */
+    .dedication-page {
+      min-height: 680px;
+      padding: 64px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(251, 191, 36, 0.14), transparent 58%),
+        linear-gradient(180deg, #fffdf8 0%, #fef9ee 50%, #fffdf8 100%);
+      border: 4px double #d4a017;
+      margin: 18px;
+      border-radius: 6px;
+      color: #1e293b;
+      font-family: "Playfair Display", Georgia, serif;
+    }
+
+    .dedication-ornament {
+      font-size: 28px;
+      color: #b45309;
+      letter-spacing: 0.3em;
+      margin-bottom: 18px;
+    }
+
+    .dedication-label {
+      font-family: "Inter", sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #92400e;
+      margin-bottom: 22px;
+    }
+
+    .dedication-divider {
+      width: 140px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #d4a017, transparent);
+      margin: 18px auto 24px;
+    }
+
+    .dedication-body {
+      max-width: 600px;
+      font-size: 26px;
+      line-height: 1.75;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: 0.02em;
+    }
+
+    .dedication-names {
+      color: #881337;
+      font-weight: 900;
+    }
+
+    .dedication-sign {
+      margin-top: 34px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #92400e;
+    }
+
+    @media (max-width: 720px) {
+      .dedication-page {
+        min-height: 520px;
+        padding: 36px 22px;
+        margin: 10px;
+      }
+      .dedication-body {
+        font-size: 20px;
+      }
+    }
+
     /* Contents Drawer */
     .contents-overlay {
       position: fixed;
@@ -586,6 +662,25 @@
             type: "cover",
             label: "Cover Page — IELTS SPEAKING by MD HOSSAIN",
             audioText: "IELTS Speaking by MD Hossain. Official Master Series, Band 8.5 plus edition. Part 1 with 156 topics, and Part 2 and 3 Cue Cards with 86 sample answers.",
+          },
+          {
+            type: "dedication",
+            label: "Dedication — MD HOSSAIN",
+            html: `
+              <div class="dedication-page">
+                <div class="dedication-ornament">❦ &nbsp; ✦ &nbsp; ❦</div>
+                <div class="dedication-label">DEDICATED TO</div>
+                <div class="dedication-divider"></div>
+                <p class="dedication-body">
+                  MY LATE MOTHER <span class="dedication-names">MOST SHAHANAZ BEGUM</span><br />
+                  AND MY DAUGHTER :<br />
+                  <span class="dedication-names">MST: ASTHA HOSSAIN</span>
+                </p>
+                <div class="dedication-divider"></div>
+                <div class="dedication-sign">.............. MDHOSSAIN</div>
+              </div>
+            `,
+            audioText: "Dedicated to: My late mother Most Shahanaz Begum, and my daughter: Mst Astha Hossain. MD Hossain.",
           },
           {
             type: "html",
@@ -748,6 +843,25 @@
             audioText: "IELTS Reading by MD Hossain. Official Master Series, Band 8.5 plus edition. Complete guide to skimming, scanning, True False Not Given, matching headings, and vocabulary.",
           },
           {
+            type: "dedication",
+            label: "Dedication — MD HOSSAIN",
+            html: `
+              <div class="dedication-page">
+                <div class="dedication-ornament">❦ &nbsp; ✦ &nbsp; ❦</div>
+                <div class="dedication-label">DEDICATED TO</div>
+                <div class="dedication-divider"></div>
+                <p class="dedication-body">
+                  MY LATE MOTHER <span class="dedication-names">MOST SHAHANAZ BEGUM</span><br />
+                  AND MY DAUGHTER :<br />
+                  <span class="dedication-names">MST: ASTHA HOSSAIN</span>
+                </p>
+                <div class="dedication-divider"></div>
+                <div class="dedication-sign">.............. MDHOSSAIN</div>
+              </div>
+            `,
+            audioText: "Dedicated to: My late mother Most Shahanaz Begum, and my daughter: Mst Astha Hossain. MD Hossain.",
+          },
+          {
             type: "html",
             label: "Page 1 — Core Exam Rules (গুরুত্বপূর্ণ নির্দেশনাবলী)",
             html: `
@@ -830,6 +944,25 @@
             audioText: "IELTS Writing by MD Hossain. Official Master Series, Band 8.5 plus edition. Step-by-step Task 1 and Task 2 essay blueprints and academic linking expressions.",
           },
           {
+            type: "dedication",
+            label: "Dedication — MD HOSSAIN",
+            html: `
+              <div class="dedication-page">
+                <div class="dedication-ornament">❦ &nbsp; ✦ &nbsp; ❦</div>
+                <div class="dedication-label">DEDICATED TO</div>
+                <div class="dedication-divider"></div>
+                <p class="dedication-body">
+                  MY LATE MOTHER <span class="dedication-names">MOST SHAHANAZ BEGUM</span><br />
+                  AND MY DAUGHTER :<br />
+                  <span class="dedication-names">MST: ASTHA HOSSAIN</span>
+                </p>
+                <div class="dedication-divider"></div>
+                <div class="dedication-sign">.............. MDHOSSAIN</div>
+              </div>
+            `,
+            audioText: "Dedicated to: My late mother Most Shahanaz Begum, and my daughter: Mst Astha Hossain. MD Hossain.",
+          },
+          {
             type: "html",
             label: "Page 1 — Format & Band Score Criteria",
             html: `
@@ -889,6 +1022,25 @@
             type: "cover",
             label: "Cover Page — IELTS LISTENING by MD HOSSAIN",
             audioText: "IELTS Listening by MD Hossain. Official Master Series, Band 8.5 plus edition. Complete strategies for Sections 1 to 4, distractors, and spelling accuracy.",
+          },
+          {
+            type: "dedication",
+            label: "Dedication — MD HOSSAIN",
+            html: `
+              <div class="dedication-page">
+                <div class="dedication-ornament">❦ &nbsp; ✦ &nbsp; ❦</div>
+                <div class="dedication-label">DEDICATED TO</div>
+                <div class="dedication-divider"></div>
+                <p class="dedication-body">
+                  MY LATE MOTHER <span class="dedication-names">MOST SHAHANAZ BEGUM</span><br />
+                  AND MY DAUGHTER :<br />
+                  <span class="dedication-names">MST: ASTHA HOSSAIN</span>
+                </p>
+                <div class="dedication-divider"></div>
+                <div class="dedication-sign">.............. MDHOSSAIN</div>
+              </div>
+            `,
+            audioText: "Dedicated to: My late mother Most Shahanaz Begum, and my daughter: Mst Astha Hossain. MD Hossain.",
           },
           {
             type: "html",
@@ -1151,7 +1303,7 @@
 
     function resetSlowReadTimer(pageObj) {
       clearTimeout(slowReadTimer);
-      if (!pageObj || pageObj.type === "cover") return;
+      if (!pageObj || pageObj.type === "cover" || pageObj.type === "dedication") return;
       slowReadTimer = setTimeout(() => {
         if (!audioActive) {
           triggerPaceAlert("slow");
@@ -1174,7 +1326,11 @@
         void sheet.offsetWidth; // trigger reflow for smooth 3D replay
         sheet.classList.add(currentIdx > prevIdx ? "flip-next" : "flip-prev");
 
-        const isTooFast = prevPage && prevPage.type !== "cover" && timeSpentMs < MIN_READ_TIME_MS;
+        const isTooFast =
+          prevPage &&
+          prevPage.type !== "cover" &&
+          prevPage.type !== "dedication" &&
+          timeSpentMs < MIN_READ_TIME_MS;
         if (isTooFast) {
           pagesReadStreak = 0;
           setTimeout(() => triggerPaceAlert("fast"), 200);
@@ -1207,7 +1363,7 @@
           </div>
           <div class="page-caption">${p.label}</div>
         `;
-      } else if (p.type === "html") {
+      } else if (p.type === "html" || p.type === "dedication") {
         sheet.innerHTML = `${p.html}<div class="page-caption">${p.label}</div>`;
       } else {
         sheet.innerHTML = `
