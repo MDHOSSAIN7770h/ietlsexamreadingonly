@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Official IELTS Books by MD HOSSAIN — Reading, Writing, Speaking &amp; Listening</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #071120;
+      --gold: #fbbf24;
+      --gold-deep: #b45309;
+      --gold-light: #fef3c7;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.16), transparent 36%),
+        radial-gradient(circle at 85% 18%, rgba(251, 191, 36, 0.14), transparent 34%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.12), transparent 42%),
+        linear-gradient(180deg, #060e1a 0%, #0b192c 52%, #071120 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding-bottom: 64px;
+    }
+
+    /* Top Bar */
+    .books-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 17, 32, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.28);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      font-size: 14px;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fef3c7;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .btn-back:hover {
+      background: rgba(251, 191, 36, 0.22);
+      transform: translateX(-3px);
+    }
+
+    /* Hero */
+    .books-hero {
+      max-width: 1180px;
+      margin: 44px auto 34px;
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .books-hero h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(32px, 4.6vw, 54px);
+      font-weight: 900;
+      line-height: 1.12;
+      background: linear-gradient(90deg, #ffffff 0%, #fef3c7 50%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 14px;
+    }
+
+    .books-hero p {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Grid of 4 Luxury 3D Books */
+    .books-grid {
+      max-width: 1280px;
+      margin: 28px auto 0;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+    }
+
+    .book-showcase-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    /* 3D Hardcover Book Stage */
+    .book-3d-wrap {
+      perspective: 1200px;
+      width: 100%;
+      max-width: 270px;
+    }
+
+    .book-cover {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4.35;
+      border-radius: 6px 14px 14px 6px;
+      overflow: hidden;
+      padding: 20px 18px 18px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      color: #fff;
+      transform: rotateY(-11deg) rotateX(2deg);
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      box-shadow:
+        -10px 12px 24px rgba(0, 0, 0, 0.55),
+        8px 0 0 #e2e8f0,
+        10px 2px 0 #cbd5e1,
+        12px 14px 30px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+    }
+
+    .book-3d-wrap:hover .book-cover {
+      transform: rotateY(0deg) rotateX(0deg) translateY(-10px) scale(1.03);
+      box-shadow:
+        0 26px 46px rgba(0, 0, 0, 0.65),
+        0 0 28px rgba(251, 191, 36, 0.35),
+        6px 0 0 #e2e8f0,
+        8px 2px 0 #cbd5e1;
+    }
+
+    /* Realistic Spine Crease & Gloss Sheen */
+    .book-cover::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 16px;
+      background: linear-gradient(90deg, rgba(0,0,0,0.48) 0%, rgba(255,255,255,0.22) 45%, rgba(0,0,0,0.25) 100%);
+      z-index: 3;
+    }
+
+    .book-cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 80% 12%, rgba(255,255,255,0.22), transparent 38%),
+        linear-gradient(125deg, transparent 30%, rgba(255,255,255,0.08) 50%, transparent 70%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Unique Book Color Editions */
+    .cover-reading {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.25), transparent 55%),
+        linear-gradient(160deg, #071936 0%, #0c4a6e 52%, #071120 100%);
+    }
+
+    .cover-writing {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(52, 211, 153, 0.26), transparent 55%),
+        linear-gradient(160deg, #052e23 0%, #065f46 52%, #041f18 100%);
+    }
+
+    .cover-speaking {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(251, 113, 133, 0.26), transparent 55%),
+        linear-gradient(160deg, #3b0a18 0%, #881337 52%, #240610 100%);
+    }
+
+    .cover-listening {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(167, 139, 250, 0.28), transparent 55%),
+        linear-gradient(160deg, #1e1042 0%, #4c1d95 52%, #13092b 100%);
+    }
+
+    .cover-inner {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .cover-top-band {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.45);
+      padding-bottom: 6px;
+    }
+
+    .cover-edition-pill {
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      color: #0f172a;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 8px;
+      font-weight: 900;
+    }
+
+    .cover-title-block {
+      margin-top: 8px;
+    }
+
+    .cover-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.24em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .cover-main-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+      margin: 4px 0;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    .cover-tagline {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.86);
+      letter-spacing: 0.05em;
+    }
+
+    /* Author Portrait Frame on Every Cover */
+    .cover-author-frame {
+      margin: 10px auto 8px;
+      width: 114px;
+      height: 114px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 50%, #b45309 100%);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), 0 0 18px rgba(251, 191, 36, 0.35);
+    }
+
+    .cover-author-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 50%;
+      display: block;
+      background: #fff;
+    }
+
+    .cover-author-name {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #fde68a;
+      font-weight: 700;
+    }
+
+    .cover-author-name strong {
+      display: block;
+      font-size: 16px;
+      color: #ffffff;
+      letter-spacing: 0.1em;
+      margin-top: 2px;
+    }
+
+    .cover-footer {
+      border-top: 1px solid rgba(251, 191, 36, 0.45);
+      padding-top: 6px;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.88);
+      font-weight: 700;
+    }
+
+    /* Info & CTA Under Each Book */
+    .book-details {
+      width: 100%;
+      max-width: 280px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .book-details h3 {
+      font-size: 18px;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .book-details p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .btn-order-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #16a34a, #22c55e);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(34, 197, 94, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-order-wa:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(34, 197, 94, 0.5);
+    }
+
+    .promo-footer-banner {
+      max-width: 1180px;
+      margin: 44px auto 0;
+      padding: 22px 26px;
+      border-radius: 16px;
+      background: linear-gradient(95deg, rgba(251, 191, 36, 0.16), rgba(14, 165, 233, 0.14));
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      text-align: center;
+      font-size: 17px;
+      color: #fef3c7;
+    }
+
+    @media (max-width: 1140px) {
+      .books-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 620px) {
+      .books-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="books-topbar">
+    <a href="./index.html" class="brand-link">
+      <div class="brand-badge">IELTS</div>
+      <div>
+        <div style="font-weight:800;font-size:15px;">Official Book Series by MD HOSSAIN</div>
+        <div style="font-size:12px;color:#93c5fd;">Reading • Writing • Speaking • Listening</div>
+      </div>
+    </a>
+    <a href="./index.html" class="btn-back">← Back to Exam Portal</a>
+  </header>
+
+  <section class="books-hero">
+    <div class="hero-pill">Premium Author Collection • 2027 Edition</div>
+    <h1>Master IELTS Books by MD HOSSAIN</h1>
+    <p>Four luxury, exam-focused hardcover editions engineered to take you from foundation to Band 8+ across every IELTS module — Reading, Writing, Speaking &amp; Listening.</p>
+  </section>
+
+  <section class="books-grid">
+    <!-- BOOK 1: READING -->
+    <article class="book-showcase-item">
+      <div class="book-3d-wrap">
+        <div class="book-cover cover-reading">
+          <div class="cover-inner">
+            <div class="cover-top-band">
+              <span>Master Series • 01</span>
+              <span class="cover-edition-pill">BAND 8.5+</span>
+            </div>
+            <div class="cover-title-block">
+              <div class="cover-kicker">IELTS</div>
+              <div class="cover-main-title">READING</div>
+              <div class="cover-tagline">Skimming • Scanning • T/F/NG • MCQ</div>
+            </div>
+            <div class="cover-author-frame">
+              <img src="./md-hossain.jpg" alt="MD HOSSAIN" />
+            </div>
+            <div class="cover-author-name">
+              AUTHORED BY
+              <strong>MD HOSSAIN</strong>
+            </div>
+            <div class="cover-footer">CBT Practice &amp; Bangla Explanations</div>
+          </div>
+        </div>
+      </div>
+      <div class="book-details">
+        <h3>IELTS READING</h3>
+        <p>Complete strategies, 50-MCQ drills, Cambridge-style passages &amp; Bangla hard-word glossary.</p>
+        <a href="https://wa.me/8801758871568?text=I%20want%20to%20order%20the%20IELTS%20READING%20Book%20by%20MD%20HOSSAIN" target="_blank" rel="noopener noreferrer" class="btn-order-wa">💬 Order on WhatsApp</a>
+      </div>
+    </article>
+
+    <!-- BOOK 2: WRITING -->
+    <article class="book-showcase-item">
+      <div class="book-3d-wrap">
+        <div class="book-cover cover-writing">
+          <div class="cover-inner">
+            <div class="cover-top-band">
+              <span>Master Series • 02</span>
+              <span class="cover-edition-pill">BAND 8.5+</span>
+            </div>
+            <div class="cover-title-block">
+              <div class="cover-kicker">IELTS</div>
+              <div class="cover-main-title">WRITING</div>
+              <div class="cover-tagline">Task 1 Graphs • Task 2 Essays</div>
+            </div>
+            <div class="cover-author-frame">
+              <img src="./md-hossain.jpg" alt="MD HOSSAIN" />
+            </div>
+            <div class="cover-author-name">
+              AUTHORED BY
+              <strong>MD HOSSAIN</strong>
+            </div>
+            <div class="cover-footer">High-Band Templates &amp; Model Answers</div>
+          </div>
+        </div>
+      </div>
+      <div class="book-details">
+        <h3>IELTS WRITING</h3>
+        <p>Step-by-step Task 1 &amp; Task 2 structures, coherence boosters, and Band 8+ sample essays.</p>
+        <a href="https://wa.me/8801758871568?text=I%20want%20to%20order%20the%20IELTS%20WRITING%20Book%20by%20MD%20HOSSAIN" target="_blank" rel="noopener noreferrer" class="btn-order-wa">💬 Order on WhatsApp</a>
+      </div>
+    </article>
+
+    <!-- BOOK 3: SPEAKING -->
+    <article class="book-showcase-item">
+      <div class="book-3d-wrap">
+        <div class="book-cover cover-speaking">
+          <div class="cover-inner">
+            <div class="cover-top-band">
+              <span>Master Series • 03</span>
+              <span class="cover-edition-pill">BAND 8.5+</span>
+            </div>
+            <div class="cover-title-block">
+              <div class="cover-kicker">IELTS</div>
+              <div class="cover-main-title">SPEAKING</div>
+              <div class="cover-tagline">Part 1 • Cue Cards • Part 3</div>
+            </div>
+            <div class="cover-author-frame">
+              <img src="./md-hossain.jpg" alt="MD HOSSAIN" />
+            </div>
+            <div class="cover-author-name">
+              AUTHORED BY
+              <strong>MD HOSSAIN</strong>
+            </div>
+            <div class="cover-footer">Fluency, Pronunciation &amp; Natural Idioms</div>
+          </div>
+        </div>
+      </div>
+      <div class="book-details">
+        <h3>IELTS SPEAKING</h3>
+        <p>Ready cue-card frameworks, confidence drills, phonetics tips &amp; real examiner questions.</p>
+        <a href="https://wa.me/8801758871568?text=I%20want%20to%20order%20the%20IELTS%20SPEAKING%20Book%20by%20MD%20HOSSAIN" target="_blank" rel="noopener noreferrer" class="btn-order-wa">💬 Order on WhatsApp</a>
+      </div>
+    </article>
+
+    <!-- BOOK 4: LISTENING -->
+    <article class="book-showcase-item">
+      <div class="book-3d-wrap">
+        <div class="book-cover cover-listening">
+          <div class="cover-inner">
+            <div class="cover-top-band">
+              <span>Master Series • 04</span>
+              <span class="cover-edition-pill">BAND 8.5+</span>
+            </div>
+            <div class="cover-title-block">
+              <div class="cover-kicker">IELTS</div>
+              <div class="cover-main-title">LISTENING</div>
+              <div class="cover-tagline">Sections 1–4 • Distractor Mastery</div>
+            </div>
+            <div class="cover-author-frame">
+              <img src="./md-hossain.jpg" alt="MD HOSSAIN" />
+            </div>
+            <div class="cover-author-name">
+              AUTHORED BY
+              <strong>MD HOSSAIN</strong>
+            </div>
+            <div class="cover-footer">Signposting, Maps &amp; Spelling Drills</div>
+          </div>
+        </div>
+      </div>
+      <div class="book-details">
+        <h3>IELTS LISTENING</h3>
+        <p>Accent training, distractor traps, map labelling strategies &amp; full practice sets.</p>
+        <a href="https://wa.me/8801758871568?text=I%20want%20to%20order%20the%20IELTS%20LISTENING%20Book%20by%20MD%20HOSSAIN" target="_blank" rel="noopener noreferrer" class="btn-order-wa">💬 Order on WhatsApp</a>
+      </div>
+    </article>
+  </section>
+
+  <div class="promo-footer-banner">
+    <strong>Bundle Offer Available!</strong> Order all 4 Books (Reading • Writing • Speaking • Listening) by <strong>MD HOSSAIN</strong> — WhatsApp: <strong>+8801758871568</strong>
+  </div>
+</body>
+</html>
