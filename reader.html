@@ -1117,6 +1117,7 @@
     // =========================================================================
     let audioCtx = null;
     let lastFlipSoundIdx = -1;
+    let lastMotivationSoundIdx = -1;
     let pagesReadStreak = 0;
     let praiseTimer = null;
     let pageEnteredAt = Date.now();
@@ -1197,6 +1198,54 @@
       oscGain.connect(ctx.destination);
       osc.start(now);
       osc.stop(now + 0.1);
+    }
+
+    // 8 distinct uplifting motivational sound signatures played on "Next ›"
+    const MOTIVATION_SOUNDS = [
+      // 1. Bright Ascending Bell Chime (C5 → E5 → G5)
+      { type: "sine", notes: [523.25, 659.25, 783.99], step: 0.075, dur: 0.34, gain: 0.24 },
+      // 2. Warm Harp Arpeggio (D5 → F#5 → A5 → D6)
+      { type: "triangle", notes: [587.33, 739.99, 880.0, 1174.66], step: 0.06, dur: 0.38, gain: 0.22 },
+      // 3. Crisp Marimba Boost (G4 → B4 → D5 → G5)
+      { type: "sine", notes: [392.0, 493.88, 587.33, 783.99], step: 0.055, dur: 0.22, gain: 0.28 },
+      // 4. Sparkle Magic Lift (E5 → G#5 → B5 → E6)
+      { type: "triangle", notes: [659.25, 830.61, 987.77, 1318.51], step: 0.065, dur: 0.32, gain: 0.2 },
+      // 5. Energetic Two-Beat Pop (F5 → C6)
+      { type: "sine", notes: [698.46, 1046.5], step: 0.09, dur: 0.3, gain: 0.25 },
+      // 6. Heroic Fifth Fanfare (C5 → G5 → C6)
+      { type: "triangle", notes: [523.25, 783.99, 1046.5], step: 0.085, dur: 0.4, gain: 0.22 },
+      // 7. Gentle Piano-Like Run (A4 → C#5 → E5 → A5)
+      { type: "sine", notes: [440.0, 554.37, 659.25, 880.0], step: 0.07, dur: 0.35, gain: 0.23 },
+      // 8. Joyful Double Chime Chord (G5 + B5 → D6)
+      { type: "triangle", notes: [783.99, 987.77, 1174.66, 1567.98], step: 0.05, dur: 0.3, gain: 0.19 },
+    ];
+
+    function playMotivationalNextSound() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      let idx = Math.floor(Math.random() * MOTIVATION_SOUNDS.length);
+      if (idx === lastMotivationSoundIdx) {
+        idx = (idx + 1 + Math.floor(Math.random() * (MOTIVATION_SOUNDS.length - 1))) % MOTIVATION_SOUNDS.length;
+      }
+      lastMotivationSoundIdx = idx;
+      const m = MOTIVATION_SOUNDS[idx];
+      const base = ctx.currentTime + 0.05; // starts just as the paper turn finishes
+
+      m.notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = m.type;
+        const start = base + i * m.step;
+        osc.frequency.setValueAtTime(freq, start);
+        g.gain.setValueAtTime(0.001, start);
+        g.gain.linearRampToValueAtTime(m.gain, start + 0.018);
+        g.gain.exponentialRampToValueAtTime(0.001, start + m.dur);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + m.dur + 0.02);
+      });
     }
 
     function playCelebrationChimeAndVoice() {
@@ -1335,6 +1384,9 @@
           pagesReadStreak = 0;
           setTimeout(() => triggerPaceAlert("fast"), 200);
         } else {
+          if (currentIdx > prevIdx) {
+            playMotivationalNextSound();
+          }
           pagesReadStreak += 1;
           if (pagesReadStreak > 0 && pagesReadStreak % 3 === 0) {
             setTimeout(triggerPraiseBanner, 260);
