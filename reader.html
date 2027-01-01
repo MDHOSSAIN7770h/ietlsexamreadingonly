@@ -293,6 +293,35 @@
       font-weight: 600;
       color: #475569;
     }
+
+    /* Audio / Repeat Listen Bar */
+    .audio-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    .audio-select {
+      border: 1px solid #93c5fd;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #1e3a8a;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+
+    .audio-status {
+      font-size: 12px;
+      font-weight: 700;
+      color: #1d4ed8;
+      white-space: nowrap;
+    }
   </style>
 </head>
 <body oncontextmenu="return false;">
@@ -312,6 +341,18 @@
       <button type="button" id="zoomOutBtn" class="zoom-btn" title="Reduce page size">−</button>
       <span class="zoom-label" id="zoomLabel">100%</span>
       <button type="button" id="zoomInBtn" class="zoom-btn" title="Enlarge page size">+</button>
+    </div>
+
+    <div class="audio-group" aria-label="Listen to page with repeat count">
+      <button type="button" id="listenBtn" class="reader-btn reader-btn-primary" style="padding:6px 13px;font-size:13px;">🔊 Listen</button>
+      <select id="repeatCountSelect" class="audio-select" aria-label="Repeat times">
+        <option value="1">1×</option>
+        <option value="3" selected>3×</option>
+        <option value="5">5×</option>
+        <option value="10">10×</option>
+      </select>
+      <button type="button" id="stopAudioBtn" class="reader-btn" style="padding:6px 11px;font-size:13px;" disabled>■ Stop</button>
+      <span class="audio-status" id="audioStatusText">Ready</span>
     </div>
 
     <button type="button" id="nextPageBtn" class="reader-btn reader-btn-primary">Next ›</button>
@@ -336,26 +377,31 @@
       {
         type: "cover",
         label: "Cover Page — IELTS SPEAKING by MD HOSSAIN",
+        audioText: "IELTS Speaking by MD Hossain. Official Master Series, Band 8.5 plus edition. Includes Part 1 with 156 topics, and Part 2 and 3 Cue Cards with 86 sample answers. Click Next to start reading.",
       },
       {
         type: "image",
         src: "./assets/speaking/page-1.png",
         label: "Page 1 — Content & IELTS Speaking Part 1 (156 Topics)",
+        audioText: "Content. One: IELTS Speaking Band 5 to 9. Two: Speaking Part 1 Tips. Three: The List of Starters and Signposting Phrases. Four: Gap Fillers in Speaking. Five: 50 Common Idiomatic Expressions for IELTS Speaking. Six: IELTS Speaking Part 1, 156 Topics with sample answers, including Work or Study, Home and Accommodation, Borrowing and Lending, Artificial Intelligence, Text Messages, Being Busy, Puzzles, Courtesy, Plans, Spare Time, Hometown, Teamwork, Challenges, Plants, Morning Routine, Science, Holidays, Language, Colors, Crowded Places, Friends, Technology, Sports, Music, Weather, Travel, Social Media, and Smile.",
       },
       {
         type: "image",
         src: "./assets/speaking/page-2.png",
         label: "Page 2 — Part 2 & 3 Cue Cards (1–37)",
+        audioText: "Section Seven: Speaking Part 2 and 3 Tips and Tricks. Section Eight: How to Start Part 2 Answers, 86 Examples. Section Nine: IELTS Speaking Part 2 and 3 Cue Cards 1 to 37. Topics include: a time when someone gave you something you really wanted, a famous person you would like to meet, an intelligent person you know, an article on health, a beautiful sky, a plan made with many people, a photo you are proud of, a skill you can teach, a person who inspired you, a goal you tried to achieve, a quiet place, an important river or event, and an ambition you have not achieved.",
       },
       {
         type: "image",
         src: "./assets/speaking/page-3.png",
         label: "Page 3 — Part 2 & 3 Cue Cards (38–76)",
+        audioText: "IELTS Speaking Cue Cards 38 to 76. Topics include: organizing a happy event successfully, something that helps you concentrate, a traditional product in Bangladesh, an invention that changed the world, an interesting discussion with a friend, learning another language, a song you like, a skill learned from older people, something you cannot live without, a course that impressed you, a movie you watched recently, a prize you received, a difficult challenge, an ideal place to stay, a crowded place, a city you think is interesting, a river or lake in your country, good service in a store, and a public park or garden.",
       },
       {
         type: "image",
         src: "./assets/speaking/page-4.png",
         label: "Page 4 — Part 2 & 3 Cue Cards (77–86)",
+        audioText: "IELTS Speaking Cue Cards 77 to 86. 77: Describe a new development in your country or area. 78: Describe a place in your hometown that is different from other places. 79: Describe a place where you would like to learn about the culture. 80: Describe a party that you enjoyed. 81: Describe a person who likes to read a lot. 82: Describe a time when someone asked for your opinion. 83: Describe an old person you know who has had an interesting life. 84: Describe a positive change you made in your daily routine. 85: Describe a person who chose a career in the medical field. 86: Describe a time when you lost an important and valuable item.",
       },
     ];
 
@@ -379,6 +425,7 @@
     }
 
     function renderPage(idx) {
+      stopAudio();
       currentIdx = Math.max(0, Math.min(PAGES.length - 1, idx));
       const p = PAGES[currentIdx];
 
@@ -454,6 +501,65 @@
     tocOverlay.addEventListener("click", (e) => {
       if (e.target === tocOverlay) tocOverlay.classList.add("hidden");
     });
+
+    // Sound / Repeat Listen Engine (1x, 3x, 5x, 10x)
+    const listenBtn = document.getElementById("listenBtn");
+    const stopAudioBtn = document.getElementById("stopAudioBtn");
+    const repeatSelect = document.getElementById("repeatCountSelect");
+    const audioStatusText = document.getElementById("audioStatusText");
+    let audioTargetRepeats = 0;
+    let audioCurrentRepeat = 0;
+    let audioActive = false;
+
+    function stopAudio() {
+      audioActive = false;
+      audioCurrentRepeat = 0;
+      audioTargetRepeats = 0;
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      if (listenBtn) listenBtn.disabled = false;
+      if (stopAudioBtn) stopAudioBtn.disabled = true;
+      if (audioStatusText) audioStatusText.textContent = "Ready";
+    }
+
+    function speakNextRound() {
+      if (!audioActive || !("speechSynthesis" in window)) return;
+      if (audioCurrentRepeat >= audioTargetRepeats) {
+        stopAudio();
+        audioStatusText.textContent = "Done ✓";
+        return;
+      }
+      audioCurrentRepeat += 1;
+      audioStatusText.textContent = `Playing ${audioCurrentRepeat}/${audioTargetRepeats}`;
+
+      const p = PAGES[currentIdx];
+      const utter = new SpeechSynthesisUtterance(p.audioText || p.label);
+      utter.lang = "en-GB";
+      utter.rate = 0.94;
+      utter.onend = () => {
+        if (!audioActive) return;
+        setTimeout(speakNextRound, 450);
+      };
+      utter.onerror = () => stopAudio();
+      window.speechSynthesis.speak(utter);
+    }
+
+    listenBtn.addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) {
+        audioStatusText.textContent = "Audio unsupported";
+        return;
+      }
+      stopAudio();
+      audioActive = true;
+      audioTargetRepeats = parseInt(repeatSelect.value, 10) || 3;
+      audioCurrentRepeat = 0;
+      listenBtn.disabled = true;
+      stopAudioBtn.disabled = false;
+      speakNextRound();
+    });
+
+    stopAudioBtn.addEventListener("click", stopAudio);
 
     // Keyboard navigation
     document.addEventListener("keydown", (e) => {
