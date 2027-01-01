@@ -1424,9 +1424,10 @@
     });
   }
 
-  // Smart Built-in MCQ Generator from Document Text & URL (no API key needed)
-  function generateLocalMcqs(title, sourceUrl, docText, count = 50) {
+  // Smart Built-in MCQ Generator from Document Text, URL & Special Note (no API key needed)
+  function generateLocalMcqs(title, sourceUrl, docText, count = 50, specialNote = "") {
     const cleanText = (docText || "").replace(/\s+/g, " ").trim();
+    const noteText = (specialNote || "").trim();
     const sentences = cleanText
       ? cleanText.split(/(?<=[.!?])\s+/).filter((s) => s.length > 30 && s.length < 240)
       : [];
@@ -1491,7 +1492,7 @@
     const baseBank = buildFiftyMcqBank(
       seedItems,
       title,
-      `Generated from ${cleanText ? "uploaded/pasted document" : "lecture topic"}${sourceUrl ? " and URL" : ""}.`
+      `Generated from ${cleanText ? "uploaded/pasted document" : "lecture topic"}${sourceUrl ? " and URL" : ""}${noteText ? ` | Special Note: ${noteText}` : ""}.`
     );
 
     // Ensure requested count
@@ -1508,11 +1509,14 @@
   }
 
   // Optional Gemini API Generator
-  async function generateGeminiMcqs(apiKey, title, sourceUrl, docText, count = 50) {
+  async function generateGeminiMcqs(apiKey, title, sourceUrl, docText, count = 50, specialNote = "") {
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const noteBlock = (specialNote || "").trim()
+      ? `\nHIGH-PRIORITY SPECIAL ADMIN INSTRUCTIONS (MUST FOLLOW STRICTLY):\n${specialNote.trim()}\n`
+      : "";
     const prompt = `Generate exactly ${count} IELTS Reading multiple-choice questions (MCQs) in valid JSON array format ONLY (no markdown, no explanation outside JSON).
 Lecture Title: ${title}
-Source URL: ${sourceUrl || "N/A"}
+Source URL: ${sourceUrl || "N/A"}${noteBlock}
 Reference Content / Document:
 ${(docText || "Standard IELTS Academic Reading strategies: skimming, scanning, True/False/Not Given, matching headings, inference, paraphrasing.").slice(0, 12000)}
 
@@ -1871,6 +1875,7 @@ Each object in the JSON array MUST have:
         const videoUrl = $("adminVideoUrl").value.trim();
         const sourceUrl = $("adminSourceUrl").value.trim();
         const docText = $("adminDocText").value.trim();
+        const specialNote = ($("adminSpecialNote")?.value || "").trim();
         const count = Math.max(5, Math.min(100, Number($("adminQuestionCount").value) || 50));
         const engine = $("adminGenEngine").value;
         const geminiKey = localStorage.getItem(STORAGE_KEYS.GEMINI_KEY) || "";
@@ -1880,16 +1885,16 @@ Each object in the JSON array MUST have:
 
         if ((engine === "gemini" || engine === "auto") && geminiKey) {
           try {
-            statusBox.textContent = `Calling Gemini AI to generate ${count} MCQs…`;
-            questions = await generateGeminiMcqs(geminiKey, title, sourceUrl, docText, count);
+            statusBox.textContent = `Calling Gemini AI to generate ${count} MCQs (following Special Note)…`;
+            questions = await generateGeminiMcqs(geminiKey, title, sourceUrl, docText, count, specialNote);
             usedEngine = "Gemini AI API";
           } catch (err) {
             if (engine === "gemini") throw err;
-            questions = generateLocalMcqs(title, sourceUrl, docText, count);
+            questions = generateLocalMcqs(title, sourceUrl, docText, count, specialNote);
             usedEngine = `Built-in Generator (Gemini fallback: ${err.message})`;
           }
         } else {
-          questions = generateLocalMcqs(title, sourceUrl, docText, count);
+          questions = generateLocalMcqs(title, sourceUrl, docText, count, specialNote);
         }
 
         const newLecture = {
@@ -1899,6 +1904,7 @@ Each object in the JSON array MUST have:
           title,
           videoUrl,
           sourceUrl,
+          specialNote,
           documentSummary: docText
             ? docText.slice(0, 220) + (docText.length > 220 ? "…" : "")
             : `Generated from URL: ${sourceUrl || videoUrl}`,

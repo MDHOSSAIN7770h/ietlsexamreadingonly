@@ -2065,6 +2065,37 @@ textarea {
   max-width: 1080px;
 }
 
+/* Special Note / AI Instructions field (18px) */
+.special-note-label {
+  font-size: 18px !important;
+  color: #1e3a8a !important;
+  font-weight: 700 !important;
+}
+
+.special-note-input {
+  font-size: 18px !important;
+  line-height: 1.55 !important;
+  background: #fffdf5 !important;
+  border: 2px solid #f59e0b !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 13px 15px !important;
+}
+
+.special-note-input:focus {
+  border-color: #d97706 !important;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2) !important;
+}
+
+#tabGenerate label {
+  font-size: 18px;
+}
+
+#tabGenerate input,
+#tabGenerate select,
+#tabGenerate textarea {
+  font-size: 18px;
+}
+
 /* Pro Admin KPI Cards & Tables */
 .kpi-grid {
   display: grid;
