@@ -516,6 +516,185 @@
       .why-buy-section { padding: 26px 18px; }
     }
 
+    /* ===== KIDS ZONE SECTION (Coded 3D Books + Inline SVG Art) ===== */
+    .kids-zone-section {
+      max-width: 1240px;
+      margin: 54px auto 0;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid #2563eb;
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.5);
+      font-family: "Hind Siliguri", "Inter", sans-serif;
+    }
+    .kids-zone-header {
+      background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 45%, #0ea5e9 100%);
+      padding: 24px 28px;
+      text-align: center;
+      color: #fff;
+      border-bottom: 4px solid #facc15;
+    }
+    .kids-zone-pill {
+      display: inline-block;
+      background: #facc15;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 16px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .kids-zone-header h2 {
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+    .kids-zone-header p {
+      font-size: 16.5px;
+      color: #e0f2fe;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .kids-wood-shelf {
+      padding: 44px 28px 48px;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(120, 66, 18, 0.14) 0px,
+          rgba(120, 66, 18, 0.14) 2px,
+          transparent 2px,
+          transparent 58px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.04) 0px,
+          rgba(255, 255, 255, 0.04) 1px,
+          transparent 1px,
+          transparent 22px
+        ),
+        linear-gradient(180deg, #e5b37c 0%, #d89b60 45%, #cb8d52 100%);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px 26px;
+    }
+    .kids-book-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .kids-book {
+      position: relative;
+      width: 100%;
+      max-width: 210px;
+      aspect-ratio: 3 / 3.75;
+      border-radius: 6px 14px 14px 6px;
+      padding: 14px 12px 12px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+      box-shadow:
+        -6px 12px 20px rgba(68, 34, 6, 0.42),
+        5px 0 0 #ffffff,
+        7px 2px 0 #e2e8f0,
+        9px 10px 22px rgba(68, 34, 6, 0.32);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+      overflow: hidden;
+    }
+    .kids-book::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 12px;
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.28) 0%, rgba(255, 255, 255, 0.24) 48%, rgba(0, 0, 0, 0.14) 100%);
+      z-index: 3;
+    }
+    .kids-book-item:nth-child(odd) .kids-book { transform: rotate(-2deg); }
+    .kids-book-item:nth-child(even) .kids-book { transform: rotate(2deg); }
+    .kids-book-item:hover .kids-book {
+      transform: rotate(0deg) translateY(-10px) scale(1.05);
+      box-shadow:
+        0 20px 34px rgba(68, 34, 6, 0.5),
+        6px 0 0 #ffffff,
+        8px 2px 0 #e2e8f0;
+    }
+    .kb-red { background: linear-gradient(160deg, #dc2626 0%, #b91c1c 100%); }
+    .kb-blue { background: linear-gradient(160deg, #2563eb 0%, #1d4ed8 100%); }
+    .kb-green { background: linear-gradient(160deg, #16a34a 0%, #15803d 100%); }
+    .kb-brown { background: linear-gradient(160deg, #b45309 0%, #92400e 100%); }
+    .kb-purple { background: linear-gradient(160deg, #7c3aed 0%, #5b21b6 100%); }
+    .kb-gold { background: linear-gradient(160deg, #a16207 0%, #713f12 100%); }
+    .kids-art-window {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 26% 26% 24% 24%;
+      overflow: hidden;
+      background: #e0f2fe;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.14);
+      position: relative;
+      z-index: 2;
+    }
+    .kids-art-window svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .kids-book-title {
+      position: relative;
+      z-index: 2;
+      margin-top: 6px;
+      line-height: 1.18;
+    }
+    .kids-book-title .bn {
+      display: block;
+      font-size: 19px;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+    }
+    .kids-book-title .en {
+      display: block;
+      font-family: "Inter", sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.92);
+      margin-top: 2px;
+    }
+    .kids-order-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #fef08a;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid rgba(250, 204, 21, 0.6);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+    .kids-book-item:hover .kids-order-btn {
+      background: #16a34a;
+      color: #fff;
+      border-color: #bbf7d0;
+    }
+    @media (max-width: 980px) {
+      .kids-wood-shelf { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 540px) {
+      .kids-wood-shelf { grid-template-columns: repeat(2, 1fr); padding: 28px 14px 32px; gap: 22px 14px; }
+      .kids-book-title .bn { font-size: 15px; }
+    }
+
     @media (max-width: 1140px) {
       .books-grid { grid-template-columns: repeat(2, 1fr); }
     }
@@ -749,6 +928,312 @@
         <div class="why-num">১৫</div>
         <div class="why-text">শিক্ষার্থী ও প্র্যাকটিশনারদের জন্য আরও অনেক সাপোর্ট<span>Many More Support for Learners &amp; Practitioners</span></div>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== KIDS ZONE SECTION ===== -->
+  <section class="kids-zone-section" id="kids-zone">
+    <div class="kids-zone-header">
+      <div class="kids-zone-pill">🧸 Bilingual Kids Storybooks • বাংলা ও ইংরেজি</div>
+      <h2>KIDS ZONE — ছোটদের গল্পের বই</h2>
+      <p>মজার ছড়া, গল্প, রঙ ও সংখ্যা শেখার রঙিন ৮টি সচিত্র বই — প্রতিটি বই কোডে আঁকা প্রিমিয়াম হার্ডকভার এডিশন!</p>
+    </div>
+
+    <div class="kids-wood-shelf">
+      <!-- 1. মিনু কোথায়? -->
+      <a class="kids-book-item" href="https://wa.me/8801758871568?text=I%20want%20to%20order%20Kids%20Book%3A%20Where%20Is%20Minu%3F" target="_blank" rel="noopener noreferrer">
+        <div class="kids-book kb-red">
+          <div class="kids-art-window">
+            <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#f0f9ff"/></linearGradient></defs>
+              <rect width="160" height="160" fill="url(#sky1)"/>
+              <circle cx="132" cy="24" r="22" fill="#facc15" opacity="0.9"/>
+              <ellipse cx="42" cy="36" rx="22" ry="12" fill="#fff"/>
+              <ellipse cx="58" cy="32" rx="18" ry="11" fill="#fff"/>
+              <rect y="112" width="160" height="48" fill="#86efac"/>
+              <ellipse cx="80" cy="116" rx="90" ry="14" fill="#a3e635"/>
+              <!-- Left Flower -->
+              <rect x="28" y="116" width="4" height="22" fill="#15803d"/>
+              <circle cx="30" cy="110" r="9" fill="#f472b6"/><circle cx="30" cy="110" r="4" fill="#fde047"/>
+              <!-- Right Flower -->
+              <rect x="128" y="112" width="4" height="26" fill="#15803d"/>
+              <circle cx="130" cy="106" r="10" fill="#ef4444"/><circle cx="130" cy="106" r="4" fill="#fde047"/>
+              <!-- Orange Cat Tail -->
+              <path d="M100 124 Q130 124 128 96" fill="none" stroke="#f97316" stroke-width="10" stroke-linecap="round"/>
+              <!-- Cat Body -->
+              <ellipse cx="80" cy="112" rx="24" ry="26" fill="#fb923c"/>
+              <ellipse cx="80" cy="116" rx="14" ry="18" fill="#fff7ed"/>
+              <!-- Cat Paws -->
+              <ellipse cx="68" cy="134" rx="8" ry="6" fill="#fff"/><ellipse cx="92" cy="134" rx="8" ry="6" fill="#fff"/>
+              <!-- Cat Ears -->
+              <polygon points="56,64 52,36 74,52" fill="#fb923c"/><polygon points="58,60 56,42 70,53" fill="#fda4af"/>
+              <polygon points="104,64 108,36 86,52" fill="#fb923c"/><polygon points="102,60 104,42 90,53" fill="#fda4af"/>
+              <!-- Cat Head -->
+              <ellipse cx="80" cy="70" rx="28" ry="23" fill="#fb923c"/>
+              <!-- Stripes -->
+              <path d="M74 48 L77 58 M80 47 L80 57 M86 48 L83 58" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+              <!-- Eyes & Nose -->
+              <circle cx="69" cy="68" r="4.5" fill="#1e293b"/><circle cx="67.5" cy="66.5" r="1.6" fill="#fff"/>
+              <circle cx="91" cy="68" r="4.5" fill="#1e293b"/><circle cx="89.5" cy="66.5" r="1.6" fill="#fff"/>
+              <ellipse cx="80" cy="78" rx="9" ry="7" fill="#fff"/>
+              <polygon points="77,74 83,74 80,78" fill="#e11d48"/>
+              <path d="M75 80 Q80 84 85 80" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="kids-book-title">
+            <span class="bn">মিনু কোথায়?</span>
+            <span class="en">Where Is Minu?</span>
+          </div>
+        </div>
+        <span class="kids-order-btn">💬 Order on WhatsApp</span>
+      </a>
+
+      <!-- 2. এসো গুনি -->
+      <a class="kids-book-item" href="https://wa.me/8801758871568?text=I%20want%20to%20order%20Kids%20Book%3A%20Let%27s%20Count" target="_blank" rel="noopener noreferrer">
+        <div class="kids-book kb-blue">
+          <div class="kids-art-window" style="background:#0f172a;">
+            <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+              <defs><radialGradient id="night2" cx="50%" cy="40%" r="70%"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#020617"/></radialGradient></defs>
+              <rect width="160" height="160" fill="url(#night2)"/>
+              <path d="M0 132 Q80 112 160 132 L160 160 L0 160 Z" fill="#1e1b4b"/>
+              <!-- 5 Smiling Stars -->
+              <g transform="translate(36,42)">
+                <polygon points="0,-20 6,-7 20,-6 9,4 12,18 0,11 -12,18 -9,4 -20,-6 -6,-7" fill="#fde047"/>
+                <circle cx="-5" cy="-2" r="2" fill="#0f172a"/><circle cx="5" cy="-2" r="2" fill="#0f172a"/>
+                <path d="M-4 4 Q0 8 4 4" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <g transform="translate(82,36)">
+                <polygon points="0,-20 6,-7 20,-6 9,4 12,18 0,11 -12,18 -9,4 -20,-6 -6,-7" fill="#fde047"/>
+                <circle cx="-5" cy="-2" r="2" fill="#0f172a"/><circle cx="5" cy="-2" r="2" fill="#0f172a"/>
+                <path d="M-4 4 Q0 8 4 4" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <g transform="translate(124,62)">
+                <polygon points="0,-19 6,-6 19,-5 9,4 12,17 0,10 -12,17 -9,4 -19,-5 -6,-6" fill="#fde047"/>
+                <circle cx="-4" cy="-2" r="1.8" fill="#0f172a"/><circle cx="4" cy="-2" r="1.8" fill="#0f172a"/>
+                <path d="M-4 4 Q0 7 4 4" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+              <g transform="translate(62,88)">
+                <polygon points="0,-19 6,-6 19,-5 9,4 12,17 0,10 -12,17 -9,4 -19,-5 -6,-6" fill="#fde047"/>
+                <circle cx="-4" cy="-2" r="1.8" fill="#0f172a"/><circle cx="4" cy="-2" r="1.8" fill="#0f172a"/>
+                <path d="M-4 4 Q0 7 4 4" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+              <g transform="translate(106,112)">
+                <polygon points="0,-18 5,-6 18,-5 8,4 11,16 0,9 -11,16 -8,4 -18,-5 -5,-6" fill="#fde047"/>
+                <circle cx="-4" cy="-2" r="1.8" fill="#0f172a"/><circle cx="4" cy="-2" r="1.8" fill="#0f172a"/>
+                <path d="M-3 4 Q0 7 3 4" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+          <div class="kids-book-title">
+            <span class="bn">এসো গুনি</span>
+            <span class="en">Let's Count</span>
+          </div>
+        </div>
+        <span class="kids-order-btn">💬 Order on WhatsApp</span>
+      </a>
+
+      <!-- 3. তৃষ্ণার্ত কাক -->
+      <a class="kids-book-item" href="https://wa.me/8801758871568?text=I%20want%20to%20order%20Kids%20Book%3A%20The%20Thirsty%20Crow" target="_blank" rel="noopener noreferrer">
+        <div class="kids-book kb-green">
+          <div class="kids-art-window">
+            <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fef9c3"/><stop offset="100%" stop-color="#fde68a"/></linearGradient></defs>
+              <rect width="160" height="160" fill="url(#sky3)"/>
+              <circle cx="122" cy="40" r="24" fill="#facc15"/>
+              <path d="M0 116 Q50 96 160 118 L160 160 L0 160 Z" fill="#d4a373"/>
+              <!-- Branch -->
+              <path d="M0 98 Q75 88 152 104" stroke="#92400e" stroke-width="10" fill="none" stroke-linecap="round"/>
+              <!-- Crow Legs -->
+              <path d="M62 84 L58 98 M76 84 L80 98" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- Crow Tail -->
+              <polygon points="48,74 16,64 16,84" fill="#1e293b"/>
+              <!-- Crow Body -->
+              <ellipse cx="68" cy="70" rx="28" ry="19" fill="#1e293b"/>
+              <ellipse cx="64" cy="72" rx="18" ry="10" fill="#475569"/>
+              <!-- Crow Head -->
+              <circle cx="92" cy="54" r="15" fill="#1e293b"/>
+              <polygon points="105,50 128,56 105,62" fill="#64748b"/>
+              <circle cx="96" cy="52" r="4" fill="#fff"/><circle cx="97" cy="52" r="2" fill="#0f172a"/>
+            </svg>
+          </div>
+          <div class="kids-book-title">
+            <span class="bn">তৃষ্ণার্ত কাক</span>
+            <span class="en">The Thirsty Crow</span>
+          </div>
+        </div>
+        <span class="kids-order-btn">💬 Order on WhatsApp</span>
+      </a>
+
+      <!-- 4. খরগোশ আর কচ্ছপ -->
+      <a class="kids-book-item" href="https://wa.me/8801758871568?text=I%20want%20to%20order%20Kids%20Book%3A%20The%20Hare%20and%20the%20Tortoise" target="_blank" rel="noopener noreferrer">
+        <div class="kids-book kb-brown">
+          <div class="kids-art-window">
+            <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+              <rect width="160" height="160" fill="#fed7aa"/>
+              <circle cx="134" cy="24" r="20" fill="#facc15"/>
+              <rect y="112" width="160" height="48" fill="#a3e635"/>
+              <!-- Hare -->
+              <ellipse cx="38" cy="34" rx="7" ry="22" fill="#e5e7eb"/><ellipse cx="38" cy="34" rx="3.5" ry="16" fill="#fda4af"/>
+              <ellipse cx="52" cy="34" rx="7" ry="22" fill="#e5e7eb"/><ellipse cx="52" cy="34" rx="3.5" ry="16" fill="#fda4af"/>
+              <ellipse cx="46" cy="108" rx="18" ry="24" fill="#e5e7eb"/>
+              <ellipse cx="46" cy="112" rx="11" ry="15" fill="#fff"/>
+              <circle cx="46" cy="68" r="18" fill="#e5e7eb"/>
+              <circle cx="40" cy="66" r="2.5" fill="#1e293b"/><circle cx="52" cy="66" r="2.5" fill="#1e293b"/>
+              <circle cx="46" cy="73" r="3" fill="#fb7185"/>
+              <ellipse cx="38" cy="130" rx="8" ry="5" fill="#d1d5db"/><ellipse cx="54" cy="130" rx="8" ry="5" fill="#d1d5db"/>
+              <!-- Tortoise -->
+              <ellipse cx="110" cy="128" rx="6" ry="9" fill="#4d7c0f"/><ellipse cx="90" cy="128" rx="6" ry="9" fill="#4d7c0f"/>
+              <ellipse cx="132" cy="114" rx="11" ry="9" fill="#65a30d"/>
+              <circle cx="136" cy="112" r="2.2" fill="#0f172a"/>
+              <path d="M74 122 Q102 74 128 122 Z" fill="#92400e"/>
+              <path d="M84 114 Q102 92 120 114" fill="none" stroke="#b45309" stroke-width="3"/>
+              <rect x="74" y="120" width="54" height="6" rx="3" fill="#78350f"/>
+            </svg>
+          </div>
+          <div class="kids-book-title">
+            <span class="bn">খরগোশ আর কচ্ছপ</span>
+            <span class="en">The Hare and the Tortoise</span>
+          </div>
+        </div>
+        <span class="kids-order-btn">💬 Order on WhatsApp</span>
+      </a>
+
+      <!-- 5. সিংহ আর ইঁদুর -->
+      <a class="kids-book-item" href="https://wa.me/8801758871568?text=I%20want%20to%20order%20Kids%20Book%3A%20The%20Lion%20and%20the%20Mouse" target="_blank" rel="noopener noreferrer">
+        <div class="kids-book kb-purple">
+          <div class="kids-art-window">
+            <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+              <rect width="160" height="160" fill="#ddd6fe"/>
+              <circle cx="134" cy="24" r="20" fill="#fde047"/>
+              <rect y="120" width="160" height="40" fill="#a3e635"/>
+              <!-- Red Heart -->
+              <path d="M40 50 C40 36 22 36 22 50 C22 64 40 74 40 74 C40 74 58 64 58 50 C58 36 40 36 40 50 Z" fill="#ef4444"/>
+              <!-- Lion Body -->
+              <ellipse cx="64" cy="112" rx="34" ry="20" fill="#f59e0b"/>
+              <!-- Lion Mane -->
+              <circle cx="96" cy="96" r="34" fill="#b45309"/>
+              <circle cx="96" cy="96" r="25" fill="#fbbf24"/>
+              <!-- Happy Eyes & Smile -->
+              <path d="M84 90 Q88 84 92 90 M100 90 Q104 84 108 90" fill="none" stroke="#451a03" stroke-width="2.5" stroke-linecap="round"/>
+              <polygon points="92,96 100,96 96,101" fill="#78350f"/>
+              <path d="M88 103 Q96 116 104 103 Z" fill="#ef4444"/>
+              <!-- Little Mouse on Head -->
+              <ellipse cx="94" cy="60" rx="14" ry="9" fill="#9ca3af"/>
+              <circle cx="88" cy="52" r="6" fill="#9ca3af"/><circle cx="88" cy="52" r="3" fill="#fda4af"/>
+              <circle cx="102" cy="52" r="5" fill="#9ca3af"/>
+              <circle cx="104" cy="58" r="1.8" fill="#0f172a"/>
+              <path d="M80 62 Q68 62 66 54" fill="none" stroke="#fda4af" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="kids-book-title">
+            <span class="bn">সিংহ আর ইঁদুর</span>
+            <span class="en">The Lion and the Mouse</span>
+          </div>
+        </div>
+        <span class="kids-order-btn">💬 Order on WhatsApp</span>
+      </a>
+
+      <!-- 6. বৃষ্টি এলো -->
+      <a class="kids-book-item" href="https://wa.me/8801758871568?text=I%20want%20to%20order%20Kids%20Book%3A%20The%20Rain%20Is%20Here" target="_blank" rel="noopener noreferrer">
+        <div class="kids-book kb-blue">
+          <div class="kids-art-window">
+            <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="rain6" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs>
+              <rect width="160" height="160" fill="url(#rain6)"/>
+              <!-- Raindrops -->
+              <g stroke="#e0f2fe" stroke-width="2.5" stroke-linecap="round">
+                <line x1="22" y1="26" x2="18" y2="38"/><line x1="48" y1="18" x2="44" y2="30"/><line x1="76" y1="30" x2="72" y2="42"/>
+                <line x1="112" y1="22" x2="108" y2="34"/><line x1="138" y1="32" x2="134" y2="44"/><line x1="34" y1="58" x2="30" y2="70"/>
+                <line x1="126" y1="62" x2="122" y2="74"/><line x1="16" y1="78" x2="12" y2="90"/><line x1="146" y1="76" x2="142" y2="88"/>
+              </g>
+              <!-- Water Waves -->
+              <path d="M0 108 Q40 98 80 108 T160 108 L160 160 L0 160 Z" fill="#0ea5e9"/>
+              <path d="M0 124 Q40 116 80 124 T160 124 L160 160 L0 160 Z" fill="#38bdf8" opacity="0.5"/>
+              <!-- White Paper Boat -->
+              <polygon points="80,46 56,88 104,88" fill="#ffffff"/>
+              <polygon points="80,46 80,88 104,88" fill="#e2e8f0"/>
+              <polygon points="28,84 132,84 108,112 52,112" fill="#f8fafc"/>
+              <polygon points="80,84 132,84 108,112 80,112" fill="#e2e8f0"/>
+            </svg>
+          </div>
+          <div class="kids-book-title">
+            <span class="bn">বৃষ্টি এলো</span>
+            <span class="en">The Rain Is Here</span>
+          </div>
+        </div>
+        <span class="kids-order-btn">💬 Order on WhatsApp</span>
+      </a>
+
+      <!-- 7. নানুর বাড়ি -->
+      <a class="kids-book-item" href="https://wa.me/8801758871568?text=I%20want%20to%20order%20Kids%20Book%3A%20Nanu%27s%20House" target="_blank" rel="noopener noreferrer">
+        <div class="kids-book kb-red">
+          <div class="kids-art-window">
+            <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+              <rect width="160" height="160" fill="#e0f2fe"/>
+              <circle cx="136" cy="24" r="18" fill="#facc15"/>
+              <ellipse cx="34" cy="34" rx="22" ry="11" fill="#fff"/>
+              <rect y="114" width="160" height="46" fill="#86efac"/>
+              <!-- Village House -->
+              <rect x="92" y="76" width="58" height="46" fill="#fef3c7"/>
+              <polygon points="84,78 122,42 158,78" fill="#dc2626"/>
+              <rect x="114" y="96" width="16" height="26" fill="#92400e"/>
+              <rect x="98" y="88" width="10" height="10" fill="#7dd3fc"/>
+              <!-- Nanu (Grandmother) -->
+              <ellipse cx="48" cy="110" rx="22" ry="30" fill="#ffffff"/>
+              <path d="M32 134 L62 88" stroke="#dc2626" stroke-width="5"/>
+              <circle cx="48" cy="64" r="18" fill="#e5e7eb"/>
+              <circle cx="48" cy="68" r="14" fill="#d9a074"/>
+              <circle cx="42" cy="66" r="4" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+              <circle cx="54" cy="66" r="4" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+              <path d="M44 74 Q48 78 52 74" fill="none" stroke="#7c2d12" stroke-width="1.5" stroke-linecap="round"/>
+              <!-- Little Boy -->
+              <path d="M72 104 L62 92 M96 104 L106 92" stroke="#c28557" stroke-width="6" stroke-linecap="round"/>
+              <rect x="74" y="102" width="20" height="22" rx="4" fill="#3b82f6"/>
+              <rect x="74" y="122" width="20" height="12" fill="#92400e"/>
+              <circle cx="84" cy="88" r="13" fill="#c28557"/>
+              <path d="M71 84 Q84 70 97 84 Z" fill="#1e293b"/>
+              <circle cx="79" cy="88" r="2" fill="#0f172a"/><circle cx="89" cy="88" r="2" fill="#0f172a"/>
+              <path d="M80 94 Q84 98 88 94" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="kids-book-title">
+            <span class="bn">নানুর বাড়ি</span>
+            <span class="en">Nanu's House</span>
+          </div>
+        </div>
+        <span class="kids-order-btn">💬 Order on WhatsApp</span>
+      </a>
+
+      <!-- 8. কত রং! -->
+      <a class="kids-book-item" href="https://wa.me/8801758871568?text=I%20want%20to%20order%20Kids%20Book%3A%20So%20Many%20Colours!" target="_blank" rel="noopener noreferrer">
+        <div class="kids-book kb-gold">
+          <div class="kids-art-window">
+            <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+              <rect width="160" height="160" fill="#dbeafe"/>
+              <!-- Rainbow -->
+              <path d="M8 118 A72 72 0 0 1 152 118" fill="none" stroke="#ef4444" stroke-width="8"/>
+              <path d="M16 118 A64 64 0 0 1 144 118" fill="none" stroke="#f97316" stroke-width="8"/>
+              <path d="M24 118 A56 56 0 0 1 136 118" fill="none" stroke="#facc15" stroke-width="8"/>
+              <path d="M32 118 A48 48 0 0 1 128 118" fill="none" stroke="#22c55e" stroke-width="8"/>
+              <path d="M40 118 A40 40 0 0 1 120 118" fill="none" stroke="#3b82f6" stroke-width="8"/>
+              <path d="M48 118 A32 32 0 0 1 112 118" fill="none" stroke="#a855f7" stroke-width="8"/>
+              <rect y="116" width="160" height="44" fill="#86efac"/>
+              <!-- 3 Colourful Flowers -->
+              <rect x="34" y="114" width="4" height="30" fill="#15803d"/>
+              <circle cx="36" cy="108" r="11" fill="#8b5cf6"/><circle cx="36" cy="108" r="4.5" fill="#fde047"/>
+              <rect x="78" y="114" width="4" height="30" fill="#15803d"/>
+              <circle cx="80" cy="108" r="11" fill="#f97316"/><circle cx="80" cy="108" r="4.5" fill="#fde047"/>
+              <rect x="122" y="114" width="4" height="30" fill="#15803d"/>
+              <circle cx="124" cy="108" r="11" fill="#ef4444"/><circle cx="124" cy="108" r="4.5" fill="#fde047"/>
+            </svg>
+          </div>
+          <div class="kids-book-title">
+            <span class="bn">কত রং!</span>
+            <span class="en">So Many Colours!</span>
+          </div>
+        </div>
+        <span class="kids-order-btn">💬 Order on WhatsApp</span>
+      </a>
     </div>
   </section>
 
