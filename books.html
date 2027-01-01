@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #071120;
@@ -382,7 +382,7 @@
 
     .promo-footer-banner {
       max-width: 1180px;
-      margin: 44px auto 0;
+      margin: 34px auto 0;
       padding: 22px 26px;
       border-radius: 16px;
       background: linear-gradient(95deg, rgba(251, 191, 36, 0.16), rgba(14, 165, 233, 0.14));
@@ -390,6 +390,130 @@
       text-align: center;
       font-size: 17px;
       color: #fef3c7;
+    }
+
+    /* Price Badge on each Book Card */
+    .book-price-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.18), rgba(180, 83, 9, 0.28));
+      border: 1px solid rgba(251, 191, 36, 0.65);
+      color: #fef3c7;
+      font-family: "Hind Siliguri", "Inter", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .book-price-tag strong {
+      color: #fbbf24;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    /* Why Buy Section (Bangla) */
+    .why-buy-section {
+      max-width: 1240px;
+      margin: 54px auto 0;
+      padding: 36px 28px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(251, 191, 36, 0.12), transparent 40%),
+        radial-gradient(circle at 88% 85%, rgba(16, 185, 129, 0.12), transparent 42%),
+        rgba(11, 25, 44, 0.88);
+      border: 1px solid rgba(251, 191, 36, 0.48);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      font-family: "Hind Siliguri", "Inter", sans-serif;
+    }
+    .why-buy-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .why-buy-price-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 22px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      color: #071120;
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(251, 191, 36, 0.35);
+    }
+    .why-buy-header h2 {
+      font-size: clamp(26px, 3.4vw, 38px);
+      font-weight: 700;
+      color: #fef3c7;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+    .why-buy-header p {
+      font-size: 17px;
+      color: #cbd5e1;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .why-buy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .why-buy-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(251, 191, 36, 0.24);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .why-buy-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(251, 191, 36, 0.65);
+      background: rgba(251, 191, 36, 0.09);
+    }
+    .why-num {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #b45309);
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+    .why-text {
+      color: #f8fafc;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .why-text span {
+      display: block;
+      font-family: "Inter", sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #93c5fd;
+      margin-top: 2px;
+    }
+    @media (max-width: 980px) {
+      .why-buy-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 620px) {
+      .why-buy-grid { grid-template-columns: 1fr; }
+      .why-buy-section { padding: 26px 18px; }
     }
 
     @media (max-width: 1140px) {
@@ -448,8 +572,9 @@
       <div class="book-details">
         <h3>IELTS READING</h3>
         <p>Complete strategies, 50-MCQ drills, Cambridge-style passages &amp; Bangla hard-word glossary.</p>
+        <div class="book-price-tag">মূল্য: <strong>BDT 999/-</strong></div>
         <a href="./reader.html?book=reading" class="btn-order-wa" style="background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#0f172a;margin-bottom:8px;box-shadow:0 6px 18px rgba(245,158,11,0.35);">📖 Open Book Reader →</a>
-        <a href="https://wa.me/8801758871568?text=I%20want%20to%20order%20the%20IELTS%20READING%20Book%20by%20MD%20HOSSAIN" target="_blank" rel="noopener noreferrer" class="btn-order-wa">💬 Order on WhatsApp</a>
+        <a href="https://wa.me/8801758871568?text=I%20want%20to%20order%20the%20IELTS%20READING%20Book%20by%20MD%20HOSSAIN%20(BDT%20999)" target="_blank" rel="noopener noreferrer" class="btn-order-wa">💬 Order on WhatsApp</a>
       </div>
     </article>
 
@@ -481,8 +606,9 @@
       <div class="book-details">
         <h3>IELTS WRITING</h3>
         <p>Step-by-step Task 1 &amp; Task 2 structures, coherence boosters, and Band 8+ sample essays.</p>
+        <div class="book-price-tag">মূল্য: <strong>BDT 999/-</strong></div>
         <a href="./reader.html?book=writing" class="btn-order-wa" style="background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#0f172a;margin-bottom:8px;box-shadow:0 6px 18px rgba(245,158,11,0.35);">📖 Open Book Reader →</a>
-        <a href="https://wa.me/8801758871568?text=I%20want%20to%20order%20the%20IELTS%20WRITING%20Book%20by%20MD%20HOSSAIN" target="_blank" rel="noopener noreferrer" class="btn-order-wa">💬 Order on WhatsApp</a>
+        <a href="https://wa.me/8801758871568?text=I%20want%20to%20order%20the%20IELTS%20WRITING%20Book%20by%20MD%20HOSSAIN%20(BDT%20999)" target="_blank" rel="noopener noreferrer" class="btn-order-wa">💬 Order on WhatsApp</a>
       </div>
     </article>
 
@@ -514,8 +640,9 @@
       <div class="book-details">
         <h3>IELTS SPEAKING</h3>
         <p>Ready cue-card frameworks, confidence drills, phonetics tips &amp; real examiner questions.</p>
+        <div class="book-price-tag">মূল্য: <strong>BDT 999/-</strong></div>
         <a href="./reader.html?book=speaking" class="btn-order-wa" style="background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#0f172a;margin-bottom:8px;box-shadow:0 6px 18px rgba(245,158,11,0.35);">📖 Open Book Reader (5 Pages) →</a>
-        <a href="https://wa.me/8801758871568?text=I%20want%20to%20order%20the%20IELTS%20SPEAKING%20Book%20by%20MD%20HOSSAIN" target="_blank" rel="noopener noreferrer" class="btn-order-wa">💬 Order on WhatsApp</a>
+        <a href="https://wa.me/8801758871568?text=I%20want%20to%20order%20the%20IELTS%20SPEAKING%20Book%20by%20MD%20HOSSAIN%20(BDT%20999)" target="_blank" rel="noopener noreferrer" class="btn-order-wa">💬 Order on WhatsApp</a>
       </div>
     </article>
 
@@ -547,14 +674,86 @@
       <div class="book-details">
         <h3>IELTS LISTENING</h3>
         <p>Accent training, distractor traps, map labelling strategies &amp; full practice sets.</p>
+        <div class="book-price-tag">মূল্য: <strong>BDT 999/-</strong></div>
         <a href="./reader.html?book=listening" class="btn-order-wa" style="background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#0f172a;margin-bottom:8px;box-shadow:0 6px 18px rgba(245,158,11,0.35);">📖 Open Book Reader →</a>
-        <a href="https://wa.me/8801758871568?text=I%20want%20to%20order%20the%20IELTS%20LISTENING%20Book%20by%20MD%20HOSSAIN" target="_blank" rel="noopener noreferrer" class="btn-order-wa">💬 Order on WhatsApp</a>
+        <a href="https://wa.me/8801758871568?text=I%20want%20to%20order%20the%20IELTS%20LISTENING%20Book%20by%20MD%20HOSSAIN%20(BDT%20999)" target="_blank" rel="noopener noreferrer" class="btn-order-wa">💬 Order on WhatsApp</a>
       </div>
     </article>
   </section>
 
+  <section class="why-buy-section" id="why-buy">
+    <div class="why-buy-header">
+      <div class="why-buy-price-pill">💰 প্রতিটি বইয়ের মূল্য: BDT 999/- (৳৯৯৯ টাকা)</div>
+      <h2>কেন আপনি এই বইগুলো কিনবেন?</h2>
+      <p>শিক্ষার্থী ও প্র্যাকটিশনারদের জন্য প্রতিটি বইয়ের সাথে যা যা পাচ্ছেন — একের ভেতর সম্পূর্ণ সমাধান:</p>
+    </div>
+
+    <div class="why-buy-grid">
+      <div class="why-buy-card">
+        <div class="why-num">১</div>
+        <div class="why-text">ফ্রি প্র্যাকটিস সফটওয়্যার<span>Free Practice Software</span></div>
+      </div>
+      <div class="why-buy-card">
+        <div class="why-num">২</div>
+        <div class="why-text">বেসিক থেকে বিস্তারিত আলোচনা<span>Basic to Details</span></div>
+      </div>
+      <div class="why-buy-card">
+        <div class="why-num">৩</div>
+        <div class="why-text">অতিরিক্ত কোনো বই বা রিসোর্সের প্রয়োজন নেই<span>No More Additional Resources Needed</span></div>
+      </div>
+      <div class="why-buy-card">
+        <div class="why-num">৪</div>
+        <div class="why-text">লাইফটাইম আপডেটেড সফটওয়্যার<span>Lifetime Updated Software</span></div>
+      </div>
+      <div class="why-buy-card">
+        <div class="why-num">৫</div>
+        <div class="why-text">লাইভ হিউম্যান টিউটর এবং AI টিউটর<span>Live Human Tutor &amp; AI Tutor</span></div>
+      </div>
+      <div class="why-buy-card">
+        <div class="why-num">৬</div>
+        <div class="why-text">হিউম্যান টিউটর ও AI টিউটর ভিত্তিক অ্যাসেসমেন্ট<span>Human &amp; AI Tutor Based Assessment</span></div>
+      </div>
+      <div class="why-buy-card">
+        <div class="why-num">৭</div>
+        <div class="why-text">যেকোনো সময় প্র্যাকটিস ও সমাধান<span>Anytime Practice &amp; Solutions</span></div>
+      </div>
+      <div class="why-buy-card">
+        <div class="why-num">৮</div>
+        <div class="why-text">আনলিমিটেড মক টেস্ট ও প্র্যাকটিস টেস্ট<span>Unlimited Mock Test &amp; Practice Test</span></div>
+      </div>
+      <div class="why-buy-card">
+        <div class="why-num">৯</div>
+        <div class="why-text">লাইফটাইম গ্রুপ সাপোর্ট<span>Lifetime Group Support</span></div>
+      </div>
+      <div class="why-buy-card">
+        <div class="why-num">১০</div>
+        <div class="why-text">পয়েন্ট ইনকাম সুবিধা<span>Points Income Facility</span></div>
+      </div>
+      <div class="why-buy-card">
+        <div class="why-num">১১</div>
+        <div class="why-text">প্রতিটি পেজে সাউন্ড সিস্টেম<span>Each Page Has Sound System</span></div>
+      </div>
+      <div class="why-buy-card">
+        <div class="why-num">১২</div>
+        <div class="why-text">বইয়ের সাথে ভিডিও লেকচার যুক্ত<span>Video Lecture Added to the Book</span></div>
+      </div>
+      <div class="why-buy-card">
+        <div class="why-num">১৩</div>
+        <div class="why-text">প্রতিটি পেজের জন্য বেসিক থেকে অ্যাডভান্সড ভিডিও<span>Basic to Advanced Video for Each Page</span></div>
+      </div>
+      <div class="why-buy-card">
+        <div class="why-num">১৪</div>
+        <div class="why-text">প্রতিটি পেজের সাথে রিয়েল-টাইম প্র্যাকটিস সেশন<span>Real-Time Practice Session with Each Page</span></div>
+      </div>
+      <div class="why-buy-card">
+        <div class="why-num">১৫</div>
+        <div class="why-text">শিক্ষার্থী ও প্র্যাকটিশনারদের জন্য আরও অনেক সাপোর্ট<span>Many More Support for Learners &amp; Practitioners</span></div>
+      </div>
+    </div>
+  </section>
+
   <div class="promo-footer-banner">
-    <strong>Bundle Offer Available!</strong> Order all 4 Books (Reading • Writing • Speaking • Listening) by <strong>MD HOSSAIN</strong> — WhatsApp: <strong>+8801758871568</strong>
+    <strong>Bundle Offer Available!</strong> প্রতিটি বই মাত্র <strong>BDT 999/-</strong> • Order all 4 Books (Reading • Writing • Speaking • Listening) by <strong>MD HOSSAIN</strong> — WhatsApp: <strong>+8801758871568</strong>
   </div>
 </body>
 </html>
