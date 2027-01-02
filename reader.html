@@ -159,6 +159,7 @@
     }
 
     .book-sheet {
+      position: relative;
       width: 100%;
       max-width: 1280px;
       background: #faf7f0;
@@ -676,6 +677,37 @@
       font-size: 12px;
       font-weight: 800;
       letter-spacing: 0.04em;
+    }
+
+    /* Unique Printed Corner Page Number Stamp on Every Page */
+    .corner-page-num {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      z-index: 15;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fde68a;
+      border: 1.5px solid #fbbf24;
+      font-family: "Inter", sans-serif;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.28);
+      pointer-events: none;
+    }
+
+    .book-bottom-folio {
+      text-align: center;
+      padding: 8px 14px;
+      background: #f1ede2;
+      border-top: 1px solid #d4a017;
+      font-family: "Inter", sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #1e3a8a;
     }
 
     /* Dedication Page (immediately after Cover) */
@@ -3958,8 +3990,13 @@
       pageEnteredAt = Date.now();
       resetSlowReadTimer(p);
 
+      const uniquePageNum = currentIdx + 1;
+      const cornerStamp = `<div class="corner-page-num" aria-label="Page ${uniquePageNum} of ${PAGES.length}">PAGE ${uniquePageNum}</div>`;
+      const bottomFolio = `<div class="book-bottom-folio">— PAGE ${uniquePageNum} OF ${PAGES.length} &nbsp;•&nbsp; IELTS ${ACTIVE_BOOK.title} BY MD HOSSAIN —</div>`;
+
       if (p.type === "cover") {
         sheet.innerHTML = `
+          ${cornerStamp}
           <div class="cover-slide ${ACTIVE_BOOK.theme}">
             <div class="cover-top">Official Master Series • Band 8.5+ Edition</div>
             <div>
@@ -3974,10 +4011,11 @@
             </div>
             <div class="cover-footer">Click "Next ›" Above to Start Reading</div>
           </div>
-          <div class="page-caption">${p.label}</div>
+          ${bottomFolio}
+          <div class="page-caption">${p.label}<span class="page-num-badge">${uniquePageNum} / ${PAGES.length}</span></div>
         `;
       } else if (p.type === "html" || p.type === "dedication") {
-        sheet.innerHTML = `${p.html}<div class="page-caption">${p.label}<span class="page-num-badge">${currentIdx + 1} / ${PAGES.length}</span></div>`;
+        sheet.innerHTML = `${cornerStamp}${p.html}${bottomFolio}<div class="page-caption">${p.label}<span class="page-num-badge">${uniquePageNum} / ${PAGES.length}</span></div>`;
         // Wire clickable TOC rows inside the book index
         sheet.querySelectorAll("[data-goto-idx]").forEach((row) => {
           row.addEventListener("click", () => {
@@ -3986,8 +4024,10 @@
         });
       } else {
         sheet.innerHTML = `
+          ${cornerStamp}
           <img src="${p.src}" alt="${p.label}" />
-          <div class="page-caption">${p.label}</div>
+          ${bottomFolio}
+          <div class="page-caption">${p.label}<span class="page-num-badge">${uniquePageNum} / ${PAGES.length}</span></div>
         `;
       }
 
