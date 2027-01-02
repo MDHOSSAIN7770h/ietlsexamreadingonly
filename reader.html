@@ -160,12 +160,14 @@
 
     .book-sheet {
       width: 100%;
-      max-width: 1080px;
-      background: #ffffff;
-      border-radius: 8px;
+      max-width: 1280px;
+      background: #faf7f0;
+      border-radius: 10px;
       box-shadow:
-        0 22px 54px rgba(15, 23, 42, 0.2),
-        -6px 0 14px rgba(15, 23, 42, 0.08);
+        0 24px 60px rgba(15, 23, 42, 0.24),
+        -10px 0 22px rgba(15, 23, 42, 0.1),
+        10px 0 22px rgba(15, 23, 42, 0.08),
+        inset 0 0 0 1px rgba(212, 160, 23, 0.28);
       overflow: hidden;
       transform-origin: left center;
       transform-style: preserve-3d;
@@ -255,24 +257,26 @@
       background: #ffffff;
     }
 
-    /* Razor-Sharp Typeset HTML Book Page — Wide, Compact Off-White 25px Edition */
+    /* Razor-Sharp Typeset HTML Book Page — Landscape 3D Interactive Spread */
     .html-book-page {
-      padding: 28px 44px 26px;
-      background: #faf7f0;
+      padding: 20px 46px 18px;
+      background:
+        linear-gradient(90deg, rgba(15, 23, 42, 0.03) 0%, transparent 3%, transparent 49%, rgba(15, 23, 42, 0.04) 50%, transparent 51%, transparent 97%, rgba(15, 23, 42, 0.03) 100%),
+        #faf7f0;
       color: #1e293b;
       font-family: "Georgia", "Times New Roman", serif;
-      font-size: 25px;
-      line-height: 1.52;
+      font-size: 22px;
+      line-height: 1.44;
     }
 
     .html-book-page h2 {
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 32px;
+      font-size: 28px;
       text-align: center;
       letter-spacing: 0.06em;
       color: #1e3a8a;
-      margin-bottom: 14px;
-      padding-bottom: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
       border-bottom: 3px solid #d4a017;
     }
 
@@ -350,21 +354,24 @@
 
     .toc-row-list {
       list-style: none;
-      margin-bottom: 14px;
-      padding: 10px 16px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 22px;
+      margin-bottom: 12px;
+      padding: 8px 16px;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 10px;
       font-family: "Inter", sans-serif;
-      font-size: 17px;
+      font-size: 15.5px;
       font-weight: 700;
     }
 
     .toc-row-list li {
       display: flex;
       justify-content: space-between;
-      gap: 12px;
-      padding: 4px 0;
+      gap: 10px;
+      padding: 4px 6px;
       border-bottom: 1px dashed #cbd5e1;
     }
 
@@ -382,13 +389,14 @@
     .cue-card-list {
       list-style: none;
       display: grid;
-      gap: 6px;
-      font-size: 19px;
-      line-height: 1.48;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 14px;
+      font-size: 17.5px;
+      line-height: 1.42;
     }
 
     .cue-card-list li {
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 8px;
       background: #f8fafc;
       border-left: 3px solid #1d4ed8;
@@ -439,10 +447,12 @@
         font-size: clamp(20px, 5.5vw, 26px);
       }
       .toc-row-list {
+        grid-template-columns: 1fr;
         padding: 12px;
         font-size: clamp(13px, 3.6vw, 15px);
       }
       .topics-flow, .cue-card-list {
+        grid-template-columns: 1fr;
         font-size: clamp(14px, 3.8vw, 16px);
       }
       .book-table {
@@ -497,9 +507,9 @@
         radial-gradient(circle at 50% 42%, rgba(251, 113, 133, 0.28), transparent 55%),
         linear-gradient(160deg, #3b0a18 0%, #881337 52%, #240610 100%);
       color: #ffffff;
-      padding: 36px 40px 30px;
+      padding: 26px 40px 22px;
       text-align: center;
-      min-height: 580px;
+      min-height: 490px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -663,8 +673,8 @@
 
     /* Dedication Page (immediately after Cover) */
     .dedication-page {
-      min-height: 500px;
-      padding: 40px 44px;
+      min-height: 420px;
+      padding: 30px 44px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -2581,7 +2591,7 @@
     jumpInput.max = String(PAGES.length);
 
     function applyZoom() {
-      const baseWidth = 1080;
+      const baseWidth = 1280;
       sheet.style.maxWidth = `${Math.round((baseWidth * zoomPct) / 100)}px`;
       zoomLabel.textContent = `${zoomPct}%`;
     }
