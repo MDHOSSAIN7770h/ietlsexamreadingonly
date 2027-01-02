@@ -1128,6 +1128,88 @@
     }
     .approved-user-row:last-child { border-bottom: none; }
     .toc-item.locked-item { color: #64748b; }
+
+    /* ===== Anti-Copy, Anti-Print & Anti-Bot Protection ===== */
+    body.content-protected {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+    body.content-protected input,
+    body.content-protected textarea,
+    body.content-protected select {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      user-select: text;
+    }
+    body.content-protected img {
+      -webkit-user-drag: none;
+      user-drag: none;
+      pointer-events: none;
+    }
+    .security-toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 99999;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+      pointer-events: none;
+    }
+    .bot-shield-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100000;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: #fff;
+      text-align: center;
+    }
+    .bot-shield-card {
+      max-width: 460px;
+      background: #1e293b;
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .bot-shield-card h2 { font-size: 22px; color: #fef3c7; margin-bottom: 10px; }
+    .bot-shield-card p { font-size: 14.5px; line-height: 1.6; color: #e2e8f0; }
+    .honeypot-trap {
+      position: absolute !important;
+      left: -9999px !important;
+      width: 1px !important;
+      height: 1px !important;
+      overflow: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+    @media print {
+      body * { display: none !important; }
+      body::after {
+        content: "🔒 Printing & Copying Disabled — Protected Content • WWW.MASSBD.ORG";
+        display: block !important;
+        padding: 80px 24px;
+        text-align: center;
+        font-size: 24px;
+        font-weight: 800;
+        color: #b91c1c;
+        font-family: "Inter", sans-serif;
+      }
+    }
   </style>
 </head>
 <body oncontextmenu="return false;">
@@ -6685,6 +6767,136 @@
 
     refreshAccessUI();
     renderPage(0, false);
+
+    // =========================================================================
+    // Anti-Copy, No Right-Click, No Inspect, No Print & Anti-Bot Protection
+    // =========================================================================
+    document.body.classList.add("content-protected");
+
+    // Invisible honeypot trap (flags automated form/link scrapers)
+    const hpLink = document.createElement("a");
+    hpLink.href = "#bot-trap";
+    hpLink.className = "honeypot-trap";
+    hpLink.tabIndex = -1;
+    hpLink.setAttribute("aria-hidden", "true");
+    hpLink.textContent = "Do not click";
+    document.body.appendChild(hpLink);
+
+    let securityToastTimer = null;
+    function showSecurityToast(msg) {
+      let el = document.getElementById("securityToast");
+      if (!el) {
+        el = document.createElement("div");
+        el.id = "securityToast";
+        el.className = "security-toast";
+        document.body.appendChild(el);
+      }
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(securityToastTimer);
+      securityToastTimer = setTimeout(() => {
+        el.style.display = "none";
+      }, 2400);
+    }
+
+    function isEditableEl(target) {
+      if (!target || !target.tagName) return false;
+      const tag = target.tagName.toLowerCase();
+      return tag === "input" || tag === "textarea" || tag === "select" || target.isContentEditable;
+    }
+
+    function shouldEnforceProtection(target) {
+      if (isReaderAdmin()) return false;
+      if (isEditableEl(target)) return false;
+      return true;
+    }
+
+    // Block right-click context menu
+    document.addEventListener("contextmenu", (e) => {
+      if (!shouldEnforceProtection(e.target)) return;
+      e.preventDefault();
+      showSecurityToast("🔒 Right-click disabled • Protected Content (WWW.MASSBD.ORG)");
+    });
+
+    // Block copy, cut, drag, and text selection
+    ["copy", "cut", "dragstart", "selectstart"].forEach((evt) => {
+      document.addEventListener(evt, (e) => {
+        if (!shouldEnforceProtection(e.target)) return;
+        e.preventDefault();
+        if (evt === "copy" || evt === "cut") {
+          showSecurityToast("🔒 Copying is disabled • Protected Content (WWW.MASSBD.ORG)");
+        }
+      });
+    });
+
+    // Block DevTools / Inspect / View Source / Save / Print / Copy shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (isReaderAdmin()) return;
+      const k = (e.key || "").toLowerCase();
+      const ctrl = e.ctrlKey || e.metaKey;
+      const isInspectKey =
+        e.key === "F12" ||
+        (ctrl && e.shiftKey && ["i", "j", "c", "k"].includes(k)) ||
+        (ctrl && k === "u") ||
+        (ctrl && k === "s") ||
+        (ctrl && k === "p");
+      const isCopyKey =
+        !isEditableEl(e.target) && ctrl && ["c", "x", "a"].includes(k);
+
+      if (isInspectKey || isCopyKey) {
+        e.preventDefault();
+        e.stopPropagation();
+        showSecurityToast("🔒 Inspect, Save, Print & Copy are disabled • WWW.MASSBD.ORG");
+      }
+    }, true);
+
+    // Anti-Bot Shield: detect obvious headless / scraper automation
+    function showBotShieldOverlay(reason) {
+      if (isReaderAdmin() || document.getElementById("botShieldOverlay")) return;
+      const overlay = document.createElement("div");
+      overlay.id = "botShieldOverlay";
+      overlay.className = "bot-shield-overlay";
+      overlay.innerHTML = `
+        <div class="bot-shield-card">
+          <div style="font-size:40px;margin-bottom:8px;">🛡️</div>
+          <h2>Automated Access Blocked</h2>
+          <p>${reason}</p>
+          <p style="margin-top:10px;font-size:12.5px;color:#94a3b8;">
+            Protected by Anti-Bot &amp; Anti-Copy Shield • <strong>WWW.MASSBD.ORG</strong>
+          </p>
+        </div>
+      `;
+      document.body.appendChild(overlay);
+      if (sheet) sheet.style.filter = "blur(14px)";
+    }
+
+    const ua = navigator.userAgent || "";
+    const isBotUA = /HeadlessChrome|PhantomJS|Puppeteer|Playwright|Selenium|HTTrack|wget|curl|scrapy|python-requests|bot|spider|crawler/i.test(ua);
+    if (navigator.webdriver === true || isBotUA) {
+      showBotShieldOverlay("Automated browser or scraper detected. Please open this book in a normal web browser.");
+    }
+    hpLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      showBotShieldOverlay("Suspicious automated click pattern detected.");
+    });
+
+    // Gentle desktop-only docked DevTools warning (never triggers on mobile keyboards)
+    let devToolsWarned = false;
+    setInterval(() => {
+      if (isReaderAdmin() || window.innerWidth < 900) return;
+      const widthGap = window.outerWidth - window.innerWidth;
+      const heightGap = window.outerHeight - window.innerHeight;
+      if (widthGap > 220 || heightGap > 220) {
+        if (!devToolsWarned) {
+          devToolsWarned = true;
+          showSecurityToast("🛡️ Developer Tools detected — Content is protected (WWW.MASSBD.ORG)");
+        }
+        if (sheet) sheet.style.filter = "blur(8px)";
+      } else if (devToolsWarned && !document.getElementById("botShieldOverlay")) {
+        devToolsWarned = false;
+        if (sheet) sheet.style.filter = "";
+      }
+    }, 1200);
   </script>
 </body>
 </html>
