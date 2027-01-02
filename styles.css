@@ -76,13 +76,14 @@ body {
   display: grid;
   grid-template-columns: 300px 1fr;
   min-height: 100vh;
+  padding-top: 68px;
   align-items: start;
 }
 
 .portal-sidebar {
   position: sticky;
-  top: 0;
-  height: 100vh;
+  top: 68px;
+  height: calc(100vh - 68px);
   overflow-y: auto;
   background: linear-gradient(180deg, #090f20 0%, #0f172a 52%, #172554 100%);
   color: #e2e8f0;

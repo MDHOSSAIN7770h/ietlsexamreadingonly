@@ -2107,7 +2107,7 @@
         });
       }
 
-      if ("speechSynthesis" in window && !audioActive) {
+      if (window.speechSynthesis && typeof window.speechSynthesis.speak === "function" && !audioActive) {
         try {
           window.speechSynthesis.cancel();
           const msg = new SpeechSynthesisUtterance("Good job! Well done!");
@@ -2152,7 +2152,7 @@
           osc.stop(base + i * 0.14 + 0.13);
         });
       }
-      if ("speechSynthesis" in window && !audioActive) {
+      if (window.speechSynthesis && typeof window.speechSynthesis.speak === "function" && !audioActive) {
         try {
           window.speechSynthesis.cancel();
           const msgText =
@@ -2422,7 +2422,7 @@
       audioActive = false;
       audioCurrentRepeat = 0;
       audioTargetRepeats = 0;
-      if ("speechSynthesis" in window) {
+      if (window.speechSynthesis && typeof window.speechSynthesis.cancel === "function") {
         window.speechSynthesis.cancel();
       }
       if (listenBtn) listenBtn.disabled = false;
@@ -2431,7 +2431,7 @@
     }
 
     function speakNextRound() {
-      if (!audioActive || !("speechSynthesis" in window)) return;
+      if (!audioActive || !window.speechSynthesis || typeof window.speechSynthesis.speak !== "function") return;
       if (audioCurrentRepeat >= audioTargetRepeats) {
         stopAudio();
         audioStatusText.textContent = "Done ✓";
@@ -2453,7 +2453,7 @@
     }
 
     listenBtn.addEventListener("click", () => {
-      if (!("speechSynthesis" in window)) {
+      if (!window.speechSynthesis || typeof window.speechSynthesis.speak !== "function") {
         audioStatusText.textContent = "Audio unsupported";
         return;
       }
