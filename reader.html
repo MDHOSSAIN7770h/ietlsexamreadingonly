@@ -282,11 +282,95 @@
     }
 
     /* Multicolor Academic Highlight Utilities */
-    .mc-navy { color: #1e3a8a; font-weight: 700; }
+    .mc-navy, .mc-blue { color: #1e3a8a; font-weight: 700; }
     .mc-crimson { color: #9f1239; font-weight: 700; }
-    .mc-emerald { color: #065f46; font-weight: 700; }
-    .mc-amber { color: #b45309; font-weight: 700; }
-    .mc-violet { color: #6d28d9; font-weight: 700; }
+    .mc-emerald, .mc-green { color: #065f46; font-weight: 700; }
+    .mc-amber, .mc-orange { color: #b45309; font-weight: 700; }
+    .mc-violet, .mc-purple { color: #6d28d9; font-weight: 700; }
+
+    /* Luxury Padding & Card Styling for .chapter-page (Paraphrasing & Strategy Pages) */
+    .book-page-inner.chapter-page {
+      padding: 28px 46px 26px;
+      background:
+        linear-gradient(90deg, rgba(15, 23, 42, 0.03) 0%, transparent 3%, transparent 49%, rgba(15, 23, 42, 0.04) 50%, transparent 51%, transparent 97%, rgba(15, 23, 42, 0.03) 100%),
+        #faf7f0;
+      color: #1e293b;
+      font-family: "Inter", "Georgia", sans-serif;
+      border-radius: 6px;
+    }
+    .book-page-inner.chapter-page h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 30px;
+      text-align: center;
+      letter-spacing: 0.03em;
+      color: #1e3a8a;
+      margin: 6px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 3px solid #d4a017;
+    }
+    .book-page-inner.chapter-page h3 {
+      font-family: "Inter", sans-serif;
+      margin: 18px 0 8px;
+      font-weight: 800;
+    }
+    .book-page-inner.chapter-page ul {
+      padding-left: 24px;
+      margin: 8px 0 14px;
+    }
+    .book-page-inner.chapter-page li {
+      margin-bottom: 6px;
+    }
+    .chapter-hero-badge {
+      display: inline-block;
+      margin: 0 auto 10px;
+      padding: 5px 16px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #1e3a8a, #2563eb);
+      color: #fef3c7;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .chapter-lead {
+      text-align: center;
+      font-size: 20px;
+      line-height: 1.55;
+      color: #334155;
+      max-width: 960px;
+      margin: 0 auto 16px;
+    }
+    .tip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 14px 0;
+    }
+    .tip-card {
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1.5px solid #e2d9c5;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      line-height: 1.55;
+    }
+    .tip-card h3 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      color: #1e3a8a;
+    }
+    .formula-box {
+      margin: 14px 0;
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: #fffdf5;
+      border: 1.5px solid #f59e0b;
+      line-height: 1.65;
+    }
+    @media (max-width: 720px) {
+      .book-page-inner.chapter-page { padding: 18px 16px 16px; }
+      .tip-grid { grid-template-columns: 1fr; }
+    }
 
     /* Multicolor Marker Highlighters (E-Book Study Pen Style) */
     .hl-yellow { background: linear-gradient(104deg, rgba(254,240,138,0) 0.5%, rgba(254,240,138,0.92) 3%, rgba(253,224,71,0.72) 96%, rgba(254,240,138,0) 99%); padding: 1px 6px; border-radius: 4px; color: #0f172a; font-weight: 700; }
@@ -297,7 +381,7 @@
 
     .vocab-gloss-box {
       margin: 22px 0;
-      padding: 18px 22px;
+      padding: 18px 26px;
       border-radius: 12px;
       background: #fffdf5;
       border: 1.5px solid #d97706;
@@ -306,6 +390,13 @@
       font-size: 20px;
       line-height: 1.7;
       color: #1e293b;
+    }
+    .vocab-gloss-box ul {
+      padding-left: 24px;
+      margin: 8px 0 0;
+    }
+    .vocab-gloss-box li {
+      margin-bottom: 4px;
     }
 
     .vocab-gloss-box strong.gloss-title {
