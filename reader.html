@@ -7243,6 +7243,7 @@
     // Pages 6+ (index >= 5) require Admin login OR an Admin-approved email.
     // Admin credentials use SHA-256 hash verification (matching app.js).
     // =========================================================================
+    const BOOK_LOCK_ENABLED = false; // Set to true anytime to re-lock Pages 6+ behind Admin permission
     const FREE_PAGE_COUNT = 5;
     const ACCESS_KEYS = {
       APPROVED_USERS: "ielts_book_approved_users_v1",
@@ -7321,6 +7322,7 @@
     }
 
     function isPageUnlocked(idx) {
+      if (!BOOK_LOCK_ENABLED) return true;
       if (idx < FREE_PAGE_COUNT) return true;
       if (isReaderAdmin()) return true;
       return isEmailApproved(getCurrentUserEmail());
@@ -7360,6 +7362,10 @@
           accessBtn.classList.add("unlocked");
           accessBtn.firstChild.textContent = "✅ ";
           accessBtnText.textContent = "Unlocked";
+        } else if (!BOOK_LOCK_ENABLED) {
+          accessBtn.classList.add("unlocked");
+          accessBtn.firstChild.textContent = "📖 ";
+          accessBtnText.textContent = "All Open";
         } else {
           accessBtn.firstChild.textContent = "🔒 ";
           accessBtnText.textContent = `${FREE_PAGE_COUNT} Free`;
