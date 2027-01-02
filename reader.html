@@ -5431,6 +5431,42 @@
             renderPage(Number(row.getAttribute("data-goto-idx")), true);
           });
         });
+        // Auto-inject "🔊 Read Hard Words" button inside every .vocab-gloss-box
+        sheet.querySelectorAll(".vocab-gloss-box").forEach((box) => {
+          const hwBtn = document.createElement("button");
+          hwBtn.type = "button";
+          hwBtn.className = "chapter-action-btn cab-crimson";
+          hwBtn.style.cssText = "margin-top:10px;padding:7px 14px;font-size:13.5px;";
+          hwBtn.textContent = "🔊 Read Hard Words (British RP)";
+          hwBtn.addEventListener("click", () => {
+            const words = extractHardWordsFromHtml(box.outerHTML);
+            if (!words.length || !window.speechSynthesis || typeof window.speechSynthesis.speak !== "function") return;
+            stopAudio();
+            audioActive = true;
+            audioTargetRepeats = parseInt(repeatSelect.value, 10) || 3;
+            audioCurrentRepeat = 0;
+            listenBtn.disabled = true;
+            stopAudioBtn.disabled = false;
+            const speakWords = () => {
+              if (!audioActive) return;
+              if (audioCurrentRepeat >= audioTargetRepeats) {
+                stopAudio();
+                audioStatusText.textContent = "Done ✓";
+                return;
+              }
+              audioCurrentRepeat += 1;
+              audioStatusText.textContent = `Hard Words ${audioCurrentRepeat}/${audioTargetRepeats}`;
+              const u = new SpeechSynthesisUtterance(`Hard words: ${words.join(". ")}.`);
+              u.lang = "en-GB";
+              u.rate = 0.86;
+              u.onend = () => { if (audioActive) setTimeout(speakWords, 450); };
+              u.onerror = () => stopAudio();
+              window.speechSynthesis.speak(u);
+            };
+            speakWords();
+          });
+          box.appendChild(hwBtn);
+        });
       } else {
         sheet.innerHTML = `
           ${watermarkLayer}
@@ -5510,6 +5546,17 @@
       if (audioStatusText) audioStatusText.textContent = "Ready";
     }
 
+    function extractHardWordsFromHtml(htmlStr) {
+      if (!htmlStr || !htmlStr.includes("vocab-gloss-box")) return [];
+      const boxMatch = htmlStr.match(/<div class="vocab-gloss-box">([\s\S]*?)<\/div>/i);
+      if (!boxMatch) return [];
+      const inner = boxMatch[1];
+      const spans = [...inner.matchAll(/<span class="mc-[^"]+">([^<]+)<\/span>/gi)].map((m) => m[1]);
+      return spans
+        .map((w) => w.replace(/\([^)]*\)/g, "").replace(/\s+/g, " ").trim())
+        .filter((w) => w.length > 0 && /[A-Za-z]/.test(w));
+    }
+
     function speakNextRound() {
       if (!audioActive || !window.speechSynthesis || typeof window.speechSynthesis.speak !== "function") return;
       if (audioCurrentRepeat >= audioTargetRepeats) {
@@ -5521,7 +5568,12 @@
       audioStatusText.textContent = `Playing ${audioCurrentRepeat}/${audioTargetRepeats}`;
 
       const p = PAGES[currentIdx];
-      const utter = new SpeechSynthesisUtterance(p.audioText || p.label);
+      let fullSpeech = p.audioText || p.label;
+      const hardWords = extractHardWordsFromHtml(p.html || "");
+      if (hardWords.length > 0) {
+        fullSpeech += ` Hard words on this page: ${hardWords.join(". ")}.`;
+      }
+      const utter = new SpeechSynthesisUtterance(fullSpeech);
       utter.lang = "en-GB";
       utter.rate = 0.94;
       utter.onend = () => {
