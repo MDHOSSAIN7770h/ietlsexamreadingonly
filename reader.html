@@ -7243,7 +7243,7 @@
     // Pages 6+ (index >= 5) require Admin login OR an Admin-approved email.
     // Admin credentials use SHA-256 hash verification (matching app.js).
     // =========================================================================
-    const BOOK_LOCK_ENABLED = false; // Set to true anytime to re-lock Pages 6+ behind Admin permission
+    const BOOK_LOCK_ENABLED = true; // Set to false anytime to unlock all pages for review
     const FREE_PAGE_COUNT = 5;
     const ACCESS_KEYS = {
       APPROVED_USERS: "ielts_book_approved_users_v1",
