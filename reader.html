@@ -698,6 +698,33 @@
       pointer-events: none;
     }
 
+    /* Subtle Diagonal Anti-Copy Watermark on EVERY Page */
+    .page-watermark-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      pointer-events: none;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-content: space-around;
+      justify-items: center;
+      row-gap: 90px;
+      opacity: 0.085;
+      transform: rotate(-28deg) scale(1.35);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .page-watermark-layer span {
+      font-family: "Inter", sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+
     .book-bottom-folio {
       text-align: center;
       padding: 8px 14px;
@@ -1066,7 +1093,7 @@
     const BOOKS = {
       speaking: {
         title: "SPEAKING",
-        subtitle: "Complete Pro Master Book • Pages 1–80 • Royal Band 9 Edition",
+        subtitle: "Complete Pro Master Book • Pages 1–85 • WWW.MASSBD.ORG Edition",
         theme: "theme-speaking",
         pages: [
           {
@@ -1183,6 +1210,11 @@
                   <li class="toc-clickable" data-goto-idx="77"><span>78. Part 3 Speculation &amp; Hypotheticals Lab</span><span>78</span></li>
                   <li class="toc-clickable" data-goto-idx="78"><span>79. Examiner Myth-Buster: 10 IELTS Rumours</span><span>79</span></li>
                   <li class="toc-clickable" data-goto-idx="79"><span>80. Grand 80th Page: Royal Band 9 Library Seal</span><span>80</span></li>
+                  <li class="toc-clickable" data-goto-idx="80"><span>81. Video-Book Shadowing Scripts (British RP)</span><span>81</span></li>
+                  <li class="toc-clickable" data-goto-idx="81"><span>82. Speed-Fluency 4-3-2 Technique Drill</span><span>82</span></li>
+                  <li class="toc-clickable" data-goto-idx="82"><span>83. Part 3 Global Ethics &amp; Future Jobs Debate</span><span>83</span></li>
+                  <li class="toc-clickable" data-goto-idx="83"><span>84. Self-Recording Audit Scorecard</span><span>84</span></li>
+                  <li class="toc-clickable" data-goto-idx="84"><span>85. Grand 85th Page: Official Video-Book Seal</span><span>85</span></li>
                 </ul>
 
                 <h2 style="margin-top:34px;font-size:26px;">ORIGINAL PRINTED INDEX (I–IX)</h2>
@@ -3812,12 +3844,134 @@
                   <span class="hl-blue">156 Part 1 Topics</span> &nbsp;•&nbsp; <span class="hl-green">86 Cue Cards</span> &nbsp;•&nbsp; <span class="hl-yellow">50 Idioms</span> &nbsp;•&nbsp; <span class="hl-pink">25 Phrasal Verbs</span> &nbsp;•&nbsp; <span class="hl-orange">12 Global Vocab Banks</span> &nbsp;•&nbsp; <span class="hl-blue">10 Full Mock Tests</span>
                 </div>
                 <div class="chapter-btn-row">
-                  <button type="button" class="chapter-action-btn cab-blue" data-goto-idx="0">↺ Back to Cover (Page 1)</button>
-                  <button type="button" class="chapter-action-btn cab-amber" data-goto-idx="2">☰ Full Index (1–80)</button>
+                  <button type="button" class="chapter-action-btn cab-emerald" data-goto-idx="80">Next: Shadowing Scripts (Page 81) →</button>
+                  <button type="button" class="chapter-action-btn cab-amber" data-goto-idx="2">☰ Full Index (1–85)</button>
                 </div>
               </div>
             `,
-            audioText: "Page 80. Grand 80th Page Royal Band 9 Library Seal. Congratulations on completing all 80 pages of IELTS Speaking by MD Hossain!",
+            audioText: "Page 80. Grand 80th Page Royal Band 9 Library Seal. Continue to Page 81 for the final five Video-Book mastery chapters.",
+          },
+          {
+            type: "html",
+            label: "Page 81 — Video-Book Shadowing Scripts (British RP)",
+            html: `
+              <div class="html-book-page">
+                <h2>81. VIDEO-BOOK SHADOWING SCRIPTS (BrE)</h2>
+                <div class="bn-script">
+                  <span class="hl-blue">How to Shadow:</span> Click <strong>🔊 Listen (3×)</strong> and speak <em>at the exact same moment</em> as the audio — matching rhythm, stress, and intonation!
+                </div>
+                <ol class="cue-card-list">
+                  <li><span class="hl-green">Script 1 (Part 1):</span> <em>"Honestly, I've <strong>ALWAYS</strong> loved quiet mornings — they give me a <strong>HEAD</strong> start on the entire day ↘."</em></li>
+                  <li><span class="hl-pink">Script 2 (Part 2):</span> <em>"What <strong>REALLY</strong> stood out was her <strong>QUIET</strong> patience — even under immense pressure, she never lost her composure ↘."</em></li>
+                  <li><span class="hl-yellow">Script 3 (Part 3):</span> <em>"To a <strong>CERTAIN</strong> extent, AI streamlines learning — <strong>THAT</strong> being said, human empathy remains utterly irreplaceable ↘."</em></li>
+                  <li><span class="hl-orange">Script 4 (Recovery):</span> <em>"The <strong>WORD</strong> escapes me right now — what I'm <strong>TRYING</strong> to say is that balance matters most ↘."</em></li>
+                </ol>
+                <div class="tutor-box">
+                  <strong>🎓 Expert Note (Page 81):</strong> Just <strong>10 minutes of daily shadowing</strong> builds muscle memory in your tongue and jaw for effortless British RP clarity!
+                </div>
+                <div class="chapter-btn-row">
+                  <button type="button" class="chapter-action-btn cab-blue" data-goto-idx="81">Next: 4-3-2 Fluency Drill →</button>
+                  <button type="button" class="chapter-action-btn cab-amber" data-goto-idx="2">☰ Index (1–85)</button>
+                </div>
+              </div>
+            `,
+            audioText: "Page 81. Video-Book Shadowing Scripts in British RP. Listen and speak along to master rhythm, stress, and intonation.",
+          },
+          {
+            type: "html",
+            label: "Page 82 — Speed-Fluency 4-3-2 Technique Drill",
+            html: `
+              <div class="html-book-page">
+                <h2>82. SPEED-FLUENCY 4-3-2 TECHNIQUE</h2>
+                <table class="book-table">
+                  <thead><tr><th>Round</th><th>Time</th><th>Your Exact Goal</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="hl-blue">Round 1</span></td><td>4 Minutes</td><td>Tell one Cue Card story slowly with full details &amp; zero worry.</td></tr>
+                    <tr><td><span class="hl-green">Round 2</span></td><td>3 Minutes</td><td>Tell the <strong>EXACT same story</strong> faster, cutting pauses &amp; fillers.</td></tr>
+                    <tr><td><span class="hl-pink">Round 3</span></td><td>2 Minutes</td><td>Deliver a razor-sharp, confident, Band 9 performance!</td></tr>
+                  </tbody>
+                </table>
+                <div class="tutor-box">
+                  <strong>🎓 Expert Note (Page 82):</strong> Linguistics research proves the <span class="hl-green">4-3-2 Technique</span> dramatically cuts hesitation pauses and lifts <strong>Fluency &amp; Coherence by +1.0 full band</strong> in just 2 weeks!
+                </div>
+                <div class="chapter-btn-row">
+                  <button type="button" class="chapter-action-btn cab-emerald" data-goto-idx="82">Next: Global Ethics Debate →</button>
+                  <button type="button" class="chapter-action-btn cab-crimson" data-goto-idx="80">← Shadowing Scripts</button>
+                </div>
+              </div>
+            `,
+            audioText: "Page 82. The research-backed 4-3-2 Speed-Fluency Technique for eliminating hesitation and boosting Band 9 delivery.",
+          },
+          {
+            type: "html",
+            label: "Page 83 — Part 3 Global Ethics & Future Jobs Debate",
+            html: `
+              <div class="html-book-page">
+                <h2>83. GLOBAL ETHICS &amp; FUTURE JOBS DEBATE</h2>
+                <ol class="cue-card-list">
+                  <li><span class="hl-blue">1. AI Replacing Teachers:</span> <em>"AI excels at drills, yet inspiring curiosity and resilience remains deeply human."</em></li>
+                  <li><span class="hl-green">2. Four-Day Workweek:</span> <em>"Trials suggest output stays high while burnout plummets sharply."</em></li>
+                  <li><span class="hl-pink">3. Climate Taxes:</span> <em>"Carbon levies nudge corporations toward cleaner innovation faster than voluntary pledges."</em></li>
+                  <li><span class="hl-yellow">4. Digital Privacy:</span> <em>"Convenience should never quietly cost citizens their autonomy."</em></li>
+                </ol>
+                <div class="tutor-box">
+                  <strong>🎓 Expert Note (Page 83):</strong> Frame future-job answers using <span class="hl-orange">Opportunity + Risk + Safeguard</span> — examiners love balanced three-part reasoning!
+                </div>
+                <div class="chapter-btn-row">
+                  <button type="button" class="chapter-action-btn cab-blue" data-goto-idx="83">Next: Self-Recording Audit →</button>
+                  <button type="button" class="chapter-action-btn cab-amber" data-goto-idx="81">← 4-3-2 Drill</button>
+                </div>
+              </div>
+            `,
+            audioText: "Page 83. Part 3 Global Ethics and Future Jobs Debate Bank with concise Band 9 models.",
+          },
+          {
+            type: "html",
+            label: "Page 84 — Self-Recording Audit Scorecard",
+            html: `
+              <div class="html-book-page">
+                <h2>84. SELF-RECORDING AUDIT SCORECARD</h2>
+                <table class="book-table">
+                  <thead><tr><th>Listen For</th><th>Target (Band 8.5–9)</th><th>Your Check</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="hl-pink">"Um / Err" Count</span></td><td>Fewer than 2 per minute</td><td>☐ Pass &nbsp; ☐ Fix</td></tr>
+                    <tr><td><span class="hl-blue">British RP Contractions</span></td><td>Used naturally throughout</td><td>☐ Pass &nbsp; ☐ Fix</td></tr>
+                    <tr><td><span class="hl-green">Tense Variety</span></td><td>Past + Present Perfect + Conditional</td><td>☐ Pass &nbsp; ☐ Fix</td></tr>
+                    <tr><td><span class="hl-yellow">Word Stress &amp; Tone</span></td><td>Clear pitch rise/fall (no monotone)</td><td>☐ Pass &nbsp; ☐ Fix</td></tr>
+                  </tbody>
+                </table>
+                <div class="tutor-box">
+                  <strong>🎓 Expert Note (Page 84):</strong> Your phone recorder is the <span class="hl-green">cheapest Band 9 tutor on Earth</span> — hearing one mistake aloud teaches you more than reading ten grammar books!
+                </div>
+                <div class="chapter-btn-row">
+                  <button type="button" class="chapter-action-btn cab-emerald" data-goto-idx="84">Next: Official 85th Page →</button>
+                  <button type="button" class="chapter-action-btn cab-crimson" data-goto-idx="82">← Global Ethics</button>
+                </div>
+              </div>
+            `,
+            audioText: "Page 84. Self-Recording Audit Scorecard to spot hidden band-killers and accelerate Band 9 mastery.",
+          },
+          {
+            type: "html",
+            label: "Page 85 — Grand 85th Page: Official Video-Book Seal",
+            html: `
+              <div class="html-book-page">
+                <h2>85. GRAND 85TH PAGE • WWW.MASSBD.ORG</h2>
+                <div style="display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;margin:18px 0;padding:28px;border-radius:16px;background:linear-gradient(135deg,#071936 0%,#1e3a8a 42%,#6d28d9 78%,#065f46 100%);color:#ffffff;border:5px double #fbbf24;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,0.38);">
+                  <img src="./md-hossain.jpg" alt="MD HOSSAIN" style="width:116px;height:116px;border-radius:50%;object-fit:cover;object-position:top center;border:4px solid #fbbf24;background:#fff;" />
+                  <div>
+                    <div style="font-size:14px;letter-spacing:0.24em;color:#fde68a;font-weight:900;">👑 85-PAGE OFFICIAL VIDEO-BOOK EDITION 👑</div>
+                    <div style="font-family:'Playfair Display',Georgia,serif;font-size:30px;font-weight:900;margin:6px 0;">WWW.MASSBD.ORG</div>
+                    <div style="font-size:15.5px;color:#dbeafe;"><em>Authored by MD HOSSAIN</em> &nbsp;•&nbsp; IELTS Master Series &nbsp;•&nbsp; WhatsApp: +8801758871568</div>
+                  </div>
+                </div>
+                <div class="chapter-btn-row">
+                  <button type="button" class="chapter-action-btn cab-blue" data-goto-idx="0">↺ Back to Cover (Page 1)</button>
+                  <button type="button" class="chapter-action-btn cab-amber" data-goto-idx="2">☰ Full Index (1–85)</button>
+                </div>
+              </div>
+            `,
+            audioText: "Page 85. Official 85-Page Video-Book Edition by MD Hossain. Visit WWW.MASSBD.ORG for more resources. Wishing you Band 8.5 to 9.0!",
           },
         ],
       },
@@ -4481,10 +4635,12 @@
 
       const uniquePageNum = currentIdx + 1;
       const cornerStamp = `<div class="corner-page-num" aria-label="Page ${uniquePageNum} of ${PAGES.length}">PAGE ${uniquePageNum}</div>`;
-      const bottomFolio = `<div class="book-bottom-folio">— PAGE ${uniquePageNum} OF ${PAGES.length} &nbsp;•&nbsp; IELTS ${ACTIVE_BOOK.title} BY MD HOSSAIN —</div>`;
+      const watermarkLayer = `<div class="page-watermark-layer" aria-hidden="true">${"<span>WWW.MASSBD.ORG</span>".repeat(12)}</div>`;
+      const bottomFolio = `<div class="book-bottom-folio">— PAGE ${uniquePageNum} OF ${PAGES.length} &nbsp;•&nbsp; WWW.MASSBD.ORG &nbsp;•&nbsp; IELTS ${ACTIVE_BOOK.title} BY MD HOSSAIN —</div>`;
 
       if (p.type === "cover") {
         sheet.innerHTML = `
+          ${watermarkLayer}
           ${cornerStamp}
           <div class="cover-slide ${ACTIVE_BOOK.theme}">
             <div class="cover-top">Official Master Series • Band 8.5+ Edition</div>
@@ -4504,7 +4660,7 @@
           <div class="page-caption">${p.label}<span class="page-num-badge">${uniquePageNum} / ${PAGES.length}</span></div>
         `;
       } else if (p.type === "html" || p.type === "dedication") {
-        sheet.innerHTML = `${cornerStamp}${p.html}${bottomFolio}<div class="page-caption">${p.label}<span class="page-num-badge">${uniquePageNum} / ${PAGES.length}</span></div>`;
+        sheet.innerHTML = `${watermarkLayer}${cornerStamp}${p.html}${bottomFolio}<div class="page-caption">${p.label}<span class="page-num-badge">${uniquePageNum} / ${PAGES.length}</span></div>`;
         // Wire clickable TOC rows inside the book index
         sheet.querySelectorAll("[data-goto-idx]").forEach((row) => {
           row.addEventListener("click", () => {
@@ -4513,6 +4669,7 @@
         });
       } else {
         sheet.innerHTML = `
+          ${watermarkLayer}
           ${cornerStamp}
           <img src="${p.src}" alt="${p.label}" />
           ${bottomFolio}
