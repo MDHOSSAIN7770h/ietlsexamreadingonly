@@ -8517,7 +8517,7 @@
 
       const cornerStamp = `<div class="corner-page-num" aria-label="Page ${uniquePageNum} of ${PAGES.length}">PAGE ${uniquePageNum}</div>`;
       const watermarkLayer = `<div class="page-watermark-layer" aria-hidden="true">${"<span>WWW.MASSBD.ORG</span>".repeat(12)}</div>`;
-      const bottomFolio = `<div class="book-bottom-folio">— PAGE ${uniquePageNum} OF ${PAGES.length} &nbsp;•&nbsp; WWW.MASSBD.ORG &nbsp;•&nbsp; IELTS ${ACTIVE_BOOK.title} BY MD HOSSAIN —</div>`;
+      const bottomFolio = `<div class="book-bottom-folio">— PAGE ${uniquePageNum} OF ${PAGES.length} &nbsp;•&nbsp; WWW.MASSBD.ORG &nbsp;•&nbsp; <a href="https://www.youtube.com/@IELTSPTE-i6i" target="_blank" rel="noopener noreferrer" style="color:#dc2626;font-weight:800;text-decoration:none;">▶ YouTube Channel</a> &nbsp;•&nbsp; <a href="https://chat.whatsapp.com/Iy1a2IYYD2NCz5Z7tqUnYk" target="_blank" rel="noopener noreferrer" style="color:#15803d;font-weight:800;text-decoration:none;">💬 WhatsApp Group</a> —</div>`;
 
       if (p.type === "cover") {
         sheet.innerHTML = `
@@ -8534,6 +8534,10 @@
             <div class="cover-author">
               AUTHORED BY
               <strong>MD HOSSAIN</strong>
+            </div>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0 6px;">
+              <a href="https://www.youtube.com/@IELTSPTE-i6i" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:#dc2626;color:#fff;font-size:13.5px;font-weight:800;text-decoration:none;box-shadow:0 4px 12px rgba(220,38,38,0.4);">▶ YouTube Channel</a>
+              <a href="https://chat.whatsapp.com/Iy1a2IYYD2NCz5Z7tqUnYk" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:#16a34a;color:#fff;font-size:13.5px;font-weight:800;text-decoration:none;box-shadow:0 4px 12px rgba(22,163,74,0.4);">💬 Join WhatsApp Group</a>
             </div>
             <div class="cover-footer">Click "Next ›" Above to Start Reading</div>
           </div>
