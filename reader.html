@@ -992,6 +992,142 @@
       line-height: 1.65;
       color: #334155;
     }
+
+    /* ===== 5-Page Free Preview & Admin Access Control ===== */
+    .access-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #f59e0b;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .access-pill:hover { transform: translateY(-1px); background: #fde68a; }
+    .access-pill.unlocked {
+      border-color: #10b981;
+      background: #d1fae5;
+      color: #065f46;
+    }
+    .access-pill.admin {
+      border-color: #2563eb;
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .lock-screen-card {
+      max-width: 680px;
+      margin: 34px auto;
+      padding: 36px 28px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+      border: 2px solid #f59e0b;
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.14);
+      text-align: center;
+      position: relative;
+      z-index: 3;
+    }
+    .lock-icon-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fef3c7;
+      font-size: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(30, 58, 138, 0.28);
+    }
+    .lock-screen-card h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 28px;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+    .lock-screen-card p {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #334155;
+      margin-bottom: 16px;
+    }
+    .access-form-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+    .access-input {
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 14.5px;
+      min-width: 240px;
+      outline: none;
+      background: #fff;
+      color: #0f172a;
+    }
+    .access-input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+    .access-status-msg {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .access-status-msg.err { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .access-status-msg.ok { background: #f0fdf4; color: #166534; border: 1px solid #86efac; }
+    .access-tabs {
+      display: flex;
+      gap: 8px;
+      margin: 10px 0 14px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 10px;
+    }
+    .access-tab-btn {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .access-tab-btn.active {
+      background: #1e3a8a;
+      color: #fff;
+      border-color: #1e3a8a;
+    }
+    .approved-user-list {
+      max-height: 220px;
+      overflow-y: auto;
+      margin-top: 10px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      background: #f8fafc;
+      text-align: left;
+    }
+    .approved-user-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 13px;
+    }
+    .approved-user-row:last-child { border-bottom: none; }
+    .toc-item.locked-item { color: #64748b; }
   </style>
 </head>
 <body oncontextmenu="return false;">
@@ -1028,6 +1164,10 @@
     <button type="button" id="walletBtn" class="wallet-pill" title="Open Wallet & Earning Rules">
       💰 <span id="walletPtsText">0.0000 pts</span>
       <span id="walletBdtText" class="wallet-bdt">BDT 0.00 TK</span>
+    </button>
+
+    <button type="button" id="accessBtn" class="access-pill" title="Page Access & Admin Permission">
+      🔒 <span id="accessBtnText">5 Free</span>
     </button>
 
     <button type="button" id="nextPageBtn" class="reader-btn reader-btn-primary">Next ›</button>
@@ -1085,6 +1225,79 @@
           <li><strong>Too-Fast Penalty:</strong> Flipping faster than 4 sec = <strong>−0.0010 pts deducted</strong> + warning!</li>
           <li><strong>Practice Exams &amp; Other Exams:</strong> Standard exam rules apply — earn bonus points for passing (80%+), completing Practice Drills, Additional Practice, Model Tests &amp; Cambridge CBT Sets.</li>
         </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Access Control & Admin Permission Modal -->
+  <div id="accessOverlay" class="contents-overlay hidden">
+    <div class="contents-card" style="max-width:560px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <h3 style="margin:0;">🔐 Book Access &amp; Admin Permission</h3>
+        <button type="button" id="closeAccessBtn" class="reader-btn" style="padding:5px 12px;">✕</button>
+      </div>
+      <p style="font-size:13px;color:#475569;margin-bottom:8px;">
+        Pages <strong>1–5</strong> are free for everyone. Pages <strong>6+</strong> are locked and require <strong>Admin permission</strong>.
+      </p>
+
+      <div class="access-tabs">
+        <button type="button" class="access-tab-btn active" id="tabUserAccessBtn">👤 Student Access</button>
+        <button type="button" class="access-tab-btn" id="tabAdminAccessBtn">🛡 Admin Panel</button>
+      </div>
+
+      <!-- Student Verification Tab -->
+      <div id="panelUserAccess">
+        <p style="font-size:13.5px;color:#334155;margin-bottom:8px;">
+          Already approved by Admin? Enter your approved email below to unlock all pages:
+        </p>
+        <div class="access-form-row" style="justify-content:flex-start;">
+          <input type="email" id="userAccessEmailInput" class="access-input" style="flex:1;" placeholder="Enter your email address" />
+          <button type="button" id="verifyUserAccessBtn" class="chapter-action-btn cab-emerald" style="padding:9px 15px;font-size:13.5px;">Verify Access</button>
+        </div>
+        <div id="userAccessMsg" class="access-status-msg hidden"></div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+          <a id="requestWhatsAppLink" href="https://wa.me/8801758871568" target="_blank" rel="noopener noreferrer" class="chapter-action-btn cab-blue" style="text-decoration:none;font-size:13px;padding:9px 14px;">
+            💬 Request Permission (WhatsApp)
+          </a>
+          <button type="button" id="clearUserEmailBtn" class="reader-btn" style="font-size:12.5px;">Clear Saved Email</button>
+        </div>
+      </div>
+
+      <!-- Admin Permission Manager Tab -->
+      <div id="panelAdminAccess" class="hidden">
+        <!-- Logged-Out Admin Login Form -->
+        <form id="adminAccessLoginForm">
+          <p style="font-size:13px;color:#475569;margin-bottom:10px;">
+            Sign in with your Admin credentials to unlock all pages and grant/revoke user permissions.
+          </p>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <input type="email" id="adminAccessEmail" class="access-input" placeholder="Admin email" required autocomplete="username" />
+            <input type="password" id="adminAccessPassword" class="access-input" placeholder="Admin password" required autocomplete="current-password" />
+            <button type="submit" class="chapter-action-btn cab-blue" style="padding:10px 16px;font-size:14px;">🛡 Sign In as Admin</button>
+          </div>
+          <div id="adminAccessError" class="access-status-msg err hidden"></div>
+        </form>
+
+        <!-- Logged-In Admin Dashboard -->
+        <div id="adminAccessDashboard" class="hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:#dbeafe;border:1px solid #93c5fd;border-radius:10px;padding:9px 12px;margin-bottom:10px;">
+            <span style="font-size:13px;font-weight:700;color:#1e40af;">🛡 Admin Active — All Pages Unlocked</span>
+            <button type="button" id="adminAccessLogoutBtn" class="reader-btn" style="padding:4px 10px;font-size:12px;">Logout</button>
+          </div>
+
+          <form id="grantAccessForm" style="display:flex;flex-direction:column;gap:8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;">
+            <strong style="font-size:13.5px;color:#0f172a;">Grant Full Book Access to a User</strong>
+            <input type="email" id="grantUserEmail" class="access-input" placeholder="Student email (e.g., student@gmail.com)" required />
+            <input type="text" id="grantUserName" class="access-input" placeholder="Student name / note (optional)" />
+            <button type="submit" class="chapter-action-btn cab-emerald" style="padding:9px 14px;font-size:13.5px;">✅ Grant Permission (Unlock All Pages)</button>
+          </form>
+          <div id="adminGrantMsg" class="access-status-msg hidden"></div>
+
+          <div style="margin-top:12px;">
+            <strong style="font-size:13.5px;color:#0f172a;">Approved Users (<span id="approvedCount">0</span>)</strong>
+            <div id="approvedUsersList" class="approved-user-list"></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -5848,6 +6061,324 @@
       }, MAX_READ_TIME_MS);
     }
 
+    // =========================================================================
+    // 5-Page Free Preview & Admin-Controlled Permission Lock
+    // First 5 pages (index 0..4) are OPEN for all users.
+    // Pages 6+ (index >= 5) require Admin login OR an Admin-approved email.
+    // Admin credentials use SHA-256 hash verification (matching app.js).
+    // =========================================================================
+    const FREE_PAGE_COUNT = 5;
+    const ACCESS_KEYS = {
+      APPROVED_USERS: "ielts_book_approved_users_v1",
+      USER_EMAIL: "ielts_book_user_email_v1",
+      ADMIN_SESSION: "ielts_portal_admin_session_v1",
+      PORTAL_STATE: "ielts_portal_state_v1",
+    };
+    const READER_ADMIN_AUTH = {
+      email: "mrahaman27@gmail.com",
+      passwordHash: "f1866337682d4bea4e61bcf33f2a2f3d4acd27c32145778ec1c12ade39188611",
+    };
+
+    const accessBtn = document.getElementById("accessBtn");
+    const accessBtnText = document.getElementById("accessBtnText");
+    const accessOverlay = document.getElementById("accessOverlay");
+    const tabUserAccessBtn = document.getElementById("tabUserAccessBtn");
+    const tabAdminAccessBtn = document.getElementById("tabAdminAccessBtn");
+    const panelUserAccess = document.getElementById("panelUserAccess");
+    const panelAdminAccess = document.getElementById("panelAdminAccess");
+    const userAccessEmailInput = document.getElementById("userAccessEmailInput");
+    const userAccessMsg = document.getElementById("userAccessMsg");
+    const requestWhatsAppLink = document.getElementById("requestWhatsAppLink");
+    const adminAccessLoginForm = document.getElementById("adminAccessLoginForm");
+    const adminAccessDashboard = document.getElementById("adminAccessDashboard");
+    const adminAccessError = document.getElementById("adminAccessError");
+    const adminGrantMsg = document.getElementById("adminGrantMsg");
+    const approvedUsersList = document.getElementById("approvedUsersList");
+    const approvedCount = document.getElementById("approvedCount");
+
+    let approvedUsersMap = loadApprovedUsers();
+
+    function normalizeEmail(e) {
+      return String(e || "").trim().toLowerCase();
+    }
+
+    function loadApprovedUsers() {
+      try {
+        const raw = localStorage.getItem(ACCESS_KEYS.APPROVED_USERS);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === "object" ? parsed : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveApprovedUsers() {
+      try {
+        localStorage.setItem(ACCESS_KEYS.APPROVED_USERS, JSON.stringify(approvedUsersMap));
+      } catch {}
+    }
+
+    function getCurrentUserEmail() {
+      const saved = normalizeEmail(localStorage.getItem(ACCESS_KEYS.USER_EMAIL));
+      if (saved) return saved;
+      try {
+        const portalRaw = localStorage.getItem(ACCESS_KEYS.PORTAL_STATE);
+        if (portalRaw) {
+          const ps = JSON.parse(portalRaw);
+          if (ps && ps.learner && ps.learner.email) {
+            return normalizeEmail(ps.learner.email);
+          }
+        }
+      } catch {}
+      return "";
+    }
+
+    function isReaderAdmin() {
+      return sessionStorage.getItem(ACCESS_KEYS.ADMIN_SESSION) === "true";
+    }
+
+    function isEmailApproved(email) {
+      const e = normalizeEmail(email);
+      if (!e) return false;
+      if (e === READER_ADMIN_AUTH.email && isReaderAdmin()) return true;
+      return Boolean(approvedUsersMap[e] && approvedUsersMap[e].active !== false);
+    }
+
+    function isPageUnlocked(idx) {
+      if (idx < FREE_PAGE_COUNT) return true;
+      if (isReaderAdmin()) return true;
+      return isEmailApproved(getCurrentUserEmail());
+    }
+
+    async function sha256HexReader(text) {
+      if (window.crypto && window.crypto.subtle) {
+        const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+        return Array.from(new Uint8Array(buf))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      }
+      return "";
+    }
+
+    function updateWhatsAppRequestHref(emailVal) {
+      if (!requestWhatsAppLink) return;
+      const e = normalizeEmail(emailVal) || "[your email]";
+      const text = encodeURIComponent(
+        `Hello Admin (MD Hossain), please grant me full access to IELTS ${ACTIVE_BOOK.title} E-Book.\nMy Email: ${e}`
+      );
+      requestWhatsAppLink.href = `https://wa.me/8801758871568?text=${text}`;
+    }
+
+    function refreshAccessUI() {
+      const adminOn = isReaderAdmin();
+      const userEmail = getCurrentUserEmail();
+      const userUnlocked = isEmailApproved(userEmail);
+
+      if (accessBtn) {
+        accessBtn.classList.remove("unlocked", "admin");
+        if (adminOn) {
+          accessBtn.classList.add("admin");
+          accessBtn.firstChild.textContent = "🛡 ";
+          accessBtnText.textContent = "Admin";
+        } else if (userUnlocked) {
+          accessBtn.classList.add("unlocked");
+          accessBtn.firstChild.textContent = "✅ ";
+          accessBtnText.textContent = "Unlocked";
+        } else {
+          accessBtn.firstChild.textContent = "🔒 ";
+          accessBtnText.textContent = `${FREE_PAGE_COUNT} Free`;
+        }
+      }
+
+      if (adminAccessLoginForm && adminAccessDashboard) {
+        adminAccessLoginForm.classList.toggle("hidden", adminOn);
+        adminAccessDashboard.classList.toggle("hidden", !adminOn);
+      }
+      if (userAccessEmailInput && userEmail && !userAccessEmailInput.value) {
+        userAccessEmailInput.value = userEmail;
+      }
+      updateWhatsAppRequestHref(userEmail);
+      renderApprovedUsersList();
+      renderTocModalItems();
+    }
+
+    function renderApprovedUsersList() {
+      if (!approvedUsersList || !approvedCount) return;
+      const entries = Object.values(approvedUsersMap).filter((u) => u && u.email && u.active !== false);
+      approvedCount.textContent = String(entries.length);
+      if (!entries.length) {
+        approvedUsersList.innerHTML = `<div style="padding:12px;color:#64748b;font-size:13px;">No approved users yet. Use the form above to grant access.</div>`;
+        return;
+      }
+      entries.sort((a, b) => String(b.grantedAt || "").localeCompare(String(a.grantedAt || "")));
+      approvedUsersList.innerHTML = entries
+        .map(
+          (u) => `
+          <div class="approved-user-row">
+            <div>
+              <strong>${u.email}</strong>
+              ${u.name ? `<div style="color:#475569;font-size:12px;">${u.name}</div>` : ""}
+              <div style="color:#64748b;font-size:11px;">Granted: ${u.grantedAt ? new Date(u.grantedAt).toLocaleString() : "—"}</div>
+            </div>
+            <button type="button" class="reader-btn" data-revoke-email="${u.email}" style="padding:4px 9px;font-size:12px;color:#dc2626;border-color:#fca5a5;">Revoke</button>
+          </div>`
+        )
+        .join("");
+      approvedUsersList.querySelectorAll("[data-revoke-email]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const email = normalizeEmail(btn.getAttribute("data-revoke-email"));
+          delete approvedUsersMap[email];
+          saveApprovedUsers();
+          showInlineMsg(adminGrantMsg, `Revoked access for ${email}.`, "ok");
+          refreshAccessUI();
+          renderPage(currentIdx, false);
+        });
+      });
+    }
+
+    function showInlineMsg(el, text, kind) {
+      if (!el) return;
+      el.textContent = text;
+      el.classList.remove("hidden", "ok", "err");
+      el.classList.add(kind === "ok" ? "ok" : "err");
+    }
+
+    function switchAccessTab(tab) {
+      const isAdminTab = tab === "admin";
+      tabUserAccessBtn?.classList.toggle("active", !isAdminTab);
+      tabAdminAccessBtn?.classList.toggle("active", isAdminTab);
+      panelUserAccess?.classList.toggle("hidden", isAdminTab);
+      panelAdminAccess?.classList.toggle("hidden", !isAdminTab);
+    }
+
+    function openAccessModal(defaultTab = "user") {
+      switchAccessTab(defaultTab);
+      refreshAccessUI();
+      accessOverlay?.classList.remove("hidden");
+    }
+
+    function closeAccessModal() {
+      accessOverlay?.classList.add("hidden");
+    }
+
+    accessBtn?.addEventListener("click", () => openAccessModal(isReaderAdmin() ? "admin" : "user"));
+    document.getElementById("closeAccessBtn")?.addEventListener("click", closeAccessModal);
+    accessOverlay?.addEventListener("click", (e) => {
+      if (e.target === accessOverlay) closeAccessModal();
+    });
+    tabUserAccessBtn?.addEventListener("click", () => switchAccessTab("user"));
+    tabAdminAccessBtn?.addEventListener("click", () => switchAccessTab("admin"));
+
+    document.getElementById("verifyUserAccessBtn")?.addEventListener("click", () => {
+      const email = normalizeEmail(userAccessEmailInput?.value);
+      if (!email || !email.includes("@")) {
+        showInlineMsg(userAccessMsg, "Please enter a valid email address.", "err");
+        return;
+      }
+      localStorage.setItem(ACCESS_KEYS.USER_EMAIL, email);
+      updateWhatsAppRequestHref(email);
+      if (isEmailApproved(email)) {
+        showInlineMsg(userAccessMsg, `✅ Access verified for ${email}! All ${PAGES.length} pages are unlocked.`, "ok");
+        refreshAccessUI();
+        renderPage(currentIdx, false);
+      } else {
+        showInlineMsg(userAccessMsg, `🔒 ${email} is not approved yet. Please request Admin permission via WhatsApp.`, "err");
+        refreshAccessUI();
+      }
+    });
+
+    document.getElementById("clearUserEmailBtn")?.addEventListener("click", () => {
+      localStorage.removeItem(ACCESS_KEYS.USER_EMAIL);
+      if (userAccessEmailInput) userAccessEmailInput.value = "";
+      userAccessMsg?.classList.add("hidden");
+      refreshAccessUI();
+      if (!isPageUnlocked(currentIdx)) renderPage(currentIdx, false);
+    });
+
+    adminAccessLoginForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = normalizeEmail(document.getElementById("adminAccessEmail")?.value);
+      const password = String(document.getElementById("adminAccessPassword")?.value || "");
+      const hash = await sha256HexReader(password);
+      if (email === READER_ADMIN_AUTH.email && hash === READER_ADMIN_AUTH.passwordHash) {
+        sessionStorage.setItem(ACCESS_KEYS.ADMIN_SESSION, "true");
+        adminAccessError?.classList.add("hidden");
+        adminAccessLoginForm.reset();
+        refreshAccessUI();
+        renderPage(currentIdx, false);
+      } else {
+        showInlineMsg(adminAccessError, "❌ Invalid admin email or password.", "err");
+      }
+    });
+
+    document.getElementById("adminAccessLogoutBtn")?.addEventListener("click", () => {
+      sessionStorage.removeItem(ACCESS_KEYS.ADMIN_SESSION);
+      adminGrantMsg?.classList.add("hidden");
+      refreshAccessUI();
+      renderPage(currentIdx, false);
+    });
+
+    document.getElementById("grantAccessForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!isReaderAdmin()) return;
+      const email = normalizeEmail(document.getElementById("grantUserEmail")?.value);
+      const name = String(document.getElementById("grantUserName")?.value || "").trim();
+      if (!email || !email.includes("@")) {
+        showInlineMsg(adminGrantMsg, "Please enter a valid student email.", "err");
+        return;
+      }
+      approvedUsersMap[email] = {
+        email,
+        name,
+        active: true,
+        grantedAt: new Date().toISOString(),
+        grantedBy: READER_ADMIN_AUTH.email,
+      };
+      saveApprovedUsers();
+      document.getElementById("grantUserEmail").value = "";
+      document.getElementById("grantUserName").value = "";
+      showInlineMsg(adminGrantMsg, `✅ Full access granted to ${email}!`, "ok");
+      refreshAccessUI();
+    });
+
+    function renderLockedScreen(uniquePageNum) {
+      const watermarkLayer = `<div class="page-watermark-layer" aria-hidden="true">${"<span>WWW.MASSBD.ORG</span>".repeat(12)}</div>`;
+      const cornerStamp = `<div class="corner-page-num" aria-label="Locked Page ${uniquePageNum}">🔒 PAGE ${uniquePageNum}</div>`;
+      const savedEmail = getCurrentUserEmail();
+      const waText = encodeURIComponent(
+        `Hello Admin (MD Hossain), please grant me full access to IELTS ${ACTIVE_BOOK.title} E-Book (Page ${uniquePageNum}+).\nMy Email: ${savedEmail || "[your email]"}`
+      );
+      sheet.innerHTML = `
+        ${watermarkLayer}
+        ${cornerStamp}
+        <div class="lock-screen-card">
+          <div class="lock-icon-badge">🔒</div>
+          <h2>Page ${uniquePageNum} is Locked</h2>
+          <p>
+            প্রথম <strong>৫টি পৃষ্ঠা (Pages 1–5)</strong> সবার জন্য উন্মুক্ত।<br>
+            <strong>Page 6 থেকে Page ${PAGES.length}</strong> পর্যন্ত পড়তে <strong>Admin Permission</strong> প্রয়োজন।
+          </p>
+          <div class="access-form-row">
+            <button type="button" class="chapter-action-btn cab-emerald" id="lockOpenUserModalBtn">👤 Enter Approved Email</button>
+            <button type="button" class="chapter-action-btn cab-blue" id="lockOpenAdminModalBtn">🛡 Admin Login &amp; Grant Access</button>
+          </div>
+          <div class="access-form-row" style="margin-top:8px;">
+            <a href="https://wa.me/8801758871568?text=${waText}" target="_blank" rel="noopener noreferrer" class="chapter-action-btn cab-amber" style="text-decoration:none;">
+              💬 Request Access on WhatsApp (+8801758871568)
+            </a>
+            <button type="button" class="chapter-action-btn cab-crimson" id="lockBackToFreeBtn">← Back to Page ${FREE_PAGE_COUNT} (Free)</button>
+          </div>
+          <div style="margin-top:14px;font-size:12.5px;color:#64748b;">
+            Admin Control • <strong>WWW.MASSBD.ORG</strong> • Only approved users can view Pages ${FREE_PAGE_COUNT + 1}–${PAGES.length}.
+          </div>
+        </div>
+        <div class="page-caption">🔒 Locked Page ${uniquePageNum} (Admin Permission Required)<span class="page-num-badge">${uniquePageNum} / ${PAGES.length}</span></div>
+      `;
+      document.getElementById("lockOpenUserModalBtn")?.addEventListener("click", () => openAccessModal("user"));
+      document.getElementById("lockOpenAdminModalBtn")?.addEventListener("click", () => openAccessModal("admin"));
+      document.getElementById("lockBackToFreeBtn")?.addEventListener("click", () => renderPage(FREE_PAGE_COUNT - 1, true));
+    }
+
     function renderPage(idx, isUserFlip = false) {
       stopAudio();
       const prevIdx = currentIdx;
@@ -5856,8 +6387,9 @@
 
       currentIdx = Math.max(0, Math.min(PAGES.length - 1, idx));
       const p = PAGES[currentIdx];
+      const unlocked = isPageUnlocked(currentIdx);
 
-      if (isUserFlip && currentIdx !== prevIdx) {
+      if (isUserFlip && currentIdx !== prevIdx && unlocked) {
         playVariedPageFlipSound();
         sheet.classList.remove("flip-next", "flip-prev");
         void sheet.offsetWidth; // trigger reflow for smooth 3D replay
@@ -5867,6 +6399,7 @@
           prevPage &&
           prevPage.type !== "cover" &&
           prevPage.type !== "dedication" &&
+          isPageUnlocked(prevIdx) &&
           timeSpentMs < MIN_READ_TIME_MS;
         if (isTooFast) {
           pagesReadStreak = 0;
@@ -5875,7 +6408,7 @@
         } else {
           if (currentIdx > prevIdx) {
             playMotivationalNextSound(currentIdx);
-            if (prevPage && prevPage.type !== "cover" && prevPage.type !== "dedication") {
+            if (prevPage && prevPage.type !== "cover" && prevPage.type !== "dedication" && isPageUnlocked(prevIdx)) {
               addPageReward();
             }
           }
@@ -5887,9 +6420,22 @@
       }
 
       pageEnteredAt = Date.now();
+      const uniquePageNum = currentIdx + 1;
+
+      if (!unlocked) {
+        clearTimeout(slowReadTimer);
+        renderLockedScreen(uniquePageNum);
+        if (audioStatusText) audioStatusText.textContent = "Locked";
+        jumpInput.value = String(uniquePageNum);
+        prevBtn.disabled = currentIdx === 0;
+        nextBtn.disabled = currentIdx === PAGES.length - 1;
+        applyZoom();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
       resetSlowReadTimer(p);
 
-      const uniquePageNum = currentIdx + 1;
       const cornerStamp = `<div class="corner-page-num" aria-label="Page ${uniquePageNum} of ${PAGES.length}">PAGE ${uniquePageNum}</div>`;
       const watermarkLayer = `<div class="page-watermark-layer" aria-hidden="true">${"<span>WWW.MASSBD.ORG</span>".repeat(12)}</div>`;
       const bottomFolio = `<div class="book-bottom-folio">— PAGE ${uniquePageNum} OF ${PAGES.length} &nbsp;•&nbsp; WWW.MASSBD.ORG &nbsp;•&nbsp; IELTS ${ACTIVE_BOOK.title} BY MD HOSSAIN —</div>`;
@@ -6001,15 +6547,20 @@
     // Table of Contents Modal
     const tocOverlay = document.getElementById("contentsOverlay");
     const tocList = document.getElementById("tocList");
-    tocList.innerHTML = PAGES.map(
-      (p, i) => `<button type="button" class="toc-item" data-toc-idx="${i}"><span>${p.label}</span><span>→</span></button>`
-    ).join("");
-    tocList.querySelectorAll("[data-toc-idx]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        renderPage(Number(btn.getAttribute("data-toc-idx")), true);
-        tocOverlay.classList.add("hidden");
+    function renderTocModalItems() {
+      if (!tocList) return;
+      tocList.innerHTML = PAGES.map((p, i) => {
+        const locked = !isPageUnlocked(i);
+        return `<button type="button" class="toc-item${locked ? " locked-item" : ""}" data-toc-idx="${i}"><span>${locked ? "🔒 " : ""}${p.label}</span><span>${locked ? "Locked" : "→"}</span></button>`;
+      }).join("");
+      tocList.querySelectorAll("[data-toc-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          renderPage(Number(btn.getAttribute("data-toc-idx")), true);
+          tocOverlay.classList.add("hidden");
+        });
       });
-    });
+    }
+    renderTocModalItems();
 
     document.getElementById("contentsBtn").addEventListener("click", () => tocOverlay.classList.remove("hidden"));
     document.getElementById("closeContentsBtn").addEventListener("click", () => tocOverlay.classList.add("hidden"));
@@ -6077,6 +6628,10 @@
     }
 
     listenBtn.addEventListener("click", () => {
+      if (!isPageUnlocked(currentIdx)) {
+        openAccessModal("user");
+        return;
+      }
       if (!window.speechSynthesis || typeof window.speechSynthesis.speak !== "function") {
         audioStatusText.textContent = "Audio unsupported";
         return;
@@ -6128,6 +6683,7 @@
     window.addEventListener("load", syncTopBarOffset);
     syncTopBarOffset();
 
+    refreshAccessUI();
     renderPage(0, false);
   </script>
 </body>
