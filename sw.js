@@ -1,4 +1,4 @@
-const CACHE_NAME = "ielts-reading-portal-v70";
+const CACHE_NAME = "ielts-reading-portal-v71";
 const ASSETS = [
   "./",
   "./index.html",
